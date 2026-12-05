@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Freeplane
+Comment=Mind Mapping and Knowledge Management
+Exec=/home/nick/.local/bin/freeplane-1.12.14/freeplane.sh %f
+Path=/home/nick/.local/bin/freeplane-1.12.14/
+Icon=/home/nick/.local/bin/freeplane-1.12.14/freeplane.svg
+Terminal=false
+Type=Application
+Categories=Office;Education;
+MimeType=application/x-freeplane;

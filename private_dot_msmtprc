@@ -1,0 +1,17 @@
+defaults
+tls on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+
+auth on
+host smtp.gmail.com
+port 587
+logfile ~/.msmtp.log
+
+account gmail
+from mycronerrors@gmail.com
+user mycronerrors@gmail.com
+passwordeval "cat /home/nick/.credentials/msmtp_gmail_app_password"
+
+account default : gmail
+
+

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Logseq
+Comment=Logseq Knowledge Base
+Exec=/home/nick/AppImages/Logseq --no-sandbox %u
+Icon=text-editor
+Terminal=false
+Type=Application
+Categories=Office;
+MimeType=x-scheme-handler/logseq;

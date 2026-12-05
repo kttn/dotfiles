@@ -1,0 +1,2 @@
+# swaylock config: the lock screen (one option per line, without --).
+# Empty means defaults. Settings and their names: man swaylock
