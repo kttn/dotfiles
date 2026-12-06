@@ -183,3 +183,8 @@ exec reminder_blink start
 
 # launch script that generates a STAMP (YYYYMMDDHHMMSS) and sends to clipboard
 bindsym Ctrl+Alt+s exec copy-stamp
+
+# Started at login, in the tray 
+  (Q56)
+exec keepassxc
+exec kdeconnect-indicator
