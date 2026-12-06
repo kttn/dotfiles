@@ -145,3 +145,4 @@ alias ns='nvim "$HOME/Desktop/bash_scripts/NightScript.sh"'
 alias noise='source "$HOME/Desktop/bash_scripts/NightScript.sh"'
 alias pkf='pkill firefox'       # stop the noise
 alias vol='bash ~/Desktop/bash_scripts/t430volume.sh'    # volume: vol <0-100>
+alias relog='swaymsg exit'

@@ -11,8 +11,8 @@ Bindings marked *(added)* are ours, not Sway's defaults. Ones marked *(if added)
 | What you want | How |
 |---|---|
 | Start Sway | Pick **Sway** from the gear menu at the login screen |
-| Log out | `mod+Shift+e`, then confirm in the bar message |
-| Log out from a terminal | `swaymsg exit` |
+| Log out | `mod+Shift+e`, then y (n or Esc cancels) |
+| Log out from a terminal | `relog` or `swaymsg exit` |
 | Lock the screen | `mod+Ctrl+l` *(added)* |
 | Suspend | `systemctl suspend` |
 | Reboot / power off | `systemctl reboot` / `systemctl poweroff` |
