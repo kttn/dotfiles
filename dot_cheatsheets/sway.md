@@ -30,9 +30,10 @@ Bindings marked *(added)* are ours, not Sway's defaults. Ones marked *(if added)
 | `mod+Return` | Open a terminal (foot) |
 | `mod+d` | App launcher (fuzzel) |
 | `mod+Shift+q` | Close the focused window |
-| `mod+c` | Config picker (`conf`) *(added, if you bound it)* |
+| `mod+c` | Pick a config, script, job or doc and open it (`config-launcher`) *(added)* |
+| `mod+t` | Scheduled jobs: list, what each does, next and last run; open, run now (`timers`) *(added)* |
 | `mod+/` | Cheat sheet picker *(added)* |
-| `mod+i` | GNOME Settings *(if added)* |
+| `mod+i` | GNOME Settings *(added)* |
 | `mod+Shift+w` / `mod+Shift+b` | GNOME Wi-Fi / Bluetooth panels *(if added)* |
 
 ---
@@ -115,6 +116,7 @@ Good for a notes window or a drop-down terminal. Your `tmux new-session -A -s dr
 | Brightness up / down | `brightnessctl` in 5% steps *(added)* |
 | `Print` | Select an area, copy it to the clipboard *(added)* |
 | `Shift+Print` | Whole screen to the clipboard *(added)* |
+| `Ctrl+Alt+s` | Copy a stamp (YYYYMMDDHHMMSS) to the clipboard (`copy-stamp`) *(added)* |
 | `mod+Shift+t` | Toggle the trackpad *(if added)* |
 
 Brightness needs your user in the `video` group (log out and back in after adding it).
@@ -281,7 +283,9 @@ bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 
 bindsym Print exec sh -c 'grim -g "$(slurp)" - | wl-copy'
 bindsym Shift+Print exec sh -c 'grim - | wl-copy'
-bindsym $mod+c exec $term -e $HOME/.local/bin/conf
+bindsym $mod+c exec $term -e config-launcher
+bindsym $mod+t exec $term -e timers
+bindsym Ctrl+Alt+s exec copy-stamp
 ```
 
 **Notes:**
