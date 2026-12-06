@@ -186,5 +186,5 @@ bindsym Ctrl+Alt+s exec copy-stamp
 
 # Started at login, in the tray 
 exec keepassxc
-exec /usr/lib/x86_64-linux-gnu/libexec/kdeconnectd
+exec kdeconnect-indicator
 bindsym $mod+p exec kdeconnect-app
