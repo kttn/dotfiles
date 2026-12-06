@@ -1,0 +1,127 @@
+# ~/.config/git/ignore: the machine-wide git ignore list. Git reads it for every repo on this machine.
+# It is the general part of every repo's .gitignore (LinuxSetupRejig/principles.md, "Git ignore lists").
+# Kept in chezmoi (the dotfiles repo). A repo's own .gitignore can un-ignore with "!pattern"; its lines win.
+# Which line ignores a file: git check-ignore -v FILE
+
+# --- General ---------------------------------------------------------------------------
+
+# Secrets and credentials
+.secrets
+*.secret
+*.secrets
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+id_rsa*
+id_ed25519*
+credentials*
+.netrc
+.git-credentials
+
+# Sync tools (Syncthing)
+.stversions/
+.stfolder/
+*.sync-conflict-*
+.syncthing.*.tmp
+~syncthing~*.tmp
+
+# Editors
+*.swp
+*.swo
+*~
+.*.un~
+.netrwhist
+Session.vim
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+.directory
+.Trash-*/
+
+# Temporary files and logs
+*.tmp
+*.temp
+*.bak
+*.orig
+*.log
+nohup.out
+
+# Big or binary files: documents, images, audio, video, archives, disk images, databases.
+# Kept out of git by default (they're backed up elsewhere). A repo that needs some
+# un-ignores them in its specific part, e.g.  !diagrams/*.png
+*.[pP][dD][fF]
+*.[eE][pP][uU][bB]
+*.[dD][jJ][vV][uU]
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
+*.[xX][lL][sS]
+*.[xX][lL][sS][xX]
+*.[xX][lL][sS][mM]
+*.[xX][lL][sS][bB]
+*.[nN][uU][mM][bB][eE][rR][sS]
+*.[pP][pP][tT]
+*.[oO][dD][pP]
+*.[kK][eE][yY]
+*.[pP][aA][gG][eE][sS]
+*.[pP][pP][tT][xX]
+*.[oO][dD][tT]
+*.[oO][dD][sS]
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[gG][iI][fF]
+*.[wW][eE][bB][pP]
+*.[hH][eE][iI][cC]
+*.[bB][mM][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[rR][aA][wW]
+*.[mM][pP]3
+*.[wW][aA][vV]
+*.[fF][lL][aA][cC]
+*.[oO][gG][gG]
+*.[oO][gG][aA]
+*.[oO][pP][uU][sS]
+*.[mM]4[aA]
+*.[aA][aA][cC]
+*.[mM][pP]4
+*.[mM][kK][vV]
+*.[mM][oO][vV]
+*.[aA][vV][iI]
+*.[wW][eE][bB][mM]
+*.[zZ][iI][pP]
+*.[tT][aA][rR]
+*.[gG][zZ]
+*.[tT][gG][zZ]
+*.[bB][zZ]2
+*.[xX][zZ]
+*.[zZ][sS][tT]
+*.7[zZ]
+*.[rR][aA][rR]
+*.[iI][sS][oO]
+*.[iI][mM][gG]
+*.[qQ][cC][oO][wW]2
+*.[vV][dD][iI]
+*.[vV][mM][dD][kK]
+*.[dD][eE][bB]
+*.[aA][pP][pP][iI][mM][aA][gG][eE]
+*.[eE][xX][eE]
+*.[sS][qQ][lL][iI][tT][eE]
+*.[sS][qQ][lL][iI][tT][eE]3
+*.[dD][bB]
+
+# Python, Node and other build leftovers
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.cache/
