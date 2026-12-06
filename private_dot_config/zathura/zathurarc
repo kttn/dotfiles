@@ -1,2 +1,3 @@
 # zathura config: the PDF viewer.
 # Empty means defaults. Settings and their names: man zathurarc
+set open-first-page false   # reopen where you left off (Q77)
