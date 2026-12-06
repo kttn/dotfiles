@@ -10,7 +10,7 @@ logfile ~/.msmtp.log
 account gmail
 from mycronerrors@gmail.com
 user mycronerrors@gmail.com
-passwordeval "cat /home/nick/.credentials/msmtp_gmail_app_password"
+passwordeval "cat /home/nick/.config/secrets/secrets_msmtp"
 
 account default : gmail
 
