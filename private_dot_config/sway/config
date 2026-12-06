@@ -34,7 +34,7 @@ input type:keyboard {
 # idlehint: tells the system the session is idle after 5 minutes (the blink reminder checks it)
 # at 5 min: lock, and turn the keyboard light off (-s saves its level, -r restores it on return)
 # 30 s later: screen fully off (before, it stayed on, black, for another 5 minutes)
-exec swayidle -w \
+exec login-only swayidle -w \
     idlehint 300 \
     timeout 300 'swaylock -f -c 000000' \
     timeout 300 'brightnessctl -sd tpacpi::kbd_backlight set 0' resume 'brightnessctl -rd tpacpi::kbd_backlight' \
@@ -47,11 +47,11 @@ bindsym $mod+i exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 
 
 ### Startup programs
-exec mako
-exec nm-applet --indicator
-exec env QT_QPA_PLATFORM=xcb copyq
+exec login-only mako
+exec login-only nm-applet --indicator
+exec login-only env QT_QPA_PLATFORM=xcb copyq
 # Night mode (yellow tint)
-exec gammastep -O 3000
+exec login-only gammastep -O 3000
 ### Key bindings: basics
     bindsym $mod+Return exec $term
     bindsym $mod+Shift+q kill
@@ -175,9 +175,9 @@ bindsym $mod+t exec $term -e timers
 
 
 # Battery notification script (mine),  runs on startup
-exec battery-low-notify
+exec login-only battery-low-notify
 # blink reminder (one copy only; stop and start by hand with reminder_blink stop / start)
-exec reminder_blink start
+exec login-only reminder_blink start
 
 ### RANDOM BINDINGS
 
@@ -185,8 +185,8 @@ exec reminder_blink start
 bindsym Ctrl+Alt+s exec copy-stamp
 
 # Started at login, in the tray 
-exec keepassxc
-exec kdeconnect-indicator
+exec login-only keepassxc
+exec login-only kdeconnect-indicator
 bindsym $mod+p exec kdeconnect-app
 
 # Log out: mod+Shift+e, then y
@@ -195,3 +195,10 @@ mode "log out? y/n" {
   bindsym n mode default
   bindsym Escape mode default
 }
+
+# passthrough: keys go to the focused window
+# (sway-test); Super+Escape gives keys back
+mode passthrough {
+  bindsym $mod+Escape mode default
+}
+bindsym $mod+n exec sway-test
