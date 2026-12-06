@@ -130,7 +130,7 @@ mode "resize" {
     bindsym Up resize shrink height 10px
     bindsym Right resize grow width 10px
     bindsym Return mode "default"
-    bindsym Escape mode "default"
+  bindsym Escape mode "default"
 }
 bindsym $mod+r mode "resize"
 
@@ -181,10 +181,10 @@ exec login-only reminder_blink start
 
 ### RANDOM BINDINGS
 
-# launch script that generates a STAMP (YYYYMMDDHHMMSS) and sends to clipboard
+# copy-stamp: types a STAMP (YYYYMMDDHHMMSS) into the focused window
 bindsym Ctrl+Alt+s exec copy-stamp
 
-# Started at login, in the tray 
+# Started at login, in the tray
 exec login-only keepassxc
 exec login-only kdeconnect-indicator
 bindsym $mod+p exec kdeconnect-app
@@ -196,6 +196,10 @@ mode "log out? y/n" {
   bindsym Escape mode default
 }
 
+# Firefox: at login, always on workspace 2
+assign [app_id="firefox_firefox"] workspace number 2
+exec login-only firefox
+
 # passthrough: keys go to the focused window
 # (sway-test); Super+Escape gives keys back
 mode passthrough {
@@ -203,5 +207,5 @@ mode passthrough {
 }
 bindsym $mod+n exec sway-test
 
-# claude_run: run what Claude prepared (asks first)
-bindsym $mod+Shift+r exec $term -e bash -c "claude_run; exec bash"
+# ai_run: run what the AI prepared (asks first)
+bindsym $mod+Shift+r exec $term -e bash -c "ai_run; exec bash"

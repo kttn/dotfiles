@@ -57,9 +57,11 @@ export FREEMIND="$HOME/snap/freemind/4"
 
 export ARCHITECTURE_DOCKER_CONTAINER_DIR="$SECOND_BRAIN/new_obsidian/agent-sandbox/"
 export ARCH_DIR="$ARCHITECTURE_DOCKER_CONTAINER_DIR/Working/"    # Working, on this machine
-# Where commands write output for Claude to read (LinuxSetupRejig/CLAUDE.md):
-#   some-command >| "$CLAUDE_OUT" 2>&1
-export CLAUDE_OUT="$ARCH_DIR/LinuxSetupRejig/host/out.txt"
+# Where a pasted command writes output for the AI to read (LinuxSetupRejig/rules/):
+#   some-command >| "$AI_OUT" 2>&1
+# Its partner is the ai_run command (Super+Shift+r), which runs host/next.sh.
+export AI_OUT="$ARCH_DIR/LinuxSetupRejig/host/out.txt"
+export CLAUDE_OUT="$AI_OUT"   # the old name (until 2026-12-06); remove after 2026-12-13
 
 
 # --- Scripts and programs (locations) --------------------------------------------------------
@@ -92,9 +94,10 @@ export HOME_LOGS="$GIT_CONTROLLED/logs"
 
 # --- Script paths ----------------------------------------------------------------------------
 # Env vars that hold a script's path. TODO: each becomes a command in scripts/bin
-# (principles.md, "Env vars vs PATH"); cron's go first, after a look at ESSW and PESSW.
+# (principles.md, "Env vars vs PATH"). Cron is empty since D4 (2026-12-05): the jobs are
+# systemd user timers run through run-job, so the old wrappers below are leftovers.
 
-# cron jobs and their email wrappers (ESSW: shell scripts, PESSW: Python scripts)
+# the old cron jobs' email wrappers (ESSW: shell scripts, PESSW: Python scripts); unused since D4
 export ESSW="$HOME_SCRIPTS/email_script_status_wrapper/email_script_status_wrapper.sh"
 export ESSW_LOG="$HOME_SCRIPTS/email_script_status_wrapper/LOG-email_script_status_wrapper.sh.log"
 export PESSW="$HOME_SCRIPTS/email_script_status_wrapper/python_email_script_status_wrapper.py"

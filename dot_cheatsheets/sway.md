@@ -11,7 +11,7 @@ Bindings marked *(added)* are ours, not Sway's defaults. Ones marked *(if added)
 | What you want | How |
 |---|---|
 | Start Sway | Pick **Sway** from the gear menu at the login screen |
-| Log out | `mod+Shift+e`, then y (n or Esc cancels) |
+| Log out | `mod+Shift+e`, then y (n or Esc cancels) *(added)* |
 | Log out from a terminal | `relog` or `swaymsg exit` |
 | Lock the screen | `mod+Ctrl+l` *(added)* |
 | Suspend | `systemctl suspend` |
@@ -35,7 +35,7 @@ Bindings marked *(added)* are ours, not Sway's defaults. Ones marked *(if added)
 | `mod+/` | Cheat sheet picker *(added)* |
 | `mod+i` | GNOME Settings *(added)* |
 | `mod+p` | KDE Connect, the phone link *(added)* |
-| `mod+Shift+r` | Run what Claude prepared (`claude_run`) *(added)* |
+| `mod+Shift+r` | Run what the AI prepared (`ai_run`) *(added)* |
 | `mod+n` | Test sway (`sway-test`) *(added)* |
 | `mod+Escape` | Keys back from passthrough *(added)* |
 | `mod+Shift+w` / `mod+Shift+b` | GNOME Wi-Fi / Bluetooth panels *(if added)* |
@@ -120,7 +120,7 @@ Good for a notes window or a drop-down terminal. Your `tmux new-session -A -s dr
 | Brightness up / down | `brightnessctl` in 5% steps *(added)* |
 | `Print` | Select an area, copy it to the clipboard *(added)* |
 | `Shift+Print` | Whole screen to the clipboard *(added)* |
-| `Ctrl+Alt+s` | Copy a stamp (YYYYMMDDHHMMSS) to the clipboard (`copy-stamp`) *(added)* |
+| `Ctrl+Alt+s` | Type a stamp (YYYYMMDDHHMMSS) into the focused window (`copy-stamp`) *(added)* |
 | `mod+Shift+t` | Toggle the trackpad *(if added)* |
 
 Brightness needs your user in the `video` group (log out and back in after adding it).
@@ -147,7 +147,7 @@ To find a key's name: `wev` in a fresh foot window.
 
 | Command | Action |
 |---|---|
-| `conf sway` | Open `~/.config/sway/config` |
+| `config-launcher sway` (or `mod+c`) | Open `~/.config/sway/config` |
 | `sway -C` | Validate the config (silence = fine) |
 | `mod+Shift+c` | Reload the config |
 | `swaymsg reload` | Reload from a terminal |
@@ -157,7 +157,7 @@ To find a key's name: `wev` in a fresh foot window.
 | Change | Needs |
 |---|---|
 | `bindsym`, `input`, `output`, `for_window`, `bar`, `set` | Reload |
-| `exec` lines (mako, gammastep, nm-applet, copyq) | Log out and back in |
+| `exec` lines (mako, gammastep, nm-applet, copyq) | Log out and back in (`relog`); `sway-test` can't try them |
 | New group membership (like `video`) | Log out and back in, then `tmux kill-server` for tmux |
 | A new program on `PATH` | Log out and back in, or use the full path |
 
@@ -202,12 +202,17 @@ Background modes: `fill` (crop to cover), `fit` (letterbox), `stretch`, `center`
 ## Startup programs (`exec`)
 
 ```
-exec mako                              # notifications
-exec nm-applet --indicator             # network tray icon
-exec env QT_QPA_PLATFORM=xcb copyq     # clipboard history
-exec gammastep -O 3500                 # night mode
-exec swayidle -w ...                   # auto-lock and screen off
+exec login-only mako                   # notifications
+exec login-only nm-applet --indicator  # network tray icon
+exec login-only env QT_QPA_PLATFORM=xcb copyq   # clipboard history
+exec login-only gammastep -O 3000      # night mode
+exec login-only swayidle -w ...        # auto-lock and screen off
+exec login-only keepassxc              # password manager, in the tray
+exec login-only kdeconnect-indicator   # phone link, in the tray
+exec login-only firefox                # on workspace 2 (assign rule)
 ```
+
+Every startup line goes through `login-only`, so `sway-test` (`mod+n`) doesn't start second copies (`principles.md`, "Sway startup lines").
 
 ### Night mode
 
