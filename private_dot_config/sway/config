@@ -185,6 +185,6 @@ exec reminder_blink start
 bindsym Ctrl+Alt+s exec copy-stamp
 
 # Started at login, in the tray 
-  (Q56)
 exec keepassxc
-exec kdeconnect-indicator
+exec /usr/lib/x86_64-linux-gnu/libexec/kdeconnectd
+bindsym $mod+p exec kdeconnect-app

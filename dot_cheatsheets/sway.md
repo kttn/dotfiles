@@ -34,6 +34,7 @@ Bindings marked *(added)* are ours, not Sway's defaults. Ones marked *(if added)
 | `mod+t` | Scheduled jobs: list, what each does, next and last run; open, run now (`timers`) *(added)* |
 | `mod+/` | Cheat sheet picker *(added)* |
 | `mod+i` | GNOME Settings *(added)* |
+| `mod+p` | KDE Connect, the phone link *(added)* |
 | `mod+Shift+w` / `mod+Shift+b` | GNOME Wi-Fi / Bluetooth panels *(if added)* |
 
 ---
