@@ -9,6 +9,8 @@
 .secrets
 *.secret
 *.secrets
+# secret files: ~/.config/secrets/secrets_NAME (Q53, 2026-12-05)
+secrets_*
 .env
 .env.*
 *.env
