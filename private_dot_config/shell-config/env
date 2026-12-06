@@ -84,10 +84,12 @@ export KEEPASS_FILE="$HOME/keepass_syncthing/passwords.kdbx"
 
 # --- Backups and logs --------------------------------------------------------------------------
 
-export BACKUPS_FOLDER="$HOME/Backups"
-export MISC_HOME_BACKUPS_DIR="$BACKUPS_FOLDER"
-export NON_HOME_BACKUPS="$MISC_HOME_BACKUPS_DIR/non_home_backups"
-export ETC_BACKUPS="$NON_HOME_BACKUPS/etc_backups"
+export BACKUPS="$HOME/backups"   # every backup, one folder per source (Q86)
+# Old names, kept as copies until 2026-12-20, then removed:
+export BACKUPS_FOLDER="$BACKUPS"
+export MISC_HOME_BACKUPS_DIR="$BACKUPS"
+export NON_HOME_BACKUPS="$BACKUPS"
+export ETC_BACKUPS="$BACKUPS/etc"
 export LOGS="/var/log/mylogs"
 export HOME_LOGS="$GIT_CONTROLLED/logs"
 
