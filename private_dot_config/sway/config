@@ -202,3 +202,6 @@ mode passthrough {
   bindsym $mod+Escape mode default
 }
 bindsym $mod+n exec sway-test
+
+# claude_run: run what Claude prepared (asks first)
+bindsym $mod+Shift+r exec $term -e bash -c "claude_run; exec bash"

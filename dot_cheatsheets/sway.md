@@ -35,6 +35,7 @@ Bindings marked *(added)* are ours, not Sway's defaults. Ones marked *(if added)
 | `mod+/` | Cheat sheet picker *(added)* |
 | `mod+i` | GNOME Settings *(added)* |
 | `mod+p` | KDE Connect, the phone link *(added)* |
+| `mod+Shift+r` | Run what Claude prepared (`claude_run`) *(added)* |
 | `mod+n` | Test sway (`sway-test`) *(added)* |
 | `mod+Escape` | Keys back from passthrough *(added)* |
 | `mod+Shift+w` / `mod+Shift+b` | GNOME Wi-Fi / Bluetooth panels *(if added)* |
