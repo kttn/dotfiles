@@ -1,0 +1,137 @@
+# env: every environment variable and PATH setting, in one place.
+# Lives in ~/.config/shell-config/ (with `aliases` and `functions`), kept by chezmoi
+# (the dotfiles repo); in symlink mode, editing it here edits chezmoi's copy.
+#
+# Loaded by:
+#   ~/.profile  at login, before sway starts, so sway, its keys, and every program
+#               and terminal it starts have all of this
+#   ~/.bashrc   again in each new terminal, so a change here shows up without logging out
+#   timers      each scheduled job's service loads it before run-job (scripts/jobs/timers/)
+#
+# Rules for this file:
+#   - plain sh only (the timers' services and ~/.profile load it with sh): no [[ ]], no arrays
+#   - safe to load more than once (PATH entries are added only if missing)
+#   - prints nothing
+#   - no secrets: those go in ~/.config/secrets/secrets_NAME (never in git)
+#   - aliases and functions are not here: they're terminal-only, in `aliases` and `functions`
+#
+# Lines marked TODO are known to need work later (see LinuxSetupRejig/TODO.md).
+
+
+# --- This folder ------------------------------------------------------------------------
+
+export GIT_CONTROLLED="$HOME/git_controlled"
+export SHELL_CONFIG_DIR="$HOME/.config/shell-config"   # env, aliases, functions (was git_controlled/aliases+envvars)
+export SHELL_ENV="$SHELL_CONFIG_DIR/env"               # this file
+export FUNCTIONS="$SHELL_CONFIG_DIR/functions"
+# Old name for this file, still used by old scripts that source it ("$BACKUP_ENV_VARS").
+# It now points at this file. TODO: switch those scripts to $SHELL_ENV, then remove.
+export BACKUP_ENV_VARS="$SHELL_ENV"
+export BEV="$BACKUP_ENV_VARS"
+
+
+# --- Email -------------------------------------------------------------------------------
+
+# Where run-job sends failure reports (and the weekly report, later)
+export REPORT_EMAIL="n.koziolek@live.ca"
+
+
+# --- Editor -----------------------------------------------------------------------------
+
+export EDITOR=nvim
+export VISUAL=nvim
+
+
+# --- Notes --------------------------------------------------------------------------------
+
+export SECOND_BRAIN="$GIT_CONTROLLED/my_notes"
+# zk (installed, not used now; maybe later): set ZK_NOTEBOOK_DIR here if it comes back. Its old folder (dont_rename---the_system_logseq_graph) is gone.
+export LOGSEQ_GRAPH_LOCATION="$SECOND_BRAIN/logseq"
+export LOGSEQ_GRAPH_LOCATION_2="$SECOND_BRAIN/new_graph"
+export MYLOG="$HOME/MyLog"
+export INBOX_ARCHIVE="$HOME/My Inbox-Archive"
+export FREEMIND="$HOME/snap/freemind/4"
+
+
+# --- Agent sandbox (Claude / DeepSeek container) --------------------------------------------
+
+export ARCHITECTURE_DOCKER_CONTAINER_DIR="$SECOND_BRAIN/new_obsidian/agent-sandbox/"
+export ARCH_DIR="$ARCHITECTURE_DOCKER_CONTAINER_DIR/Working/"    # Working, on this machine
+# Where commands write output for Claude to read (LinuxSetupRejig/CLAUDE.md):
+#   some-command >| "$CLAUDE_OUT" 2>&1
+export CLAUDE_OUT="$ARCH_DIR/LinuxSetupRejig/host/out.txt"
+
+
+# --- Scripts and programs (locations) --------------------------------------------------------
+
+export HOME_SCRIPTS="$GIT_CONTROLLED/scripts"
+export LLM_PROMPT_ONE="$HOME/programs/connect_to_ollama_chat/notes_assistant.prologue"
+export JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64"
+
+
+# --- Tasks and passwords ---------------------------------------------------------------------
+
+export TASKS_ORG="$HOME/ical_task_files"
+export DECSYNC="$TASKS_ORG/tasks/d02ece4d-1f33-4d00-8498-b45c1b071b4c/v2/SM-N981U1-DecSyncCC-54306"
+export TODO_DIR="$HOME/todotxt"
+export TODO_FILE="$TODO_DIR/todo.txt"
+export DONE_FILE="$TODO_DIR/done.txt"
+export REPORT_FILE="$TODO_DIR/report.txt"
+export KEEPASS_FILE="$HOME/keepass_syncthing/passwords.kdbx"
+
+
+# --- Backups and logs --------------------------------------------------------------------------
+
+export BACKUPS_FOLDER="$HOME/Backups"
+export MISC_HOME_BACKUPS_DIR="$BACKUPS_FOLDER"
+export NON_HOME_BACKUPS="$MISC_HOME_BACKUPS_DIR/non_home_backups"
+export ETC_BACKUPS="$NON_HOME_BACKUPS/etc_backups"
+export LOGS="/var/log/mylogs"
+export HOME_LOGS="$GIT_CONTROLLED/logs"
+
+
+# --- Script paths ----------------------------------------------------------------------------
+# Env vars that hold a script's path. TODO: each becomes a command in scripts/bin
+# (principles.md, "Env vars vs PATH"); cron's go first, after a look at ESSW and PESSW.
+
+# cron jobs and their email wrappers (ESSW: shell scripts, PESSW: Python scripts)
+export ESSW="$HOME_SCRIPTS/email_script_status_wrapper/email_script_status_wrapper.sh"
+export ESSW_LOG="$HOME_SCRIPTS/email_script_status_wrapper/LOG-email_script_status_wrapper.sh.log"
+export PESSW="$HOME_SCRIPTS/email_script_status_wrapper/python_email_script_status_wrapper.py"
+export NASPCB="$HOME_SCRIPTS/nightly_apt_snap_pip_cron_backups/nightly_apt_snap_pip_cron_backups.sh"
+export NHGC_DIR="$HOME_SCRIPTS/nightly_home_git_commits"
+export NHGC="$NHGC_DIR/nightly_home_git_commits.sh"
+export NHGC_LOG="$NHGC_DIR/nightly_home_git_commits.sh.cron.log"
+export NHGP="$HOME_SCRIPTS/nightly_home_git_pushes/nightly_home_git_pushes.sh"
+export MRUIB="$HOME_SCRIPTS/monthly_reddit_user_info_backup/monthly_reddit_user_info_backup.py"
+
+# others
+export ETC_COMMIT_SCRIPT="/usr/local/bin/nightly_etc_commit.sh"
+
+
+# --- PATH -------------------------------------------------------------------------------------
+# All PATH settings are here (principles.md, "Login and what's always set").
+# path_front / path_back add a folder only if it isn't already on PATH, so loading
+# this file again (each terminal, each scheduled job) doesn't pile up duplicates.
+
+path_front() { case ":$PATH:" in *":$1:"*) ;; *) PATH="$1:$PATH" ;; esac; }
+path_back()  { case ":$PATH:" in *":$1:"*) ;; *) PATH="$PATH:$1" ;; esac; }
+
+path_front "$HOME/go/bin"
+path_front "$HOME/.cargo/bin"          # what ~/.cargo/env does
+path_front "$HOME/.local/bin"          # things pip, pipx and other installers put there
+path_front "$HOME_SCRIPTS/bin"         # my own commands (links), first so they win
+path_back  "$HOME/zk"
+# TODO: remove once the scripts used from here are linked in scripts/bin
+path_back  "$HOME_SCRIPTS"
+
+# Drop repeats, keeping the first of each: some come from the system, not from here
+# (/snap/bin is added twice by /etc). An empty entry (::, which means "this folder") goes too.
+_p=; _ifs=$IFS; IFS=:
+for _d in $PATH; do
+    case ":$_p:" in *":$_d:"*) ;; *) [ -n "$_d" ] && _p=${_p:+$_p:}$_d ;; esac
+done
+IFS=$_ifs; PATH=$_p; unset _p _d _ifs
+
+export PATH
+unset -f path_front path_back

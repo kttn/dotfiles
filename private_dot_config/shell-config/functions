@@ -1,0 +1,89 @@
+# functions: shell functions for terminals only. Loaded by ~/.bashrc.
+# Env vars are in `env`, aliases in `aliases`.
+# Lines marked TODO are known to need work later (see LinuxSetupRejig/TODO.md).
+
+
+# --- Notes ----------------------------------------------------------------------------------------
+
+# n NAME: open a file from the ontology by its exact file name
+n() {
+    local target
+    target=$(find "$SECOND_BRAIN/the_ontology" -name "$1" -type f | head -n 1)
+    if [[ -n "$target" ]]; then
+        nvim "$target"
+    else
+        echo "Error: '$1' not found in $SECOND_BRAIN/the_ontology"
+    fi
+}
+
+# lft: the log-first app. The ( ) runs it in a subshell, so the cd doesn't change your folder.
+lft() {
+    (cd "$ARCH_DIR/20261129013226_the-endeavour/lft_app" && ./lft "$@")
+}
+
+
+# --- Agent sandbox ---------------------------------------------------------------------------------
+# Start a fresh, disposable container in the agent sandbox. launch-claude uses the Claude
+# subscription; launch-deepseek points the same Claude Code at DeepSeek's models. Both drop
+# into the container's own shell when the program exits, so you can relaunch without a new
+# container. Their keys come from agent-sandbox/.env.secrets, which docker-compose reads.
+# All start in /workspace (Working), where CLAUDE.md asks which project the session is for.
+
+launch-agent-sandbox() {
+    (cd "$ARCHITECTURE_DOCKER_CONTAINER_DIR" && docker-compose run --rm agent)
+}
+
+launch-claude() {
+    (cd "$ARCHITECTURE_DOCKER_CONTAINER_DIR" && \
+     docker-compose run --rm agent bash -ic "cd /workspace; claude; exec bash")
+}
+
+launch-deepseek() {
+    (cd "$ARCHITECTURE_DOCKER_CONTAINER_DIR" && \
+     docker-compose run --rm \
+       -e DEEPSEEK_MODEL=deepseek-flash \
+       agent bash -ic "cd /workspace; /workspace/node_modules/.bin/deepseek-cli; exec bash")
+}
+
+
+# --- Text to speech ----------------------------------------------------------------------------------
+# TODO: these become commands in scripts/bin (tts is an alias, in `aliases`).
+
+tts2() {
+    read -rp "Input file name (of text to be converted to speech): " INPUT_FILENAME
+    read -rp "Output file name (<output.mp3>): " OUTPUT_FILENAME
+    "$HOME_SCRIPTS/text_to_speech_reader_py/text_to_speech_reader_2.py" \
+        "$INPUT_FILENAME" \
+        -speed 0.65 \
+        -file "$OUTPUT_FILENAME"
+}
+
+tts3() {
+    read -rp "Input file name (of text to be converted to speech): " INPUT_FILENAME
+    read -rp "Output file name (<output.mp3>): " OUTPUT_FILENAME
+    "$HOME_SCRIPTS/text_to_speech_reader_py/text_to_speech_reader_v1_w_markdown_removal.py" \
+        "$INPUT_FILENAME" \
+        -speed 0.65 \
+        -file "$OUTPUT_FILENAME"
+}
+
+
+# --- Other ---------------------------------------------------------------------------------------------
+
+# gc is now the command acq (scripts/ai/acq), 2026-12-05.
+
+# cdf [WORDS]: pick any folder in home with fzf and go there (ff -d does the picking; see scripts/search/ff).
+cdf() {
+    local dir
+    dir=$(ff -d "$@") && [ -n "$dir" ] && cd -- "$dir"
+}
+
+# bt: turn bluetooth on or off
+bt() {
+    if bluetoothctl show | grep -q "Powered: yes"; then
+        bluetoothctl power off
+    else
+        rfkill unblock bluetooth
+        bluetoothctl power on
+    fi
+}

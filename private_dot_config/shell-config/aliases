@@ -1,0 +1,147 @@
+# aliases: aliases and shell options for terminals only. Loaded by ~/.bashrc.
+# Env vars are in `env`, functions in `functions`.
+# Lines marked TODO are known to need work later (see LinuxSetupRejig/TODO.md).
+
+
+# --- Shell options -------------------------------------------------------------------------
+
+set -o vi           # vi keys on the command line
+set -o noclobber    # > won't overwrite an existing file (use >| to force)
+
+
+# --- Shell history -------------------------------------------------------------------------
+# Every command kept (up to a million lines: years), with its date and time, written to the
+# file as soon as it runs, so tmux panes and terminals don't lose each other's commands and
+# a crash loses nothing. `history` shows the times; Ctrl+R searches it.
+#   - Its own file, ~/.local/state/bash/history, not ~/.bash_history: a bash started without
+#     this config (bash --norc, a rescue shell) uses the default size and would cut
+#     ~/.bash_history to 500 lines, but never touches this file. The first time, the old
+#     ~/.bash_history is copied in (and left where it is).
+#   - HISTFILE is set before the sizes: setting HISTFILESIZE trims the file at once.
+#   - Start a command with a space to keep it out of history (e.g. one holding a password).
+#   - Each terminal's Up arrow shows its own commands; a new terminal sees everyone's.
+#     `history -n` pulls in what other terminals have run since.
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/bash/history"
+if [ ! -e "$HISTFILE" ]; then
+    mkdir -p "${HISTFILE%/*}"
+    ( umask 077; if [ -f "$HOME/.bash_history" ]; then cp "$HOME/.bash_history" "$HISTFILE"; else : > "$HISTFILE"; fi )
+fi
+HISTSIZE=1000000
+HISTFILESIZE=1000000
+HISTTIMEFORMAT='%F %T  '
+HISTCONTROL=ignoreboth          # skip a repeat of the last command, and commands starting with a space
+shopt -s histappend             # add to the file, never overwrite it
+shopt -s cmdhist                # a multi-line command is saved as one entry
+# write each command to the file as it runs (added once, even if this file is loaded again)
+case "${PROMPT_COMMAND:-}" in
+    *"history -a"*) ;;
+    *) PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}" ;;
+esac
+
+
+# --- fzf: fuzzy finding in every terminal ----------------------------------------------------
+# Ctrl+T  pick files below this folder (their paths go into the command line)
+# Alt+C   pick a folder below this folder and cd into it
+# Ctrl+R  search command history
+# Lists come from rg (skips .git and git-ignored files; follows the machine-wide ignore list),
+# folders from find. fzf here is 0.44 (Debian), so the keys come from its key-bindings file
+# (`eval "$(fzf --bash)"` needs 0.48+). Works in vi mode too.
+if command -v fzf >/dev/null; then
+    if command -v rg >/dev/null; then
+        export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'
+    else
+        export FZF_DEFAULT_COMMAND='find . -path "*/.git" -prune -o -type f -print'
+    fi
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='find . \( -name .git -o -name node_modules -o -name venv -o -name .venv -o -name __pycache__ \) -prune -o -type d -print 2>/dev/null | sed 1d'
+    export FZF_DEFAULT_OPTS='--height 40% --reverse'
+    for f in /usr/share/doc/fzf/examples/key-bindings.bash /usr/share/fzf/key-bindings.bash; do
+        [ -f "$f" ] && { . "$f"; break; }
+    done
+fi
+
+
+# zoxide: `z NAME` jumps to the folder you use most that matches NAME; `zi` picks from a list (fzf).
+# It learns from every cd. (Agreed 2026-12-05; install: sudo apt install zoxide.)
+command -v zoxide >/dev/null && eval "$(zoxide init bash)"
+
+
+# --- Shorter commands --------------------------------------------------------------------------
+
+alias ex='exit'
+alias v='nvim'
+alias py='python3'
+alias cm='chezmoi '                      # was in .my_aliases, which was never loaded
+alias t='todo-txt'
+alias venv='source venv/bin/activate'
+alias xclipp='wl-copy'    # send output to the clipboard: cmd | xclipp  (Wayland; was xclip, which sway's native apps don't always see)
+# (alias n='nano' removed: it clashed with the function n, so the function was being
+#  defined as `nano`; n is now only the ontology search in `functions`)
+
+
+# --- Commands with options built in ----------------------------------------------------------
+
+alias ls='ls -la --color=auto'
+alias grep='grep --colour=auto'
+alias shred='sudo shred -u -z -n 3'
+
+
+# --- Go to a folder -------------------------------------------------------------------------------
+
+alias s='cd "$HOME_SCRIPTS"'
+alias p='cd ~/git_controlled/programs'
+alias sb='cd "$SECOND_BRAIN"'
+alias ub='cd /usr/local/bin'
+alias l='cd "${XDG_STATE_HOME:-$HOME/.local/state}/logs"'   # every job's log (run-job); replaces Ubuntu's l (ls -CF)
+# (vl, for /var/log/mylogs, removed 2026-12-05: nothing logs there any more)
+
+
+# --- Open a file in the editor -------------------------------------------------------------------
+
+alias rc='nvim ~/.bashrc'
+alias so='source ~/.bashrc'
+alias a='nvim "$SHELL_CONFIG_DIR/aliases"'      # this file
+alias ct='timers'      # the scheduled jobs (was crontab -e; jobs are systemd timers now)
+alias ce='nvim "$HOME/cronerrors.txt"'
+alias back='nvim "$HOME/Backups/t490_clonezilla_backup_proof.txt"'
+alias tmux_conf='nvim ~/.tmux.conf'
+alias tmux_conf_r='tmux source-file ~/.tmux.conf'
+alias tmux_help='nvim "$SECOND_BRAIN/tmux_commands.md"'
+alias sway_help='nvim ~/.cheatsheets/sway.md'
+alias nvimconfig='nvim "$HOME/.config/nvim/init.lua"'   # was init.vim (gone since the new config, D6)
+
+
+# --- Scripts -----------------------------------------------------------------------------------
+# TODO: each becomes a command in scripts/bin.
+
+alias tts='$HOME_SCRIPTS/text_to_speech_reader_py/text_to_speech_reader_2.py'   # was text_to_speech_reader.py, which is gone (Nick, 2026-12-05: use 2)
+# hier is now the command logseq_hierarchy-view; hier2, hier3 dropped (2026-12-05).
+# etcbackup is now the command backup_etc (2026-12-05).
+
+
+# --- Sound ---------------------------------------------------------------------------------------
+
+alias bing='aplay "$HOME/Music/Sounds/ringback1.wav"'
+
+
+# --- Backups -------------------------------------------------------------------------------------
+
+alias idrive='cd /opt/IDriveForLinux/bin ; ./idrive'      # IDrive client (not working properly?)
+alias bs='sudo nvim /opt/IDriveForLinux/idriveIt/user_profile/nick/n.koziolek@live.ca/Backup/DefaultBackupSet/BackupSet.trans'
+
+
+# --- SSH (LAN) -------------------------------------------------------------------------------------
+
+alias 1='ssh maintenance@10.0.0.3'      # t430, "maintenance" (for changes to the main account)
+alias 2='ssh nserv@10.0.0.3'            # t430, main account
+alias 3='ssh beth@10.0.0.4'             # beth-iMac
+alias 4='ssh backup-server@10.0.0.5'    # backup-server3040
+
+
+# --- t430 -------------------------------------------------------------------------------------------
+# These work on the t430 only (they use its ~/Desktop/bash_scripts/); kept on purpose (Nick, 2026-12-04).
+
+alias ns='nvim "$HOME/Desktop/bash_scripts/NightScript.sh"'
+alias noise='source "$HOME/Desktop/bash_scripts/NightScript.sh"'
+alias pkf='pkill firefox'       # stop the noise
+alias vol='bash ~/Desktop/bash_scripts/t430volume.sh'    # volume: vol <0-100>
