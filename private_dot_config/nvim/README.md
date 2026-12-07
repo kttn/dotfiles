@@ -54,13 +54,27 @@ Completion comes from nvim itself (0.11+) once a language server is running: sug
 | `Space e v` / `e p` / `s v` | edit `init.lua` / edit `plugins.lua` / reload |
 | `Esc` | clear search highlighting |
 
+## Folding and outline (markdown)
+
+Markdown files fold by heading: each heading folds its section. Files open unfolded. (`after/ftplugin/markdown.lua`; other files still fold by `{{{ }}}` markers.)
+
+| Keys | Does |
+|---|---|
+| `za` | fold / unfold the section the cursor is in |
+| `zc` / `zo` | close / open that section's fold |
+| `zM` / `zR` | fold everything / unfold everything |
+| `zm` / `zr` | fold one heading level more / less (e.g. `zM` then `zr` shows only the top headings) |
+| `zj` / `zk` | jump to the next / previous fold |
+| `gO` | outline: every heading in a side window; Enter jumps there, `:q` closes it |
+| `Space m f` | this file: switch between heading folds and `{{{ }}}` marker folds |
+
 ## Settings worth knowing
 
 - **Auto-save:** files are written when you leave insert mode, change text in normal mode, or switch away from nvim.
 - **Undo survives closing:** undo history is kept in `~/.local/state/nvim/undo/`.
 - **Files changed elsewhere** are reloaded when nvim gets focus (needs tmux's `focus-events on`).
 - **Colours:** transparent background; markdown headings red → orange → yellow → green → cyan → magenta; italics gold; `==text==` black on yellow; `{{{`/`}}}` green; lines starting `!!!` yellow.
-- **Folding** by `{{{` and `}}}` markers. Relative line numbers, cursor line and column. Search ignores case until you type a capital.
+- **Folding** by `{{{` and `}}}` markers; markdown by heading (keys above). Relative line numbers, cursor line and column. Search ignores case until you type a capital.
 - Unused language providers (Python, Node, Perl, Ruby) are off, which speeds start-up.
 
 ## On a new machine
