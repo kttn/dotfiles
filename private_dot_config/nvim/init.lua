@@ -114,8 +114,45 @@ au("FileType", {
 au({ "InsertLeave", "TextChanged", "FocusLost" }, {
   callback = function(ev)
     local b = vim.bo[ev.buf]
-    if b.modifiable and not b.readonly and b.buftype == "" and vim.api.nvim_buf_get_name(ev.buf) ~= "" then
+    if b.modifiable and not b.readonly and b.buftype == "" and vim.api.nvim_buf_get_name(ev.buf) ~= "" and not vim.b[ev.buf].autosave_off then
       vim.api.nvim_buf_call(ev.buf, function() vim.cmd("silent! update") end)
+    end
+  end,
+})
+
+-- Leaving without keeping changes (auto-save has already written them):
+-- Space u o puts the file back as it was when opened (undo history, then written);
+-- Space a t turns auto-save off and on for this file (off: :q! leaves without saving, as usual).
+au("BufReadPost", { callback = function(ev)   -- after the undo history is loaded
+  vim.schedule(function() if vim.api.nvim_buf_is_valid(ev.buf) then vim.b[ev.buf].opened_at = vim.api.nvim_buf_call(ev.buf, vim.fn.changenr) end end)
+end })
+vim.keymap.set("n", "<leader>uo", function()
+  local n = vim.b.opened_at
+  if not n then print("not known how this file was when opened"); return end
+  vim.cmd("undo " .. n); vim.cmd("silent! update")
+  print("back to how it was when opened (Space u o again does nothing; u / Ctrl+r still move through the history)")
+end, { desc = "undo back to how the file was when opened" })
+vim.keymap.set("n", "<leader>at", function()
+  vim.b.autosave_off = not vim.b.autosave_off
+  print(vim.b.autosave_off and "auto-save OFF for this file (:q! leaves without saving)" or "auto-save ON for this file")
+end, { desc = "auto-save off / on for this file" })
+
+-- Swap files (Q97a, 2026-12-06): kept, because they show when a file is open in another nvim.
+-- Open in another running nvim: this one opens it read-only, with a message (no overwriting each other).
+-- A stale swap (its nvim gone) with nothing unsaved: deleted without asking (auto-save keeps the file current).
+-- A stale swap with unsaved changes (a crash mid-edit): nvim's usual question, so they can be recovered.
+for _, g in ipairs({ "nvim.swapfile", "nvim_swapfile" }) do pcall(vim.api.nvim_del_augroup_by_name, g) end  -- nvim's own: "edit anyway"
+au("SwapExists", {
+  callback = function()
+    local info = vim.fn.swapinfo(vim.v.swapname)
+    local pid = tonumber(info.pid) or 0
+    if pid > 0 and vim.uv.kill(pid, 0) == 0 then
+      vim.v.swapchoice = "o"
+      vim.schedule(function()
+        vim.notify("Already open in another nvim (process " .. pid .. "): read-only here.", vim.log.levels.WARN)
+      end)
+    elseif (tonumber(info.dirty) or 0) == 0 then
+      vim.v.swapchoice = "d"
     end
   end,
 })

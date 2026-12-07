@@ -53,6 +53,8 @@ Completion comes from nvim itself (0.11+) once a language server is running: sug
 | `Space s s` | start or stop saving the session (`:Obsess`) |
 | `Space e v` / `e p` / `s v` | edit `init.lua` / edit `plugins.lua` / reload |
 | `Esc` | clear search highlighting |
+| `Space u o` | put the file back as it was when opened (auto-save has already written your changes; this undoes them and writes again) |
+| `Space a t` | auto-save off / on for this file; while off, `:q!` leaves without saving, as usual |
 
 ## Folding and outline (markdown)
 
@@ -70,7 +72,8 @@ Markdown files fold by heading: each heading folds its section. Files open unfol
 
 ## Settings worth knowing
 
-- **Auto-save:** files are written when you leave insert mode, change text in normal mode, or switch away from nvim.
+- **Auto-save:** files are written when you leave insert mode, change text in normal mode, or switch away from nvim. To leave without keeping changes: `Space u o` (back to how it was when opened), or `Space a t` first (auto-save off for that file).
+- **Swap files:** kept, so a file open in another nvim opens read-only here, with a message. Stale ones (their nvim gone, nothing unsaved) are deleted without asking; only a crash mid-edit still asks, so the changes can be recovered (Q97a).
 - **Undo survives closing:** undo history is kept in `~/.local/state/nvim/undo/`.
 - **Files changed elsewhere** are reloaded when nvim gets focus (needs tmux's `focus-events on`).
 - **Colours:** transparent background; markdown headings red → orange → yellow → green → cyan → magenta; italics gold; `==text==` black on yellow; `{{{`/`}}}` green; lines starting `!!!` yellow.
