@@ -48,6 +48,7 @@ bindsym $mod+i exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 
 ### Startup programs
 exec login-only mako
+exec login-only /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1   # password window (apps that need root, e.g. Timeshift)
 exec login-only nm-applet --indicator
 exec login-only env QT_QPA_PLATFORM=xcb copyq
 # Night mode (yellow tint)

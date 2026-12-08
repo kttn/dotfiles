@@ -203,6 +203,7 @@ Background modes: `fill` (crop to cover), `fit` (letterbox), `stretch`, `center`
 
 ```
 exec login-only mako                   # notifications
+exec login-only /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1   # password window (Timeshift...)
 exec login-only nm-applet --indicator  # network tray icon
 exec login-only env QT_QPA_PLATFORM=xcb copyq   # clipboard history
 exec login-only gammastep -O 3000      # night mode
