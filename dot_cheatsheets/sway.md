@@ -32,6 +32,7 @@ Bindings marked *(added)* are ours, not Sway's defaults. Ones marked *(if added)
 | `mod+Shift+q` | Close the focused window |
 | `mod+c` | Pick a config, script, job or doc and open it (`config-launcher`) *(added)* |
 | `mod+t` | Scheduled jobs: list, what each does, next and last run; open, run now (`timers`) *(added)* |
+| `mod+Shift+t` | Timeshift (password window, then Timeshift; `timeshift-open`) *(added)* |
 | `mod+/` | Cheat sheet picker *(added)* |
 | `mod+i` | GNOME Settings *(added)* |
 | `mod+p` | KDE Connect, the phone link *(added)* |
@@ -295,6 +296,7 @@ bindsym Print exec sh -c 'grim -g "$(slurp)" - | wl-copy'
 bindsym Shift+Print exec sh -c 'grim - | wl-copy'
 bindsym $mod+c exec $term -e config-launcher
 bindsym $mod+t exec $term -e timers
+bindsym $mod+Shift+t exec timeshift-open
 bindsym Ctrl+Alt+s exec copy-stamp
 ```
 

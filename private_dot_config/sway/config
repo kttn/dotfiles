@@ -173,6 +173,8 @@ include /etc/sway/config.d/*
 bindsym $mod+c exec $term -e config-launcher
 # the scheduled jobs: list, preview, open, run now (scripts/jobs/timers/timers)
 bindsym $mod+t exec $term -e timers
+# Timeshift window (its own launcher shows nothing under sway): scripts/sway/timeshift-open
+bindsym $mod+Shift+t exec timeshift-open
 
 
 # Battery notification script (mine),  runs on startup
