@@ -175,6 +175,7 @@ bindsym $mod+c exec $term -e config-launcher
 bindsym $mod+t exec $term -e timers
 # Timeshift window (its own launcher shows nothing under sway): scripts/sway/timeshift-open
 bindsym $mod+Shift+t exec timeshift-open
+for_window [app_id="timeshift-open"] floating enable, resize set 600 200
 
 
 # Battery notification script (mine),  runs on startup
