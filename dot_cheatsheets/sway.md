@@ -205,6 +205,11 @@ Background modes: `fill` (crop to cover), `fit` (letterbox), `stretch`, `center`
 ```
 exec login-only mako                   # notifications
 exec login-only /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1   # password window (Timeshift...)
+exec login-only update-notifier         # update notices
+exec login-only gsd-disk-utility-notify # a disk is failing (/usr/libexec)
+exec login-only gsd-housekeeping        # low disk space; trash and temp clean-up (/usr/libexec)
+exec login-only gsd-datetime            # automatic time zone (/usr/libexec)
+exec login-only udiskie --tray          # USB drives mount when plugged in
 exec login-only nm-applet --indicator  # network tray icon
 exec login-only env QT_QPA_PLATFORM=xcb copyq   # clipboard history
 exec login-only gammastep -O 3000      # night mode

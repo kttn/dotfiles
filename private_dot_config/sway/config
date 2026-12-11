@@ -49,6 +49,12 @@ bindsym $mod+i exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 ### Startup programs
 exec login-only mako
 exec login-only /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1   # password window (apps that need root, e.g. Timeshift)
+# GNOME's login helpers that sway doesn't start (Nick, 2026-12-10, 1067)
+exec login-only update-notifier                            # update notices
+exec login-only /usr/libexec/gsd-disk-utility-notify       # a disk is failing
+exec login-only /usr/libexec/gsd-housekeeping              # low disk space; old trash and temp files
+exec login-only /usr/libexec/gsd-datetime                  # automatic time zone
+exec login-only udiskie --tray                             # USB drives mount when plugged in
 exec login-only nm-applet --indicator
 exec login-only env QT_QPA_PLATFORM=xcb copyq
 # Night mode (yellow tint)
@@ -169,7 +175,11 @@ bar {
     }
 }
 
-include /etc/sway/config.d/*
+# Hand the display settings to systemd and D-Bus, so programs they start (e.g. Deja Dup's nightly run) can open
+# windows. Was: include /etc/sway/config.d/* (the same two lines, but they ran inside sway-test too, leaving
+# systemd pointing at the test sway's display after it closed: Deja Dup failed nightly, 2026-12-06..10).
+exec login-only systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
+exec login-only dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
 bindsym $mod+c exec $term -e config-launcher
 # the scheduled jobs: list, preview, open, run now (scripts/jobs/timers/timers)
 bindsym $mod+t exec $term -e timers
