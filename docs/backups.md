@@ -1,115 +1,140 @@
 # Backups
 
-What on this laptop (the t490) is backed up, where to, how often, how you'd know it failed, and how to get things back.
+What on this laptop (the t490) is backed up, where to, how often, how you hear when one fails, and how to get things back.
+
+Names say what kind of thing they are (SCRIPT:, TIMER:, ALIAS:, KEY:, …); see DOC:README.
 
 ## At a glance
 
 | What | Kept by | Where to | When | If it fails |
 |---|---|---|---|---|
-| All of home (`~`) | Déjà Dup, run by `backup_deja-dup` | the t430 server (`nserv@10.0.0.3`, over sftp) | nightly 03:30 | email; health report |
-| The system (not home) | Timeshift | the laptop's own disk (`/timeshift`) | hourly | health report |
-| Every git repo in `~/git_controlled` | `backup_git` | GitHub, branch `backup/nightly` | nightly 02:00 | email; health report |
-| The whole disk, bootable | Clonezilla, by hand | two USB images | now and then | the log (`back`) |
-| Firefox bookmarks and settings | `backup_firefox` | `~/backups/firefox/` | nightly 00:30 | email |
-| Spotify playlists | `backup_spotify` | `~/backups/spotify/` | nightly 00:00 | email |
-| What's installed | `backup_package-lists` | `~/backups/package-lists/` | nightly 01:00 | email |
-| `/etc`, encrypted | `backup_etc`, by hand | `~/backups/etc/` | when you run it | — |
-| Notes and the KeePass file | `backup_notes-usb`, by hand | a USB stick you pick | when you run it | — |
-| (unknown) | IDrive | IDrive's cloud | continuous | not checked yet |
+| All of home (`~`) | APP:Déjà Dup, run by SCRIPT:backup_deja-dup(sh) | the server on the t430 (`nserv@10.0.0.3`, over sftp) | nightly 03:30 | email; SCRIPT:report_health(py) |
+| The system (everything but home) | APP:Timeshift | the laptop's own disk, FOLDER:/timeshift | at boot, daily, weekly, monthly | SCRIPT:report_health(py) (newest snapshot's age) |
+| Every git repo in FOLDER:~/git_controlled | SCRIPT:backup_git(py) | GitHub, BRANCH:backup/nightly | nightly 02:00 | email; SCRIPT:report_health(py) |
+| The whole disk, bootable | APP:Clonezilla, by hand | two external SSDs, one per night | Monday and Thursday overnight | FILE:~/backups/user-maintained-clonezilla-backups-log.txt |
+| Firefox bookmarks and settings | SCRIPT:backup_firefox(py) | FOLDER:~/backups/firefox | nightly 00:30 | email |
+| Spotify playlists | SCRIPT:backup_spotify(py) | FOLDER:~/backups/spotify | nightly 00:00 | email |
+| What's installed | SCRIPT:backup_package-lists(sh) | FOLDER:~/backups/package-lists | nightly 01:00 | email |
+| FOLDER:/etc, encrypted | SCRIPT:backup_etc(sh), by hand | FOLDER:~/backups/etc | when you run it | — |
+| Notes and the KeePass file | SCRIPT:backup_notes-usb(sh), by hand | a USB stick you pick | when you run it | — |
+| (not checked yet) | APP:IDrive | IDrive's cloud | continuous | — |
 
-Anything in `~/backups/` and `~/archive/` is inside home, so Déjà Dup carries it to the server too.
+FOLDER:~/backups and FOLDER:~/archive are inside home, so APP:Déjà Dup carries them to the server too.
 
-**How you know it's working:** every nightly job runs through `run-job`, which logs it and **emails you only when it fails**. The health report (`report_health`, emailed Sundays) lists the age of each backup and any job that failed. Failure emails come from your Gmail account through msmtp; if they don't show up, look in Junk.
+**How you hear about a failure:** every nightly job runs through SCRIPT:run-job(sh), which logs it and **emails you only when it fails**. SCRIPT:report_health(py), emailed Sundays 10:00, lists each backup's age and any job that failed. The emails go out through PACKAGE:msmtp from your Gmail account; if none arrive, see DOC:jobs-and-email (to come).
 
 ## How it works
 
 ### Home: Déjà Dup
 
-Déjà Dup backs up all of home, minus caches, to the server on the t430. The backups are incremental (each night saves only what changed) and not encrypted.
+APP:Déjà Dup backs up all of home, minus caches, to the server on the t430. Each night saves only what changed since the last backup (incremental). The backups are not encrypted (TODO: encrypt).
 
-Déjà Dup's own "daily" schedule is **off**. A timer runs `backup_deja-dup` at 03:30 instead, because:
-- its own schedule drifts (about a day after the last backup, not a set time);
-- when it fails it says nothing. Under sway it failed every night from 2026-12-06 to 12-10, and there was no backup at all from 2026-11-06 to 12-09, unnoticed.
+APP:Déjà Dup's own "automatic backup" setting is **off**. TIMER:backup_deja-dup starts SCRIPT:backup_deja-dup(sh) at 03:30, which:
+1. checks that you're logged in (APP:Déjà Dup needs your session; a locked or dark screen is fine);
+2. starts APP:Déjà Dup's normal backup and waits for it to end (at most 6 hours);
+3. fails, so you get an email, if APP:Déjà Dup didn't record a new backup.
 
-`backup_deja-dup` starts Déjà Dup's normal backup, waits for it, and fails (so you get an email) if Déjà Dup didn't record a new backup. Déjà Dup needs you **logged in** (it opens a window); a locked or dark screen is fine. If nobody is logged in at 03:30, the run fails and says so, and the timer doesn't retry until the next night.
+If you aren't logged in at 03:30, the run fails and says so; run SCRIPT:backup_deja-dup(sh) yourself once you're back (TODO: do this by itself at login).
 
-What to back up, the destination, and restoring are all still set in Déjà Dup's own window.
+What to back up, where to, and restoring are set in APP:Déjà Dup's own window.
 
 ### The system: Timeshift
 
-Timeshift takes snapshots of the system (not home) every hour, kept on the same disk. They protect against a bad update or a broken setting, not against the disk dying. Open it with **Super+Shift+t** (or Super+d, "Timeshift"); it asks for your password in a small window first. Its own launcher doesn't work under sway, so all three ways run `timeshift-open`.
+APP:Timeshift takes snapshots of the system, not home (FOLDER:/home/nick and FOLDER:/home/rob are excluded). They're for undoing a bad update or a broken setting; they're on the same disk, so they don't help if the disk dies (APP:Clonezilla does).
+
+| Snapshot | When | How many it keeps |
+|---|---|---|
+| boot | 10 minutes after each start-up | 3 |
+| daily | once a day | 3 |
+| weekly | once a week | 1 |
+| monthly | once a month | 1 |
+| hourly | off | — |
+
+Every hour, root's cron runs `timeshift --check`, which takes a snapshot only when one is due; FILE:/etc/cron.d/timeshift-boot takes the boot one. Older snapshots beyond the counts are deleted by APP:Timeshift itself.
+
+**Opening it:** KEY:Super+Shift+t, or KEY:Super+d and "Timeshift", or KEY:Super+c's launch section. All three run SCRIPT:timeshift-open(sh), which asks for your password first. Why it needs its own launcher under sway: DOC:sway, "Apps that need root".
 
 ### Git repos: backup_git
 
-Every repo in `~/git_controlled` is saved each night at 02:00 as a **snapshot**: a commit of everything in it as it is, including half-finished work, on a separate branch, `backup/nightly`, then pushed to GitHub.
+SCRIPT:backup_git(py) saves every repo in FOLDER:~/git_controlled each night at 02:00 as a **snapshot**: a commit of everything in it as it is, half-finished work included, on BRANCH:backup/nightly, which it then pushes to GitHub.
 
-- **Your own branch is never touched.** The snapshot is made separately, so `main`, its history and `git status` stay exactly as you left them. `main` on GitHub moves only when you commit by hand (and `backup_git` pushes it if you forgot).
-- Nothing changed since the last snapshot: no new snapshot.
-- A changed file over 10 MB, or one that looks like it holds a token or private key, stops that repo's snapshot and names the file. The other repos carry on.
-- Settings per repo: `scripts/backups/git/repos.conf`. Left out now: `aliases+envvars` (being retired) and `logs` (stops being a repo).
-- Adding a repo: make a link to it in `~/git_controlled`. A new GitHub repo has to be created on GitHub's website (the `gh` login can push to every repo but can't create one).
+- **Your own branch is never touched.** The snapshot is made with a separate index, so your branch, its history and `git status` stay as you left them. Your branch on GitHub moves only when you commit; if it's ahead of GitHub, SCRIPT:backup_git(py) pushes it too.
+- If nothing changed since the last snapshot, there's no new one.
+- A changed file over 10 MB, or one that looks like it holds a token or a private key, stops that repo's snapshot and names the file. The other repos carry on.
+- It refuses a repo that is mid-merge or on no branch (detached HEAD), and a broken link, and says so.
+- Which repos and what's left out: FILE:scripts/backups/git/repos.conf. A repo is included by linking it into FOLDER:~/git_controlled; making a new repo on GitHub: DOC:git (to come).
 
-This is the rule for every repo (`principles.md`, Backups).
+Every repo gets snapshots (FILE:principles.md, "Backups").
 
 ### The whole disk: Clonezilla
 
-Two bootable Clonezilla images of the whole laptop, made by hand from a USB stick. Each is checked by booting it the next day, and noted in `~/backups/user-maintained-clonezilla-backups-log.txt` (`back` opens it). The Clonezilla stick's image files are in `~/backups/clonezilla-usb-images/`.
+Bootable APP:Clonezilla images of the whole laptop, made by hand from the Clonezilla USB stick: **Monday and Thursday overnight, one external SSD each night**, so there are always two images on two drives. Each image is checked by booting it the next day, and each image and its check get a line in FILE:~/backups/user-maintained-clonezilla-backups-log.txt (ALIAS:`back` opens it). The Clonezilla stick's own files are kept in FOLDER:~/backups/clonezilla-usb-images.
 
 ### Smaller ones
 
-- **Firefox** (`backup_firefox`): each profile's bookmark backups, settings and extension list into `~/backups/firefox/DATE/`, and the full bookmarks-and-history file into `latest/`. No passwords (Firefox Sync and KeePass hold those). Dated folders older than 60 days are removed.
-- **Spotify** (`backup_spotify`): Liked Songs and every playlist, in order, with Spotify's IDs.
-- **Package lists** (`backup_package-lists`): what's installed (apt, snap, pip), the crontab and the timers, so the machine can be rebuilt.
-- **`/etc`** (`backup_etc`): an encrypted copy (tar, then gpg with a passphrase). By hand for now. `/etc` is also kept in git on the laptop by etckeeper, which commits after every update.
-- **Notes to USB** (`backup_notes-usb`): copies the notes and the KeePass file to a USB stick you pick, then unmounts it.
+- **Firefox** (SCRIPT:backup_firefox(py)): for each profile, its bookmark backups, settings and extension list into FOLDER:~/backups/firefox/DATE, and the newest bookmarks-and-history file into `latest/`. No passwords (Firefox Sync and APP:KeePassXC hold those). Dated folders older than 60 days are removed.
+- **Spotify** (SCRIPT:backup_spotify(py)): Liked Songs and every playlist, in order, with Spotify's IDs, one dated folder per run.
+- **Package lists** (SCRIPT:backup_package-lists(sh)): what's installed, for rebuilding the machine: apt (what you installed, and everything), snaps, flatpaks, pip and pipx packages, the crontab and the timers. One dated folder per run, and a copy in `latest/`.
+- **FOLDER:/etc** (SCRIPT:backup_etc(sh)): an encrypted copy (tar, then gpg with a passphrase), by hand. FOLDER:/etc is also kept in git on the laptop by PACKAGE:etckeeper, which commits after every apt run and once a day.
+- **Notes to USB** (SCRIPT:backup_notes-usb(sh)): copies the notes (ENV:$SECOND_BRAIN) and the KeePass file to a USB stick you pick, then unmounts it.
 
-### Archive
+### Where backups made on the laptop go
 
-`~/archive/` holds retired things kept for reference, one `STAMP_name.tar.gz` each (the old `programs`, Logseq's old autosave histories, old scripts). Each was checked against the original before the original was removed.
+FOLDER:~/backups (ENV:$BACKUPS) has one folder per source (`firefox/`, `spotify/`, `package-lists/`, `etc/`, …). A script that saves something makes its own folder there and, if it runs nightly, a dated folder per run.
+
+### The archive
+
+FOLDER:~/archive holds things that are no longer used but kept for reference.
+- Each is one file, `STAMP_name.tar.gz` (a git history as `STAMP_name.bundle`), the stamp being when it was archived.
+- Before the original is deleted, the archive is checked against it: its file count (or, for a bundle, `git bundle verify`).
+- Nothing in it is used by anything; it's carried to the server by APP:Déjà Dup with the rest of home.
 
 ## How to
 
-**Get a file back from last night (home):** open Déjà Dup (Super+d, "Backups") → Restore, pick the date, pick the files.
+**Get a file back from home:** open APP:Déjà Dup (KEY:Super+d, "Backups") → Restore, pick the date, then the files.
 
 **Get a file back from a repo's snapshot:** in that repo,
 ```
 git checkout backup/nightly -- path/to/file
 ```
-That puts last night's version in place (your branch isn't changed; commit it if you want to keep it). To look first: `git show backup/nightly:path/to/file`, or open the `backup/nightly` branch on GitHub. `git log backup/nightly` lists the nights.
+That puts last night's version in place; your branch isn't changed until you commit it. To look first: `git show backup/nightly:path/to/file`, or BRANCH:backup/nightly on GitHub. `git log backup/nightly` lists the nights.
 
-**Undo a bad system update:** Super+Shift+t → pick a snapshot from before it → Restore.
+**Undo a bad system update:** KEY:Super+Shift+t → pick a snapshot from before the update → Restore.
 
-**Run a backup now:** `backup_deja-dup`, `backup_git` (or `backup_git my_notes` for one repo), `backup_firefox`... Or Super+t, pick the job, Ctrl+R.
+**Run a backup now:** run the script (`backup_deja-dup`, `backup_git`, or `backup_git my_notes` for one repo, …), or KEY:Super+t, pick the job, Ctrl+R.
 
-**See whether last night's backups ran:** Super+t (each job's last run and result), or `report_health`.
+**See whether last night's backups ran:** KEY:Super+t (each job's last run and result), or `report_health`.
 
-**Make a Clonezilla image:** boot the Clonezilla stick and make the image as usual; boot the image the next day to check it, and add a line to the log (`back`). (The step-by-step isn't written down yet: TODO.)
+**Make a Clonezilla image:** boot the Clonezilla stick, make the image on that night's SSD, boot the image the next day to check it, and add a line to the log (ALIAS:`back`). (The step-by-step: TODO.)
+
+**Archive something:** `tar -czf ~/archive/$(date +%Y%m%d%H%M%S)_NAME.tar.gz -C PARENT NAME`, compare the file counts (`tar -tzf … | wc -l` against `find PARENT/NAME | wc -l`), then delete the original.
 
 ## Where things are
 
-| | |
+| What | Where |
 |---|---|
-| Job logs | `~/.local/state/logs/NAME.log` (and `NAME.last`: the last run's time and exit code) |
-| Timers | `scripts/jobs/timers/` (Super+t lists them) |
-| `backup_git` settings | `scripts/backups/git/repos.conf` |
-| Déjà Dup settings | its window; `gsettings list-recursively org.gnome.DejaDup` |
-| Déjà Dup's history | `~/.cache/deja-dup/` (one file per backup) |
-| Timeshift settings, logs | `/etc/timeshift/timeshift.json`, `/var/log/timeshift/` |
-| Sent emails | `~/.msmtp.log` (each email and Gmail's answer) |
-| Backups made on the laptop | `~/backups/` (one folder per source; `$BACKUPS`) |
-| Retired things | `~/archive/` |
+| Job logs | `~/.local/state/logs/NAME.log`, and `NAME.last` (the last run's time and exit code) |
+| The timers | FOLDER:scripts/jobs/timers (KEY:Super+t lists them) |
+| SCRIPT:backup_git(py)'s settings | FILE:scripts/backups/git/repos.conf |
+| APP:Déjà Dup's settings | its window, or `gsettings list-recursively org.gnome.DejaDup` |
+| APP:Déjà Dup's record of past backups | FOLDER:~/.cache/deja-dup |
+| APP:Timeshift's settings and logs | FILE:/etc/timeshift/timeshift.json, FOLDER:/var/log/timeshift |
+| APP:Timeshift's snapshots | FOLDER:/timeshift/snapshots |
+| Backups made on the laptop | FOLDER:~/backups (ENV:$BACKUPS) |
+| Archived things | FOLDER:~/archive |
 
 ## When something goes wrong
 
-- **A failure email:** it names the job and ends with its last output. The full log: `~/.local/state/logs/NAME.log`.
-- **`backup_deja-dup` failed, "no logged-in session":** you were logged out at 03:30. Run `backup_deja-dup` once you're back.
-- **`backup_deja-dup` failed, "ended without recording a new backup":** the server may have been off or unreachable. Its own messages: `journalctl --user -t deja-dup`. Open Déjà Dup and "Back Up Now" to see the error.
-- **`backup_git` failed for one repo:** the email names the repo and why (a big file, a token-like file, mid-merge, a push refused). Fix that one; the others were saved.
-- **No failure email, ever:** check `~/.msmtp.log`: each email and whether Gmail accepted it. If Gmail did, look in Junk.
+- **A failure email:** it names the job and ends with its last output; the full log is `~/.local/state/logs/NAME.log`.
+- **SCRIPT:backup_deja-dup(sh), "no logged-in session":** you were logged out at 03:30. Run `backup_deja-dup` once you're back.
+- **SCRIPT:backup_deja-dup(sh), "ended without recording a new backup":** most likely the server was off or unreachable. APP:Déjà Dup's own messages: `journalctl --user -t deja-dup`; or open it and "Back Up Now" to see the error.
+- **SCRIPT:backup_git(py) failed for one repo:** the email names the repo and why (a big file, a token-like file, mid-merge, a refused push). Fix that one; the others were saved.
+- **SCRIPT:report_health(py) says Timeshift's newest snapshot is old:** open APP:Timeshift (KEY:Super+Shift+t); check its log in FOLDER:/var/log/timeshift and that the disk isn't full.
 
 ## Why it's set up this way
 
-- **Snapshots, not nightly commits** (2026-12-08, Q98): the old nightly job committed half-finished work onto your branch, and the push job always said it had succeeded, so failed pushes went unnoticed for months.
-- **Timers, not cron:** a night the laptop was off is caught up as soon as it's back on.
-- **Email only on failure, a weekly report for the rest** (2026-12-05, Q22): no desktop pop-ups.
-- **Déjà Dup on a timer** (2026-12-11, Q103): "it should run at the same time every night".
+- **Snapshots on their own branch, not nightly commits** (2026-12-08): commits made by a job mixed half-finished work into your history, and the old push job reported success when pushes failed.
+- **Timers, not cron:** a night the laptop was off is caught up as soon as it's back on, and every run is logged.
+- **Email only on failure, a weekly report for the rest** (2026-12-05): no desktop pop-ups.
+- **APP:Déjà Dup on a timer** (2026-12-11): it runs at the same time every night, and a failed night sends an email (its own schedule drifted and failed silently).
+- **APP:Clonezilla on two SSDs, alternating:** if one drive or one image is bad, the other is at most a few days older.
