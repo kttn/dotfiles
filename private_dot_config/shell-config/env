@@ -48,8 +48,6 @@ export SECOND_BRAIN="$GIT_CONTROLLED/my_notes"
 # zk (installed, not used now; maybe later): set ZK_NOTEBOOK_DIR here if it comes back. Its old folder (dont_rename---the_system_logseq_graph) is gone.
 export LOGSEQ_GRAPH_LOCATION="$SECOND_BRAIN/logseq"
 export LOGSEQ_GRAPH_LOCATION_2="$SECOND_BRAIN/new_graph"
-export MYLOG="$HOME/MyLog"
-export INBOX_ARCHIVE="$HOME/My Inbox-Archive"
 export FREEMIND="$HOME/snap/freemind/4"
 
 
@@ -67,7 +65,6 @@ export CLAUDE_OUT="$AI_OUT"   # the old name (until 2026-12-06); remove after 20
 # --- Scripts and programs (locations) --------------------------------------------------------
 
 export HOME_SCRIPTS="$GIT_CONTROLLED/scripts"
-export LLM_PROMPT_ONE="$HOME/programs/connect_to_ollama_chat/notes_assistant.prologue"
 export JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64"
 
 
@@ -90,7 +87,6 @@ export BACKUPS_FOLDER="$BACKUPS"
 export MISC_HOME_BACKUPS_DIR="$BACKUPS"
 export NON_HOME_BACKUPS="$BACKUPS"
 export ETC_BACKUPS="$BACKUPS/etc"
-export LOGS="/var/log/mylogs"
 export HOME_LOGS="$GIT_CONTROLLED/logs"
 
 
@@ -111,7 +107,6 @@ export NHGP="$HOME_SCRIPTS/nightly_home_git_pushes/nightly_home_git_pushes.sh"
 export MRUIB="$HOME_SCRIPTS/monthly_reddit_user_info_backup/monthly_reddit_user_info_backup.py"
 
 # others
-export ETC_COMMIT_SCRIPT="/usr/local/bin/nightly_etc_commit.sh"
 
 
 # --- PATH -------------------------------------------------------------------------------------
