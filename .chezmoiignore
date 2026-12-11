@@ -1,0 +1,3 @@
+# the docs stay in the repo; chezmoi does not copy them into ~
+docs
+docs/**
