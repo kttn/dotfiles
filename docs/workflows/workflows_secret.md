@@ -29,14 +29,15 @@ A password or token a program needs: a file in `FOLDER:$SECRETS_DIR`, readable o
 3. **you** (value): Open the file in `APP:nvim` (`KEY:Super+c`, type `secret`) and paste the value in (`DOC:secrets_handling`([../secrets/secrets_handling.md](../secrets/secrets_handling.md)))
 4. **you** (read): Have the program read the file when it needs the value; never copy the value into a script, config, env var or URL
 5. **you** (table): Add a row for it to the table in docs/secrets/secrets_where.md
-6. **you** (commit): Commit and push each repo it changed (`REPO:scripts`, `REPO:dotfiles`)
+6. **you** (remove): Later, to remove it: revoke it at the service, delete its `APP:keepassxc` entry, `shred -u $SECRETS_DIR/secrets_<name>`, remove its row in the table (never archive a secret) (`DOC:secrets_where`([../secrets/secrets_where.md](../secrets/secrets_where.md)))
+7. **you** (commit): Commit and push each repo it changed (`REPO:scripts`, `REPO:dotfiles`)
 
 ## Where things are
 
 | Touched | By step |
 |---|---|
-| `FILE:$SECRETS_DIR/secrets_<name>` | file, value |
-| `APP:keepassxc` | keepass |
+| `FILE:$SECRETS_DIR/secrets_<name>` | file, value, remove |
+| `APP:keepassxc` | keepass, remove |
 | `FILE:docs/secrets/secrets_where.md` | table |
 | `REPO:scripts` | commit |
 | `REPO:dotfiles` | commit |

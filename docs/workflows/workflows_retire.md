@@ -18,7 +18,7 @@ Taking something out of use: archived first, every reference found, then removed
 
 | Input | Meaning |
 |---|---|
-| `name` | the file or folder to retire |
+| `name` | the file or folder to retire (not a secret: `new retire` refuses files in `FOLDER:$SECRETS_DIR`; see `remove` under `new secret --help`) |
 
 ## How to
 

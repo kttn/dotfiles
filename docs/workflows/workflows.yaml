@@ -78,6 +78,7 @@ kinds:
       - {id: value, does: "Open the file in APP:nvim (KEY:Super+c, type `secret`) and paste the value in", touches: ["FILE:$SECRETS_DIR/secrets_{name}"], by: person, docs: secrets/secrets_handling.md}
       - {id: read, does: "Have the program read the file when it needs the value; never copy the value into a script, config, env var or URL", touches: [], by: person}
       - {id: table, does: "Add a row for it to the table in docs/secrets/secrets_where.md", touches: [FILE:docs/secrets/secrets_where.md], by: person}
+      - {id: remove, does: "Later, to remove it: revoke it at the service, delete its APP:keepassxc entry, `shred -u $SECRETS_DIR/secrets_{name}`, remove its row in the table (never archive a secret)", touches: ["FILE:$SECRETS_DIR/secrets_{name}", APP:keepassxc], by: person, docs: secrets/secrets_where.md}
     finish: [commit]
 
   startup:
@@ -115,7 +116,7 @@ kinds:
   retire:
     what: "Taking something out of use: archived first, every reference found, then removed."
     inputs:
-      name: "the file or folder to retire"
+      name: "the file or folder to retire (not a secret: `new retire` refuses files in FOLDER:$SECRETS_DIR; see `remove` under `new secret --help`)"
     steps:
       - {id: archive, does: "Archive it to ~/archive/<stamp>_<name>.tar.gz and check the archive holds every file", touches: [FOLDER:$ARCHIVE], by: new, docs: backups/backups_archive.md}
       - {id: refs, does: "List everything that still refers to it (scripts, configs, sway, timers, docs, cheat sheets)", touches: [], by: new}
