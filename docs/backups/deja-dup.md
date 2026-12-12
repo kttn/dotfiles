@@ -1,0 +1,61 @@
+---
+description: Backs up all of home on `MACHINE:main` to `MACHINE:backup-server` every night.
+order: 1
+applies-to: `MACHINE:main`
+what: All of home (`~`)
+kept-by: `APP:deja-dup`, started by `SCRIPT:backup_deja-dup(sh)`
+where-to: `MACHINE:backup-server`, over sftp
+when: nightly 03:30 (`TIMER:backup_deja-dup`)
+if-fails: email; `SCRIPT:report_health(py)`
+---
+
+# Déjà Dup: home
+
+Applies to: `MACHINE:main`.
+
+## How it works
+
+`APP:deja-dup` backs up all of home on `MACHINE:main`, minus caches, to a folder on `MACHINE:backup-server`. Each backup saves only what changed since the one before (incremental). The backups are not encrypted (TODO: encrypt).
+
+**When:** `TIMER:backup_deja-dup` starts `SCRIPT:backup_deja-dup(sh)` every night at 03:30, through `SCRIPT:run-job(sh)`. `APP:deja-dup`'s own "automatic backup" setting is off, so `TIMER:backup_deja-dup` is the only thing that starts the nightly backup.
+
+**What `SCRIPT:backup_deja-dup(sh)` does, in order:**
+1. Checks that you're logged in. `APP:deja-dup` runs inside your desktop session, so `APP:deja-dup` needs you logged in; a locked or dark screen is fine. If you aren't logged in, `SCRIPT:backup_deja-dup(sh)` stops, with "no logged-in session", and exits with an error.
+2. Reads the time of `APP:deja-dup`'s last backup (the setting `last-backup`).
+3. Starts `APP:deja-dup`'s normal backup and waits until `APP:deja-dup` has finished (at most 6 hours).
+4. Reads the time of `APP:deja-dup`'s last backup again. If that time is newer than in step 2, the backup succeeded and `SCRIPT:backup_deja-dup(sh)` exits without an error. If the time is unchanged, `APP:deja-dup` did not complete a backup, and `SCRIPT:backup_deja-dup(sh)` exits with an error.
+
+When `SCRIPT:backup_deja-dup(sh)` exits with an error, `SCRIPT:run-job(sh)` emails you (`PRINCIPLE:email-only-on-failure`([principles.md](../principles.md#email-only-on-failure))).
+
+**Missed nights:** if you aren't logged in at 03:30, that night's backup doesn't happen until you run `SCRIPT:backup_deja-dup(sh)` yourself (TODO: run it by itself at login).
+
+**Set in `APP:deja-dup`'s own window:** which folders are backed up and which are left out, the destination folder on `MACHINE:backup-server`, and restoring. The time of the nightly backup is set only in `TIMER:backup_deja-dup`.
+
+## How to
+
+**Get a file back:** open `APP:deja-dup` (`KEY:Super+d`, type "Backups") → Restore, pick the date, then the files.
+
+**Back up now:** run `backup_deja-dup` in a terminal, or `KEY:Super+t`, pick `TIMER:backup_deja-dup`, Ctrl+R.
+
+**See past backups:** `APP:deja-dup`'s window, Restore, lists every date.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| `SCRIPT:backup_deja-dup(sh)` | `FOLDER:$HOME_SCRIPTS/backups/deja-dup` (with its README) |
+| `TIMER:backup_deja-dup` | `FOLDER:$HOME_SCRIPTS/jobs/timers` |
+| Each run's log | `FILE:~/.local/state/logs/backup_deja-dup.log` |
+| `APP:deja-dup`'s settings | `APP:deja-dup`'s window; or `gsettings list-recursively org.gnome.DejaDup` |
+| `APP:deja-dup`'s record of past backups | `FOLDER:~/.cache/deja-dup` |
+| `APP:deja-dup`'s own messages | `journalctl --user -t deja-dup` |
+
+## When something goes wrong
+
+- **Email: "no logged-in session":** you were logged out at 03:30. Run `backup_deja-dup` once you're logged in.
+- **Email: "ended without recording a new backup":** `APP:deja-dup` started but didn't complete a backup; most often `MACHINE:backup-server` was off or unreachable. Its messages: `journalctl --user -t deja-dup`. Or open `APP:deja-dup` and press "Back Up Now" to see the error on screen.
+- **Email: "still running after 6 hours":** `APP:deja-dup` may be stuck; open `APP:deja-dup`'s window to see.
+
+## Why it's set up this way
+
+- **Started by a timer, not by `APP:deja-dup`'s own schedule** (2026-12-11): `APP:deja-dup`'s own schedule ran about a day after the last backup rather than at a set time, and when a backup failed it told no one (no backup from 2026-11-06 to 2026-12-09 went unnoticed). `TIMER:backup_deja-dup` runs at the same time every night, and a failed night sends an email (`PRINCIPLE:jobs-run-from-timers`([principles.md](../principles.md#jobs-run-from-timers))).

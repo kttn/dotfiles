@@ -1,14 +1,23 @@
-# Docs: how this laptop is set up
+---
+description: The index of the docs.
+applies-to: every `MACHINE:`
+---
 
-How the t490 is set up, why, and how to do things with it, so it can be understood and rebuilt later. One doc per area. They live in REPO:dotfiles, FOLDER:docs (chezmoi doesn't copy them into home); KEY:Super+c lists them.
+# Docs: how the setup works
 
-**Each doc has the same parts:** At a glance, How it works, How to, Where things are, When something goes wrong, Why it's set up this way. Each fact has one home; other docs link to it (DOC:name).
+How the setup is, why, and how to do things with it, so it can be understood and rebuilt later. The docs live in `REPO:dotfiles`, `FOLDER:docs` (`APP:chezmoi` doesn't copy them into home); `KEY:Super+c` lists them.
 
-**Names say what they are** (colonation): SCRIPT:backup_git(py) (a script, and its language: py, sh), TIMER:, SERVICE:, ALIAS:`back`, FUNCTION:, KEY:Super+c, ENV:$BACKUPS, FILE:, FOLDER:, APP:, PACKAGE:, REPO:, BRANCH:, DOC:.
+**Start with `DOC:conventions`([conventions.md](conventions.md)):** how every name is written (`APP:deja-dup`, `SCRIPT:backup_git(py)`, …), the machines, the env vars, and the shape of every page.
 
+The table is built by `SCRIPT:docs_index(py)`.
+
+<!-- pages:start -->
 | Doc | About |
 |---|---|
-| DOC:backups ([backups.md](backups.md)) | what's backed up, where, how often, how to get things back |
-| DOC:sway ([sway.md](sway.md)) | the desktop; so far: apps that need root (the password window, SCRIPT:timeshift-open(sh)) |
+| `DOC:conventions`([conventions.md](conventions.md)) | How the docs are written: the kinds of names, suffixes, machines, env vars, terms, and the shape of every page. |
+| `DOC:principles`([principles.md](principles.md)) | The rules the setup follows, each with a name that other docs cite. |
+| `DOC:backups`([backups/](backups/README.md)) | What's backed up, where to, how often, how you hear of a failure, how to get things back. (11 pages) |
+| `DOC:sway`([sway/](sway/README.md)) | The desktop (sway) on `MACHINE:main`, and what's different from GNOME. (1 page) |
+<!-- pages:end -->
 
-To come: DOC:jobs-and-email, DOC:git, DOC:updates, DOC:login, and the rest of DOC:sway.
+To come: `DOC:jobs-and-email`, `DOC:git`, `DOC:updates`, `DOC:login`, `DOC:install`, and the rest of `DOC:sway`.
