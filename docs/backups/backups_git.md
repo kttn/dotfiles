@@ -57,12 +57,12 @@ That writes last night's version of the file over the one on disk; the `TERM:GIT
 |---|---|
 | `SCRIPT:backup_git(py)` and `FILE:repos.conf` | `FOLDER:$HOME_SCRIPTS/backups/git` (with its README) |
 | `TIMER:backup_git` | `FOLDER:$HOME_SCRIPTS/jobs/timers` |
-| Each run's log | `FILE:~/.local/state/logs/backup_git.log` |
+| Each run's log | `FILE:$JOB_LOGS/backup_git.log` |
 
 ## When something goes wrong
 
 - **Email says "LEFT OUT of the snapshot" and names a file over the size limit:** add the file to that repo's `.gitignore`, or raise `size_limit_mb` for that repo in `FILE:repos.conf`.
-- **Email says "LEFT OUT of the snapshot" and names a file that looks like a secret:** move the secret out of the repo (`FOLDER:~/.config/secrets`) and add the file to `.gitignore`.
+- **Email says "LEFT OUT of the snapshot" and names a file that looks like a secret:** move the secret out of the repo (`FOLDER:$SECRETS_DIR`) and add the file to `.gitignore`.
 - **"mid-merge" (or rebase, cherry-pick…) or "detached HEAD":** in that repo, finish or abort the merge (or rebase, …), or check out a branch.
 - **The push was refused:** run `git push` in that repo to see GitHub's message.
 

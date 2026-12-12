@@ -17,7 +17,7 @@ Applies to: `MACHINE:main`.
 | Section | What it checks |
 |---|---|
 | repos | every repo in `ENV:$GIT_CONTROLLED`: uncommitted work and unpushed commits (unpushed only flagged if a day old), your repos and other people's clones apart |
-| jobs | each `TIMER:`'s last run (from `FILE:~/.local/state/logs/<name>.last`): failed, or older than 2 days |
+| jobs | each `TIMER:`'s last run (from `FILE:$JOB_LOGS/<name>.last`): failed, or older than 2 days |
 | disk | how full the disk is (warns over 80%), and the drive's health (from udisks) |
 | updates | apt updates waiting (and how many are security updates), whether a restart is needed, whether automatic security updates ran, snaps, flatpaks, firmware (`APP:fwupd`), a new Ubuntu release, a new `APP:nvim` |
 | backups | the age of each backup: `APP:deja-dup`'s last backup, `APP:timeshift`'s newest snapshot, `BRANCH:backup/nightly`, the `APP:clonezilla` log |
@@ -37,7 +37,7 @@ Each section says in one line what's fine; anything to look at starts with "!", 
 |---|---|
 | `SCRIPT:report_health(py)` | `FOLDER:$HOME_SCRIPTS/reports/health` (with its README) |
 | `TIMER:report_health`, `SERVICE:report_health` | `FOLDER:$HOME_SCRIPTS/jobs/timers` |
-| Each weekly run's log | `FILE:~/.local/state/logs/report_health.log` |
+| Each weekly run's log | `FILE:$JOB_LOGS/report_health.log` |
 
 ## When something goes wrong
 

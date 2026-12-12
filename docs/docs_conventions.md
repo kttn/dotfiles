@@ -30,7 +30,7 @@ Every named thing is written as its kind, a colon, then its name, in code style:
 | `SERVICE:` | a systemd service | `SERVICE:run-job@backup_git` |
 | `ENV:` | an environment variable | `ENV:$BACKUPS` |
 | `FILE:` | a file | `FILE:~/.msmtprc` |
-| `FOLDER:` | a folder | `FOLDER:~/archive` |
+| `FOLDER:` | a folder | `FOLDER:$ARCHIVE` |
 | `REPO:` | a git repo | `REPO:my_notes` |
 | `BRANCH:` | a git branch | `BRANCH:backup/nightly` |
 | `MACHINE:` | a computer, by its role (below) | `MACHINE:main` |
@@ -81,8 +81,13 @@ A location that has an env var is written as the env var: `ENV:$BACKUPS/firefox`
 | `ENV:$SECOND_BRAIN` | `ENV:$GIT_CONTROLLED/my_notes` (`REPO:my_notes`) |
 | `ENV:$BACKUPS` | `~/backups` |
 | `ENV:$KEEPASS_FILE` | the `APP:keepassxc` password file |
+| `ENV:$JOB_LOGS` | `~/.local/state/logs` (every job's log and last result) |
+| `ENV:$ARCHIVE` | `~/archive` (retired things) |
+| `ENV:$SECRETS_DIR` | `~/.config/secrets` (secret files; never in git) |
+| `ENV:$APPIMAGES` | `~/AppImages` |
+| `ENV:$CHEATSHEETS` | `~/.cheatsheets` |
 
-All are set in `FILE:~/.config/shell-config/env`. Locations written out in full (e.g. `FOLDER:~/archive`, `FOLDER:~/.local/state/logs`) have no env var yet.
+All are set in `FILE:~/.config/shell-config/env` (agreed 2026-12-12: one env var per shared location). A location written out in full has no env var.
 
 ## Terms
 

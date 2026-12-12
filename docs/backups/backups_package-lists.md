@@ -42,7 +42,7 @@ Every step runs even if one fails; if any step failed, `SCRIPT:backup_package-li
 |---|---|
 | `SCRIPT:backup_package-lists(sh)` | `FOLDER:$HOME_SCRIPTS/backups/package-lists` (with its README) |
 | The lists | `FOLDER:$BACKUPS/package-lists` |
-| Each run's log | `FILE:~/.local/state/logs/backup_package-lists.log` |
+| Each run's log | `FILE:$JOB_LOGS/backup_package-lists.log` |
 
 ## When something goes wrong
 

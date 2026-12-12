@@ -24,15 +24,15 @@ One page per backup; this table is built from the pages by `SCRIPT:docs_index(py
 | `FOLDER:/etc`, encrypted | `SCRIPT:backup_etc(sh)`, by hand | `FOLDER:$BACKUPS/etc` | when you run it | shown in the terminal | `DOC:backups_etc`([backups_etc.md](backups_etc.md)) |
 | The notes and the `APP:keepassxc` file | `SCRIPT:backup_notes-usb(sh)`, by hand | a USB stick you pick | when you run it | shown in the terminal | `DOC:backups_notes-usb`([backups_notes-usb.md](backups_notes-usb.md)) |
 | not checked yet | `APP:idrive` | IDrive's cloud | continuous | not checked yet | `DOC:backups_idrive`([backups_idrive.md](backups_idrive.md)) |
-| Things no longer used | you, by hand | `FOLDER:~/archive` | when something is retired | — | `DOC:backups_archive`([backups_archive.md](backups_archive.md)) |
+| Things no longer used | you, by hand | `FOLDER:$ARCHIVE` | when something is retired | — | `DOC:backups_archive`([backups_archive.md](backups_archive.md)) |
 <!-- pages:end -->
 
-`FOLDER:$BACKUPS` and `FOLDER:~/archive` are inside home, so `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)) carries both to `MACHINE:backup-server` too.
+`FOLDER:$BACKUPS` and `FOLDER:$ARCHIVE` are inside home, so `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)) carries both to `MACHINE:backup-server` too.
 
 ## How you hear about a failure
 
 - Every nightly backup is started by a `TIMER:` through `SCRIPT:run-job(sh)` (`PRINCIPLE:jobs-run-from-timers`([docs_principles.md](../docs_principles.md#jobs-run-from-timers))).
-- `SCRIPT:run-job(sh)` writes each run to `FILE:~/.local/state/logs/<name>.log`, and emails you only when the run fails (`PRINCIPLE:email-only-on-failure`([docs_principles.md](../docs_principles.md#email-only-on-failure))).
+- `SCRIPT:run-job(sh)` writes each run to `FILE:$JOB_LOGS/<name>.log`, and emails you only when the run fails (`PRINCIPLE:email-only-on-failure`([docs_principles.md](../docs_principles.md#email-only-on-failure))).
 - `SCRIPT:report_health(py)`, emailed Sundays at 10:00, lists the age of each backup and every job that failed that week.
 - How the emails are sent, and what to do if none arrive: `DOC:jobs-and-email` (to come).
 

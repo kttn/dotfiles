@@ -44,13 +44,13 @@ A rule in `FILE:~/.config/sway/config` makes the small terminal float: `for_wind
 | What | Where |
 |---|---|
 | `SCRIPT:timeshift-open(sh)` | `FOLDER:$HOME_SCRIPTS/sway/timeshift-open` (with its README) |
-| `SCRIPT:timeshift-open(sh)`'s log | `FILE:~/.local/state/logs/timeshift-open.log` |
+| `SCRIPT:timeshift-open(sh)`'s log | `FILE:$JOB_LOGS/timeshift-open.log` |
 | The menu entry | `FILE:~/.local/share/applications/timeshift-gtk.desktop` (kept by `APP:chezmoi`) |
 | The key, the float rule, the polkit agent's start line | `FILE:~/.config/sway/config` |
 
 ## When something goes wrong
 
-- **Nothing opens after the password:** read `FILE:~/.local/state/logs/timeshift-open.log`.
+- **Nothing opens after the password:** read `FILE:$JOB_LOGS/timeshift-open.log`.
 - **An app asks for a password and no window shows:** check that the polkit agent runs: `pgrep -f polkit-gnome-authentication-agent-1`. If it doesn't, log out and in again (sway starts the polkit agent at login).
 
 ## Why it's set up this way

@@ -29,11 +29,11 @@ Applies to: `MACHINE:main`.
 |---|---|
 | `SCRIPT:backup_firefox(py)` | `FOLDER:$HOME_SCRIPTS/backups/firefox` |
 | The backups | `FOLDER:$BACKUPS/firefox` |
-| Each run's log | `FILE:~/.local/state/logs/backup_firefox.log` |
+| Each run's log | `FILE:$JOB_LOGS/backup_firefox.log` |
 
 ## When something goes wrong
 
-- **A failure email:** the email ends with the error; the full log is `FILE:~/.local/state/logs/backup_firefox.log`.
+- **A failure email:** the email ends with the error; the full log is `FILE:$JOB_LOGS/backup_firefox.log`.
 
 ## Why it's set up this way
 

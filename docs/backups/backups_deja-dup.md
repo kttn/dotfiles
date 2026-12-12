@@ -45,7 +45,7 @@ When `SCRIPT:backup_deja-dup(sh)` exits with an error, `SCRIPT:run-job(sh)` emai
 |---|---|
 | `SCRIPT:backup_deja-dup(sh)` | `FOLDER:$HOME_SCRIPTS/backups/deja-dup` (with its README) |
 | `TIMER:backup_deja-dup` | `FOLDER:$HOME_SCRIPTS/jobs/timers` |
-| Each run's log | `FILE:~/.local/state/logs/backup_deja-dup.log` |
+| Each run's log | `FILE:$JOB_LOGS/backup_deja-dup.log` |
 | `APP:deja-dup`'s settings | `APP:deja-dup`'s window; or `gsettings list-recursively org.gnome.DejaDup` |
 | `APP:deja-dup`'s record of past backups | `FOLDER:~/.cache/deja-dup` |
 | `APP:deja-dup`'s own messages | `journalctl --user -t deja-dup` |

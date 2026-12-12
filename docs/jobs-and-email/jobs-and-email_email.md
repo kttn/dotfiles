@@ -17,7 +17,7 @@ Applies to: `MACHINE:main`.
 
 **Where the mail goes:** `ENV:$REPORT_EMAIL`, set in `FILE:~/.config/shell-config/env`.
 
-**The password is in no config file:** `FILE:~/.msmtprc` (mode 600, kept by `APP:chezmoi` as a copy) has a `passwordeval` line, which reads the app password from `FILE:~/.config/secrets/secrets_msmtp` at the moment of sending. `FILE:~/.config/secrets/secrets_msmtp` is never in git and never shown; the secrets doc (`DOC:secrets`, to come) says how secrets are kept.
+**The password is in no config file:** `FILE:~/.msmtprc` (mode 600, kept by `APP:chezmoi` as a copy) has a `passwordeval` line, which reads the app password from `FILE:$SECRETS_DIR/secrets_msmtp` at the moment of sending. `FILE:$SECRETS_DIR/secrets_msmtp` is never in git and never shown; the secrets doc (`DOC:secrets`, to come) says how secrets are kept.
 
 ## How to
 
@@ -25,14 +25,14 @@ Applies to: `MACHINE:main`.
 
 **Send a test:** `echo test | mail -s "test from $(hostname)" "$REPORT_EMAIL"`, then check `FILE:~/.msmtp.log` and your inbox.
 
-**Change the app password:** make a new app password in your Google account (Security → App passwords), put it in `FILE:~/.config/secrets/secrets_msmtp` (the only thing in that file), keep a copy in `APP:keepassxc`, and revoke the old one in Google.
+**Change the app password:** make a new app password in your Google account (Security → App passwords), put it in `FILE:$SECRETS_DIR/secrets_msmtp` (the only thing in that file), keep a copy in `APP:keepassxc`, and revoke the old one in Google.
 
 ## Where things are
 
 | What | Where |
 |---|---|
 | `PACKAGE:msmtp`'s settings | `FILE:~/.msmtprc` (in `REPO:dotfiles` as `private_dot_msmtprc`) |
-| The app password | `FILE:~/.config/secrets/secrets_msmtp` (never in git) |
+| The app password | `FILE:$SECRETS_DIR/secrets_msmtp` (never in git) |
 | Each send | `FILE:~/.msmtp.log` |
 | Where mail goes | `ENV:$REPORT_EMAIL` in `FILE:~/.config/shell-config/env` |
 

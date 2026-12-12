@@ -45,7 +45,6 @@ export VISUAL=nvim
 export SECOND_BRAIN="$GIT_CONTROLLED/my_notes"
 # zk (installed, not used now; maybe later): set ZK_NOTEBOOK_DIR here if it comes back. Its old folder (dont_rename---the_system_logseq_graph) is gone.
 export LOGSEQ_GRAPH_LOCATION="$SECOND_BRAIN/logseq"
-export LOGSEQ_GRAPH_LOCATION_2="$SECOND_BRAIN/new_graph"
 export FREEMIND="$HOME/snap/freemind/4"
 
 
@@ -80,10 +79,14 @@ export KEEPASS_FILE="$HOME/keepass_syncthing/passwords.kdbx"
 # --- Backups and logs --------------------------------------------------------------------------
 
 export BACKUPS="$HOME/backups"   # every backup, one folder per source (Q86)
+
+# --- Shared locations (Q87, agreed 2026-12-12): one var each; everything else builds on them ---
+export JOB_LOGS="$HOME/.local/state/logs"   # every job's log and last result (run-job)
+export ARCHIVE="$HOME/archive"   # retired things, one STAMP_name.tar.gz each
+export SECRETS_DIR="$HOME/.config/secrets"   # secret files; never in git
+export APPIMAGES="$HOME/AppImages"   # AppImage apps
+export CHEATSHEETS="$HOME/.cheatsheets"   # cheat sheets (Super+/)
 # Old names, kept as copies until 2026-12-20, then removed:
-export BACKUPS_FOLDER="$BACKUPS"
-export MISC_HOME_BACKUPS_DIR="$BACKUPS"
-export NON_HOME_BACKUPS="$BACKUPS"
 export ETC_BACKUPS="$BACKUPS/etc"
 export HOME_LOGS="$GIT_CONTROLLED/logs"
 
@@ -94,15 +97,7 @@ export HOME_LOGS="$GIT_CONTROLLED/logs"
 # systemd user timers run through run-job, so the old wrappers below are leftovers.
 
 # the old cron jobs' email wrappers (ESSW: shell scripts, PESSW: Python scripts); unused since D4
-export ESSW="$HOME_SCRIPTS/email_script_status_wrapper/email_script_status_wrapper.sh"
 export ESSW_LOG="$HOME_SCRIPTS/email_script_status_wrapper/LOG-email_script_status_wrapper.sh.log"
-export PESSW="$HOME_SCRIPTS/email_script_status_wrapper/python_email_script_status_wrapper.py"
-export NASPCB="$HOME_SCRIPTS/nightly_apt_snap_pip_cron_backups/nightly_apt_snap_pip_cron_backups.sh"
-export NHGC_DIR="$HOME_SCRIPTS/nightly_home_git_commits"
-export NHGC="$NHGC_DIR/nightly_home_git_commits.sh"
-export NHGC_LOG="$NHGC_DIR/nightly_home_git_commits.sh.cron.log"
-export NHGP="$HOME_SCRIPTS/nightly_home_git_pushes/nightly_home_git_pushes.sh"
-export MRUIB="$HOME_SCRIPTS/monthly_reddit_user_info_backup/monthly_reddit_user_info_backup.py"
 
 # others
 

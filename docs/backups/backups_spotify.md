@@ -27,7 +27,7 @@ Applies to: `MACHINE:main`.
 |---|---|
 | `SCRIPT:backup_spotify(py)` | `FOLDER:$HOME_SCRIPTS/backups/spotify` (with its README) |
 | The backups | `FOLDER:$BACKUPS/spotify` |
-| Each run's log | `FILE:~/.local/state/logs/backup_spotify.log` |
+| Each run's log | `FILE:$JOB_LOGS/backup_spotify.log` |
 
 ## When something goes wrong
 
