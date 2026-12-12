@@ -1,6 +1,7 @@
 {{- /* chezmoi's own settings, made by `chezmoi init` from this template (1205).
-       profile: asked once, then remembered: full = dotfiles + install.sh; configs = dotfiles only. */ -}}
-{{- $profile := promptChoiceOnce . "profile" "What kind of machine is this? full (dotfiles and install.sh) or configs (dotfiles only)" (list "full" "configs") -}}
+       profile: asked once, then remembered: full = dotfiles + install.sh; configs = dotfiles only.
+       Without a prompt: chezmoi init --promptChoice 'Machine profile (full: dotfiles and install.sh; configs: dotfiles only)=full' */ -}}
+{{- $profile := promptChoiceOnce . "profile" "Machine profile (full: dotfiles and install.sh; configs: dotfiles only)" (list "full" "configs") -}}
 mode = "symlink"
 
 [data]
