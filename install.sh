@@ -135,7 +135,7 @@ step_session() {
   local want=$'[Desktop Entry]\nName=Sway (login shell)\nExec=bash -lc sway\nType=Application'
   if [ "$(cat "$f" 2>/dev/null)" = "$want" ]; then say "  $f: in place"; return 0; fi
   if [ $DRY = 1 ]; then say "    would write $f (sudo)"; return 0; fi
-  printf '%s\n' "$want" | sudo tee "$f" >/dev/null && say "  wrote $f: pick 'Sway (login shell)' from the gear on the login screen"
+  sudo mkdir -p "$(dirname "$f")" && printf '%s\n' "$want" | sudo tee "$f" >/dev/null && say "  wrote $f: pick 'Sway (login shell)' from the gear on the login screen"
 }
 
 step_services() {
