@@ -39,11 +39,7 @@ Every scheduled job is started by a systemd user timer, `TIMER:<name>`, defined 
 
 **Run a job now:** `KEY:Super+t`, pick the job, Ctrl+R; or `systemctl --user start run-job@<name>`; or run the script by name (then nothing is logged by `SCRIPT:run-job(sh)`).
 
-**Add a job:**
-1. Make the script, with `SCRIPT:new-script(sh)` (`DOC:scripts`, to come).
-2. Copy any `<name>.timer` in `FOLDER:$HOME_SCRIPTS/jobs/timers` to the new name; set `OnCalendar=`, `Unit=run-job@<new-name>.service`, the `Description=` line and the top comments (`KEY:Super+t` shows them).
-3. Run `install-timers`.
-4. Commit `REPO:scripts`.
+**Add a job:** `new job <name> "<what it does>" --when "<OnCalendar>"` makes the script (if there's none), writes `FILE:$HOME_SCRIPTS/jobs/timers/<name>.timer` and runs `install-timers`, then lists the rest (`DOC:workflows_job`([../workflows/workflows_job.md](../workflows/workflows_job.md))).
 
 **Pause a job:** `systemctl --user stop <name>.timer` (until the next login) or `systemctl --user disable --now <name>.timer` (until `install-timers` runs again).
 

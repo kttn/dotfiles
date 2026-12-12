@@ -28,6 +28,7 @@ The table is built by `SCRIPT:docs_index(py)`.
 | `DOC:sway_overview`([sway/sway_overview.md](sway/sway_overview.md)) | The desktop (sway) on `MACHINE:main`, and what's different from GNOME. (7 pages) |
 | `DOC:tools_overview`([tools/tools_overview.md](tools/tools_overview.md)) | The terminal and the tools used in the terminal on `MACHINE:main`: `APP:foot`, `APP:tmux`, and the small programs used every day. (2 pages) |
 | `DOC:updates_overview`([updates/updates_overview.md](updates/updates_overview.md)) | How `MACHINE:main` stays up to date: the kinds of update, which update themselves, and how to do the rest. (3 pages) |
+| `DOC:workflows_overview`([workflows/workflows_overview.md](workflows/workflows_overview.md)) | Adding anything to the setup (a script, a job, a config, a secret, a startup program, a desk, a program) or retiring something: one map of every step, and the command `SCRIPT:new(py)` that follows it. (8 pages) |
 <!-- pages:end -->
 
-To come: `DOC:scripts` (writing and adding scripts; with the workflows map, (f)).
+Adding anything (a script, a job, a secret, ...): `DOC:workflows_overview`([workflows/workflows_overview.md](workflows/workflows_overview.md)).
