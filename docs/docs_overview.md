@@ -17,9 +17,11 @@ The table is built by `SCRIPT:docs_index(py)`.
 | `DOC:docs_conventions`([docs_conventions.md](docs_conventions.md)) | How the docs are written: the kinds of names, suffixes, machines, env vars, terms, and the shape of every page. |
 | `DOC:docs_principles`([docs_principles.md](docs_principles.md)) | The rules the setup follows, each with a name that other docs cite. |
 | `DOC:backups_overview`([backups/backups_overview.md](backups/backups_overview.md)) | What's backed up, where to, how often, how you hear of a failure, how to get things back. (11 pages) |
+| `DOC:configs_overview`([configs/configs_overview.md](configs/configs_overview.md)) | How the config files on `MACHINE:main` are kept: `APP:chezmoi`, with every config in `REPO:dotfiles`. (1 page) |
 | `DOC:git_overview`([git/git_overview.md](git/git_overview.md)) | How git and GitHub are set up on `MACHINE:main`: where the repos are, how git logs in to GitHub, what git ignores, and how repos are backed up. (3 pages) |
 | `DOC:jobs-and-email_overview`([jobs-and-email/jobs-and-email_overview.md](jobs-and-email/jobs-and-email_overview.md)) | How scheduled jobs run on `MACHINE:main`, how each run is logged, and how failures and the weekly report reach you by email. (4 pages) |
 | `DOC:login_overview`([login/login_overview.md](login/login_overview.md)) | What happens from the login screen to a working desktop on `MACHINE:main`: the session, the env vars, and every program started at login. (2 pages) |
+| `DOC:shell_overview`([shell/shell_overview.md](shell/shell_overview.md)) | The shell on `MACHINE:main` (bash): where env vars, aliases and functions live, PATH, history, and the terminal tools. (2 pages) |
 | `DOC:sway_overview`([sway/sway_overview.md](sway/sway_overview.md)) | The desktop (sway) on `MACHINE:main`, and what's different from GNOME. (7 pages) |
 | `DOC:updates_overview`([updates/updates_overview.md](updates/updates_overview.md)) | How `MACHINE:main` stays up to date: the kinds of update, which update themselves, and how to do the rest. (3 pages) |
 <!-- pages:end -->
