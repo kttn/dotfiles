@@ -9,6 +9,49 @@ How the setup is, why, and how to do things with it, so it can be understood and
 
 **Start with `DOC:docs_conventions`([docs_conventions.md](docs_conventions.md)):** how every name is written (`APP:deja-dup`, `SCRIPT:backup_git(py)`, …), the machines, the env vars, and the shape of every page.
 
+## The whole setup at a glance
+
+How the parts fit together; each box is explained in the area named beside it. Solid arrows run every night or on a timer; dashed arrows are by hand or rare.
+
+```mermaid
+flowchart LR
+  subgraph MAIN["MACHINE:main (t490)"]
+    direction TB
+    HOME["home (~)"]
+    REPOS["ENV:$GIT_CONTROLLED: the repos<br/>scripts, dotfiles, my_notes, programs, freemind, Working"]
+    BK["FOLDER:$BACKUPS<br/>firefox, spotify, package-lists, etc"]
+    SYS["the system (/)"]
+    TS["FOLDER:/timeshift"]
+    TIMERS["systemd timers → SCRIPT:run-job(sh)<br/>(jobs-and-email)"]
+    CZ["APP:chezmoi<br/>config files as links (configs)"]
+    INST["SCRIPT:install.sh(sh)<br/>(install)"]
+    NEW["SCRIPT:new(py) + workflows.yaml<br/>(workflows)"]
+  end
+
+  BSRV["MACHINE:backup-server (t430)"]
+  GH["GitHub"]
+  SSD["two external SSDs"]
+  USB["USB stick"]
+  PHONE["phone"]
+  MAIL["email to you<br/>(only on failure;<br/>weekly health report)"]
+
+  TIMERS -->|"00:00–01:00 SCRIPT:backup_firefox / spotify / package-lists"| BK
+  TIMERS -->|"02:00 SCRIPT:backup_git(py): BRANCH:backup/nightly"| GH
+  TIMERS -->|"03:30 APP:deja-dup, all of home, sftp"| BSRV
+  TIMERS -->|"a job fails / Sunday report"| MAIL
+  REPOS ---|"push / pull (git)"| GH
+  HOME --- REPOS
+  HOME --- BK
+  SYS -->|"APP:timeshift: boot, daily, weekly, monthly"| TS
+  MAIN -.->|"APP:clonezilla, Mon + Thu overnight"| SSD
+  HOME -.->|"SCRIPT:backup_notes-usb(sh), by hand"| USB
+  HOME <-->|"APP:syncthing: notes, KeePass file"| PHONE
+  HOME <-->|"APP:syncthing"| BSRV
+  GH -.->|"new machine: clone"| INST
+  GH -.->|"new machine: chezmoi init"| CZ
+  NEW -.->|"adds scripts, jobs, configs, secrets"| REPOS
+```
+
 The table is built by `SCRIPT:docs_index(py)`.
 
 <!-- pages:start -->
