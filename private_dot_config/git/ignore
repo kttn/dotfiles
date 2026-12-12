@@ -127,3 +127,5 @@ __pycache__/
 venv/
 node_modules/
 .cache/
+# example env files are tracked (they hold no secrets)
+!.env.example

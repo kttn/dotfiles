@@ -24,8 +24,9 @@ Applies to: `MACHINE:main`.
 
 **What the snapshot leaves as it was:** `SCRIPT:backup_git(py)` builds the snapshot with a separate, temporary git index, so the repo's `TERM:GIT:working-branch`, its commits, the files on disk, and what you have staged (`git status`) are exactly as before. The `TERM:GIT:working-branch` gets new commits only when you commit yourself.
 
+**A changed file that is too big or looks like a secret:** a changed file over the size limit (10 MB), or one that looks like it holds a token or a private key, is left out of that night's `TERM:BACKUP-GIT:snapshot`: the snapshot keeps the file as it was in the last snapshot, or doesn't have the file at all if the file is new. The rest of the repo is saved. `SCRIPT:backup_git(py)` then names each left-out file, with the reason, in its log and the failure email, and exits with an error.
+
 **When `SCRIPT:backup_git(py)` makes no snapshot of a repo that night** (and says why in its log and in the failure email; the other repos are still saved):
-- a changed file is over the size limit (10 MB), or looks like it holds a token or a private key: the log and email name the file (TODO: snapshot the rest and leave out only that file, agreed 2026-12-11);
 - the repo is in the middle of a merge, rebase, cherry-pick, revert or bisect;
 - the repo isn't on a branch (a detached HEAD);
 - the entry in `ENV:$GIT_CONTROLLED` is a link to a folder that doesn't exist, or the folder isn't a git repo.
@@ -60,8 +61,8 @@ That writes last night's version of the file over the one on disk; the `TERM:GIT
 
 ## When something goes wrong
 
-- **Email names a repo and a file over the size limit:** add the file to that repo's `.gitignore`, or raise `size_limit_mb` for that repo in `FILE:repos.conf`.
-- **Email names a file that looks like a secret:** move the secret out of the repo (`FOLDER:~/.config/secrets`) and add the file to `.gitignore`.
+- **Email says "LEFT OUT of the snapshot" and names a file over the size limit:** add the file to that repo's `.gitignore`, or raise `size_limit_mb` for that repo in `FILE:repos.conf`.
+- **Email says "LEFT OUT of the snapshot" and names a file that looks like a secret:** move the secret out of the repo (`FOLDER:~/.config/secrets`) and add the file to `.gitignore`.
 - **"mid-merge" (or rebase, cherry-pick…) or "detached HEAD":** in that repo, finish or abort the merge (or rebase, …), or check out a branch.
 - **The push was refused:** run `git push` in that repo to see GitHub's message.
 

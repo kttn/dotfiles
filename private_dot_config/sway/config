@@ -55,6 +55,7 @@ exec login-only /usr/libexec/gsd-disk-utility-notify       # a disk is failing
 exec login-only /usr/libexec/gsd-housekeeping              # low disk space; old trash and temp files
 exec login-only /usr/libexec/gsd-datetime                  # automatic time zone
 exec login-only udiskie --tray                             # USB drives mount when plugged in
+exec login-only run-job backup_deja-dup --if-missed   # Déjà Dup: back up at login if the 03:30 run was missed (Q109)
 exec login-only nm-applet --indicator
 exec login-only env QT_QPA_PLATFORM=xcb copyq
 # Night mode (yellow tint)

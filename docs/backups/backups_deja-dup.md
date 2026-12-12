@@ -27,7 +27,7 @@ Applies to: `MACHINE:main`.
 
 When `SCRIPT:backup_deja-dup(sh)` exits with an error, `SCRIPT:run-job(sh)` emails you (`PRINCIPLE:email-only-on-failure`([docs_principles.md](../docs_principles.md#email-only-on-failure))).
 
-**Missed nights:** if you aren't logged in at 03:30, that night's backup doesn't happen until you run `SCRIPT:backup_deja-dup(sh)` yourself (TODO: run it by itself at login).
+**Missed nights:** if you aren't logged in at 03:30, the 03:30 run fails (and emails you). When you next log in, sway starts `SCRIPT:backup_deja-dup(sh) --if-missed` through `SCRIPT:run-job(sh)`. After 2 minutes, `SCRIPT:backup_deja-dup(sh) --if-missed` compares the time of `APP:deja-dup`'s last backup with the last 03:30: if there's been no backup since the last 03:30, `SCRIPT:backup_deja-dup(sh)` backs up at once, as above; otherwise `SCRIPT:backup_deja-dup(sh)` does nothing. Between 03:00 and 03:30 `SCRIPT:backup_deja-dup(sh) --if-missed` does nothing either, since the 03:30 run is about to start.
 
 **Set in `APP:deja-dup`'s own window:** which folders are backed up and which are left out, the destination folder on `MACHINE:backup-server`, and restoring. The time of the nightly backup is set only in `TIMER:backup_deja-dup`.
 
@@ -49,10 +49,11 @@ When `SCRIPT:backup_deja-dup(sh)` exits with an error, `SCRIPT:run-job(sh)` emai
 | `APP:deja-dup`'s settings | `APP:deja-dup`'s window; or `gsettings list-recursively org.gnome.DejaDup` |
 | `APP:deja-dup`'s record of past backups | `FOLDER:~/.cache/deja-dup` |
 | `APP:deja-dup`'s own messages | `journalctl --user -t deja-dup` |
+| The catch-up line | `FILE:~/.config/sway/config` (`exec login-only run-job backup_deja-dup --if-missed`) |
 
 ## When something goes wrong
 
-- **Email: "no logged-in session":** you were logged out at 03:30. Run `backup_deja-dup` once you're logged in.
+- **Email: "no logged-in session":** you were logged out at 03:30. The backup runs by itself 2 minutes after you next log in; to back up straight away, run `backup_deja-dup`.
 - **Email: "ended without recording a new backup":** `APP:deja-dup` started but didn't complete a backup; most often `MACHINE:backup-server` was off or unreachable. Its messages: `journalctl --user -t deja-dup`. Or open `APP:deja-dup` and press "Back Up Now" to see the error on screen.
 - **Email: "still running after 6 hours":** `APP:deja-dup` may be stuck; open `APP:deja-dup`'s window to see.
 
