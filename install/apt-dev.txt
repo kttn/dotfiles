@@ -3,7 +3,6 @@
 cargo
 clisp
 docker-compose
-ghc
 golang-go
 graphviz
 libasound2-dev
