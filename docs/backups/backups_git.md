@@ -15,7 +15,7 @@ Applies to: `MACHINE:main`.
 
 ## How it works
 
-`TIMER:backup_git` starts `SCRIPT:backup_git(py)` every night at 02:00, through `SCRIPT:run-job(sh)`. `SCRIPT:backup_git(py)` goes through every entry in `ENV:$GIT_CONTROLLED`: each entry is a repo kept there or a link to a repo kept somewhere else (`TERM:GIT:linked-repo`). Every git repo is kept or linked there (`PRINCIPLE:every-repo-is-in-git-controlled`([principles.md](../principles.md#every-repo-is-in-git-controlled))), and every one gets a snapshot (`PRINCIPLE:every-repo-gets-snapshots`([principles.md](../principles.md#every-repo-gets-snapshots))).
+`TIMER:backup_git` starts `SCRIPT:backup_git(py)` every night at 02:00, through `SCRIPT:run-job(sh)`. `SCRIPT:backup_git(py)` goes through every entry in `ENV:$GIT_CONTROLLED`: each entry is a repo kept there or a link to a repo kept somewhere else (`TERM:GIT:linked-repo`). Every git repo is kept or linked there (`PRINCIPLE:every-repo-is-in-git-controlled`([docs_principles.md](../docs_principles.md#every-repo-is-in-git-controlled))), and every one gets a snapshot (`PRINCIPLE:every-repo-gets-snapshots`([docs_principles.md](../docs_principles.md#every-repo-gets-snapshots))).
 
 **For each repo, `SCRIPT:backup_git(py)`:**
 1. Makes a `TERM:BACKUP-GIT:snapshot`: a commit of all the repo's files as they are on disk, half-finished work included, added to that repo's own `BRANCH:backup/nightly`. Each repo has its own `BRANCH:backup/nightly`. If no file changed since the last snapshot, `SCRIPT:backup_git(py)` makes no new snapshot.

@@ -5,7 +5,7 @@ applies-to: every `MACHINE:`
 
 # Principles
 
-Each principle has a name (`PRINCIPLE:name`, see `DOC:conventions`) and the other docs cite the principle by that name. Moving here from the records' `FILE:principles.md` one by one, as the docs cite them.
+Each principle has a name (`PRINCIPLE:name`, see `DOC:docs_conventions`) and the other docs cite the principle by that name. Moving here from the records' `FILE:principles.md` one by one, as the docs cite them.
 
 ## every-repo-gets-snapshots
 

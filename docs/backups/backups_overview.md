@@ -5,7 +5,7 @@ applies-to: `MACHINE:main` (`MACHINE:backup-server` holds the backups)
 
 # Backups
 
-Applies to: `MACHINE:main`. Names: `DOC:conventions`([../conventions.md](../conventions.md)).
+Applies to: `MACHINE:main`. Names: `DOC:docs_conventions`([../docs_conventions.md](../docs_conventions.md)).
 
 ## At a glance
 
@@ -31,8 +31,8 @@ One page per backup; this table is built from the pages by `SCRIPT:docs_index(py
 
 ## How you hear about a failure
 
-- Every nightly backup is started by a `TIMER:` through `SCRIPT:run-job(sh)` (`PRINCIPLE:jobs-run-from-timers`([principles.md](../principles.md#jobs-run-from-timers))).
-- `SCRIPT:run-job(sh)` writes each run to `FILE:~/.local/state/logs/NAME.log`, and emails you only when the run fails (`PRINCIPLE:email-only-on-failure`([principles.md](../principles.md#email-only-on-failure))).
+- Every nightly backup is started by a `TIMER:` through `SCRIPT:run-job(sh)` (`PRINCIPLE:jobs-run-from-timers`([docs_principles.md](../docs_principles.md#jobs-run-from-timers))).
+- `SCRIPT:run-job(sh)` writes each run to `FILE:~/.local/state/logs/NAME.log`, and emails you only when the run fails (`PRINCIPLE:email-only-on-failure`([docs_principles.md](../docs_principles.md#email-only-on-failure))).
 - `SCRIPT:report_health(py)`, emailed Sundays at 10:00, lists the age of each backup and every job that failed that week.
 - How the emails are sent, and what to do if none arrive: `DOC:jobs-and-email` (to come).
 

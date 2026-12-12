@@ -25,7 +25,7 @@ Applies to: `MACHINE:main`.
 3. Starts `APP:deja-dup`'s normal backup and waits until `APP:deja-dup` has finished (at most 6 hours).
 4. Reads the time of `APP:deja-dup`'s last backup again. If that time is newer than in step 2, the backup succeeded and `SCRIPT:backup_deja-dup(sh)` exits without an error. If the time is unchanged, `APP:deja-dup` did not complete a backup, and `SCRIPT:backup_deja-dup(sh)` exits with an error.
 
-When `SCRIPT:backup_deja-dup(sh)` exits with an error, `SCRIPT:run-job(sh)` emails you (`PRINCIPLE:email-only-on-failure`([principles.md](../principles.md#email-only-on-failure))).
+When `SCRIPT:backup_deja-dup(sh)` exits with an error, `SCRIPT:run-job(sh)` emails you (`PRINCIPLE:email-only-on-failure`([docs_principles.md](../docs_principles.md#email-only-on-failure))).
 
 **Missed nights:** if you aren't logged in at 03:30, that night's backup doesn't happen until you run `SCRIPT:backup_deja-dup(sh)` yourself (TODO: run it by itself at login).
 
@@ -58,4 +58,4 @@ When `SCRIPT:backup_deja-dup(sh)` exits with an error, `SCRIPT:run-job(sh)` emai
 
 ## Why it's set up this way
 
-- **Started by a timer, not by `APP:deja-dup`'s own schedule** (2026-12-11): `APP:deja-dup`'s own schedule ran about a day after the last backup rather than at a set time, and when a backup failed it told no one (no backup from 2026-11-06 to 2026-12-09 went unnoticed). `TIMER:backup_deja-dup` runs at the same time every night, and a failed night sends an email (`PRINCIPLE:jobs-run-from-timers`([principles.md](../principles.md#jobs-run-from-timers))).
+- **Started by a timer, not by `APP:deja-dup`'s own schedule** (2026-12-11): `APP:deja-dup`'s own schedule ran about a day after the last backup rather than at a set time, and when a backup failed it told no one (no backup from 2026-11-06 to 2026-12-09 went unnoticed). `TIMER:backup_deja-dup` runs at the same time every night, and a failed night sends an email (`PRINCIPLE:jobs-run-from-timers`([docs_principles.md](../docs_principles.md#jobs-run-from-timers))).

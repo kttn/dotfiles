@@ -5,7 +5,7 @@ applies-to: `MACHINE:main`
 
 # Sway
 
-Applies to: `MACHINE:main`. Names: `DOC:conventions`([../conventions.md](../conventions.md)).
+Applies to: `MACHINE:main`. Names: `DOC:docs_conventions`([../docs_conventions.md](../docs_conventions.md)).
 
 The rest (keys, start-up, the bar and tray, idle and lock, `SCRIPT:sway-test(sh)`) is to come.
 
