@@ -15,7 +15,7 @@ Applies to: `MACHINE:main`.
 
 ## How it works
 
-`TIMER:backup_firefox` starts `SCRIPT:backup_firefox(py)` every night at 00:30. For each `APP:firefox` profile, `SCRIPT:backup_firefox(py)` copies the profile's bookmark backups, settings and list of extensions into `FOLDER:$BACKUPS/firefox/YYYY-MM-DD/PROFILE`, and a safe copy of its bookmarks-and-history file (`places.sqlite`) into `FOLDER:$BACKUPS/firefox/latest/PROFILE`. Dated folders older than 60 days are deleted. Passwords are not copied: Firefox Sync and `APP:keepassxc` hold the passwords.
+`TIMER:backup_firefox` starts `SCRIPT:backup_firefox(py)` every night at 00:30. For each `APP:firefox` profile, `SCRIPT:backup_firefox(py)` copies the profile's bookmark backups, settings and list of extensions into `FOLDER:$BACKUPS/firefox/YYYY-MM-DD/<profile>`, and a safe copy of its bookmarks-and-history file (`places.sqlite`) into `FOLDER:$BACKUPS/firefox/latest/<profile>`. Dated folders older than 60 days are deleted. Passwords are not copied: Firefox Sync and `APP:keepassxc` hold the passwords.
 
 ## How to
 

@@ -38,6 +38,10 @@ Every named thing is written as its kind, a colon, then its name, in code style:
 | `PRINCIPLE:` | a rule the setup follows; defined in `DOC:docs_principles` | `PRINCIPLE:every-repo-gets-snapshots` |
 | `DOC:` | one of these docs | `DOC:backups_deja-dup` |
 
+### Placeholders
+
+A part to fill in is written lower case in angle brackets: `<area>_overview.md` means `backups_overview.md`, `sway_overview.md`, …; `~/.local/state/logs/<name>.log` means the log of the job you're looking at. Capitals are never placeholders: capitals are kinds (`APP:`) or env vars (`ENV:$BACKUPS`). Dates are written as their format: `YYYY-MM-DD`.
+
 ### Suffixes
 
 | Suffix | Means | Example |
@@ -97,8 +101,8 @@ All are set in `FILE:~/.config/shell-config/env`. Locations written out in full 
 5. **When something goes wrong.**
 6. **Why it's set up this way.**
 
-**File names** follow `PRINCIPLE:underscore-narrows-hyphen-is-a-space`([docs_principles.md](docs_principles.md#underscore-narrows-hyphen-is-a-space)): a page is `AREA_name.md`, e.g. `backups_deja-dup.md` (`DOC:backups_deja-dup`).
+**File names** follow `PRINCIPLE:underscore-narrows-hyphen-is-a-space`([docs_principles.md](docs_principles.md#underscore-narrows-hyphen-is-a-space)): a page is `<area>_<name>.md`, e.g. `backups_deja-dup.md` (`DOC:backups_deja-dup`).
 
-Each area (`FOLDER:backups`, `FOLDER:sway`, …) has an overview page, `AREA_overview.md` (e.g. `backups_overview.md`), with a table of its pages that `SCRIPT:docs_index(py)` rebuilds. A fact is written on one page only; other pages link to that page, and may sum the fact up in a line.
+Each area (`FOLDER:backups`, `FOLDER:sway`, …) has an overview page, `<area>_overview.md` (e.g. `backups_overview.md`), with a table of its pages that `SCRIPT:docs_index(py)` rebuilds. A fact is written on one page only; other pages link to that page, and may sum the fact up in a line.
 
 The docs say how things are and how to do them, in the present tense. What was done and when is in the records, not here; "Why" may give the decision and its date.

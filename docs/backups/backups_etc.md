@@ -23,7 +23,7 @@ Two things keep `FOLDER:/etc`:
 
 **Make a copy now:** `backup_etc`.
 
-**Restore from a copy:** `gpg -d FILE.tar.gz.gpg | sudo tar -xz -C /some/folder`, then copy back what you need.
+**Restore from a copy:** `gpg -d <file>.tar.gz.gpg | sudo tar -xz -C /some/folder`, then copy back what you need.
 
 **See what changed in `FOLDER:/etc`:** `sudo git -C /etc log --stat`.
 
