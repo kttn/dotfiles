@@ -135,7 +135,6 @@ alias bs='sudo nvim /opt/IDriveForLinux/idriveIt/user_profile/nick/n.koziolek@li
 alias 1='ssh maintenance@10.0.0.3'      # t430, "maintenance" (for changes to the main account)
 alias 2='ssh nserv@10.0.0.3'            # t430, main account
 alias 3='ssh beth@10.0.0.4'             # beth-iMac
-alias 4='ssh backup-server@10.0.0.5'    # backup-server3040
 
 
 # --- t430 -------------------------------------------------------------------------------------------
