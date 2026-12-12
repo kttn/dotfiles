@@ -1,0 +1,32 @@
+# apt-dev: Compilers, build tools and libraries (foot's build, Python packages, the languages). Installed by the `full` profile.
+# One package per line; '#' starts a comment. Edit, then commit the dotfiles repo.
+cargo
+clisp
+docker-compose
+ghc
+golang-go
+graphviz
+libasound2-dev
+libcups2-dev
+libfontconfig-dev
+libfreetype-dev
+libmagic-dev
+libpixman-1-dev
+libreadline-dev
+libsqlite3-dev
+libutf8proc-dev
+libwayland-dev
+libxkbcommon-dev
+libzip-dev
+meson
+ninja-build
+nodejs
+npm
+plantuml
+portaudio19-dev
+python3-virtualenv
+racket
+scdoc
+tcl
+wayland-protocols
+zlib1g-dev

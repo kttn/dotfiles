@@ -1,0 +1,36 @@
+# apt-desktop: The sway desktop and its helpers. Installed by the `full` profile.
+# One package per line; '#' starts a comment. Edit, then commit the dotfiles repo.
+brightnessctl
+copyq
+dconf-editor
+deja-dup
+dmz-cursor-theme
+flatpak
+fonts-cascadia-code
+fonts-firacode
+fonts-hack
+fonts-jetbrains-mono
+foot
+fuzzel
+gammastep
+gparted
+grim
+kdeconnect
+libfuse2t64
+libnotify-bin
+mako-notifier
+pavucontrol
+policykit-1-gnome
+slurp
+sway
+swaybg
+swayidle
+swaylock
+timeshift
+udiskie
+waybar
+wev
+wl-clipboard
+wtype
+xcursor-themes
+zathura

@@ -1,0 +1,7 @@
+# repos: what install.sh clones (after `gh auth login`), one per line: <GitHub repo> <where> <link name in $GIT_CONTROLLED, or ->
+# A repo whose folder already exists is left alone. Paths may use $HOME and $GIT_CONTROLLED.
+kttn/homescripts      $GIT_CONTROLLED/scripts                                   -
+kttn/my-notes         $GIT_CONTROLLED/my_notes                                  -
+kttn/programs         $GIT_CONTROLLED/programs                                  -
+kttn/freemind         $GIT_CONTROLLED/freemind                                  -
+kttn/agent-sandbox    $GIT_CONTROLLED/my_notes/new_obsidian/agent-sandbox/Working   agent-sandbox-working

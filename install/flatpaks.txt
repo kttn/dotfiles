@@ -1,0 +1,4 @@
+# flatpaks from flathub that install.sh installs. One per line; '#' starts a comment.
+com.github.flxzt.rnote
+dev.neovide.neovide
+org.telegram.desktop

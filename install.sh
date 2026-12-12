@@ -1,0 +1,160 @@
+#!/usr/bin/env bash
+# install.sh: set up this machine after `chezmoi init --apply` (the `full` profile): packages, apps, your repos, tools,
+# the sway session, services. Every step is safe to run again: it skips what's already there.
+#
+# Usage: ~/.local/share/chezmoi/install.sh [--list] [--dry-run] [STEP ...]
+#   no STEP     run every step, in order
+#   STEP ...    run only those steps (e.g. install.sh apt snaps)
+#   --list      list the steps and what each does
+#   --dry-run   say what each step would do; change nothing
+#
+# The profile (asked once at `chezmoi init`, kept in ~/.config/chezmoi/chezmoi.toml): `full` runs this script;
+# `configs` (dotfiles only) stops here. The package lists are in install/ beside this file.
+# Docs: docs/install/ in the dotfiles repo. Log: ~/.local/state/logs/install.log.
+set -uo pipefail
+
+HERE=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+LISTS=$HERE/install
+LOG=${XDG_STATE_HOME:-$HOME/.local/state}/logs/install.log
+mkdir -p "$(dirname "$LOG")"
+ENVF=$HOME/.config/shell-config/env
+[ -f "$ENVF" ] && . "$ENVF"                   # PATH (scripts/bin) and the locations, as chezmoi put them
+: "${GIT_CONTROLLED:=$HOME/git_controlled}"
+
+STEPS=(check apt snaps flatpaks github repos tools session services secrets)
+declare -A WHAT=(
+  [check]="Ubuntu, not root, profile is full"
+  [apt]="apt packages: install/apt-base.txt, apt-desktop.txt, apt-dev.txt, apt-extras.txt"
+  [snaps]="snap apps: install/snaps.txt"
+  [flatpaks]="flatpak apps from flathub: install/flatpaks.txt"
+  [github]="gh is logged in to GitHub (if not: says how, and stops)"
+  [repos]="clone your repos (install/repos.txt) into \$GIT_CONTROLLED, and the links there (dotfiles, Working)"
+  [tools]="nvim (install_nvim), uv (pipx), nvm and Node 20, tmux's plugin manager"
+  [session]="the login-screen entry 'Sway (login shell)' (sudo)"
+  [services]="Syncthing at boot; the job timers and linger (install-timers)"
+  [secrets]="the secrets folder; lists which secret files to restore from KeePassXC (no values)"
+)
+
+DRY=0; ONLY=()
+for a in "$@"; do
+  case "$a" in
+    -h|--help) sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "$0"; exit 0 ;;
+    --list) for s in "${STEPS[@]}"; do printf '  %-9s %s\n' "$s" "${WHAT[$s]}"; done; exit 0 ;;
+    --dry-run) DRY=1 ;;
+    *) [ -n "${WHAT[$a]:-}" ] || { echo "install.sh: no step '$a' (install.sh --list)" >&2; exit 2; }; ONLY+=("$a") ;;
+  esac
+done
+
+say()  { printf '%s\n' "$*" | tee -a "$LOG"; }
+do_()  { if [ $DRY = 1 ]; then say "    would run: $*"; else say "    run: $*"; "$@" 2>&1 | tee -a "$LOG"; return "${PIPESTATUS[0]}"; fi; }
+items() { grep -v '^\s*#' "$1" 2>/dev/null | sed 's/#.*//' | awk 'NF{print $1}'; }   # one item per line, comments dropped
+FAILED=()
+
+step_check() {
+  [ "$(id -u)" != 0 ] || { say "  run install.sh as yourself, not root (it asks for sudo where needed)"; return 1; }
+  grep -q '^ID=ubuntu' /etc/os-release || say "  ! not Ubuntu: the apt steps may not fit"
+  local p; p=$(chezmoi execute-template '{{ .profile }}' 2>/dev/null)
+  say "  profile: ${p:-unknown}"
+  if [ "$p" = configs ]; then say "  the 'configs' profile installs nothing: done"; exit 0; fi
+  [ "$p" = full ] || say "  ! no profile set (chezmoi init asks for it); going on as 'full'"
+}
+
+step_apt() {
+  local want=() missing=() p
+  for g in base desktop dev extras; do while read -r p; do want+=("$p"); done < <(items "$LISTS/apt-$g.txt"); done
+  do_ sudo apt-get update -q || return 1
+  for p in "${want[@]}"; do dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'install ok installed' || missing+=("$p"); done
+  say "  ${#want[@]} listed, ${#missing[@]} not installed yet"
+  [ ${#missing[@]} -gt 0 ] || return 0
+  local ok=() gone=()
+  for p in "${missing[@]}"; do apt-cache show "$p" >/dev/null 2>&1 && ok+=("$p") || gone+=("$p"); done
+  [ ${#gone[@]} -eq 0 ] || say "  ! not in Ubuntu's lists (skipped): ${gone[*]}"
+  [ ${#ok[@]} -eq 0 ] || do_ sudo apt-get install -y -q "${ok[@]}"
+}
+
+step_snaps() {
+  command -v snap >/dev/null || { say "  snap isn't installed"; return 1; }
+  local s r=0
+  while read -r s; do
+    snap list "$s" >/dev/null 2>&1 && continue
+    do_ sudo snap install "$s" || do_ sudo snap install --classic "$s" || { say "  ! $s failed"; r=1; }
+  done < <(items "$LISTS/snaps.txt")
+  return $r
+}
+
+step_flatpaks() {
+  command -v flatpak >/dev/null || { say "  flatpak isn't installed (the apt step installs it)"; return 1; }
+  do_ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || return 1
+  local ids; ids=$(items "$LISTS/flatpaks.txt" | tr '\n' ' ')
+  [ -n "$ids" ] && do_ flatpak install -y --noninteractive flathub $ids
+}
+
+step_github() {
+  command -v gh >/dev/null || { say "  gh isn't installed (the apt step installs it)"; return 1; }
+  if gh auth status >/dev/null 2>&1; then say "  gh: logged in"; gh auth setup-git >/dev/null 2>&1; return 0; fi
+  say "  gh is not logged in. Do this, then run install.sh again (it carries on where it stopped):"
+  say "    gh auth login        (GitHub.com, HTTPS, paste a token: the fine-grained token in KeePassXC)"
+  say "    gh auth setup-git"
+  [ $DRY = 1 ] && return 0
+  exit 3
+}
+
+step_repos() {
+  mkdir -p "$GIT_CONTROLLED"
+  local repo dest link r=0
+  while read -r repo dest link; do
+    dest=$(eval echo "$dest")
+    if [ -e "$dest" ]; then say "  $repo: already at $dest"
+    else mkdir -p "$(dirname "$dest")"; do_ gh repo clone "$repo" "$dest" || { say "  ! $repo failed"; r=1; continue; }; fi
+    if [ "$link" != "-" ] && [ ! -e "$GIT_CONTROLLED/$link" ]; then do_ ln -s "$dest" "$GIT_CONTROLLED/$link"; fi
+  done < <(grep -v '^\s*#' "$LISTS/repos.txt" | awk 'NF>=3')
+  [ -e "$GIT_CONTROLLED/dotfiles" ] || do_ ln -s "$HOME/.local/share/chezmoi" "$GIT_CONTROLLED/dotfiles"
+  return $r
+}
+
+step_tools() {
+  hash -r
+  if ! command -v nvim >/dev/null || [ "$(readlink -f "$(command -v nvim)")" = /snap/bin/nvim ]; then
+    command -v install_nvim >/dev/null && do_ install_nvim || { say "  ! install_nvim not found (the repos step clones it)"; }
+  else say "  nvim: $(nvim --version | head -1)"; fi
+  if command -v uv >/dev/null; then say "  uv: $(uv --version)"; else do_ pipx install uv; fi
+  if [ -d "$HOME/.nvm" ]; then say "  nvm: present"
+  else do_ git clone -q https://github.com/nvm-sh/nvm.git "$HOME/.nvm" && do_ git -C "$HOME/.nvm" checkout -q v0.40.1; fi
+  if [ $DRY = 0 ] && [ -s "$HOME/.nvm/nvm.sh" ]; then
+    # shellcheck disable=SC1091
+    . "$HOME/.nvm/nvm.sh"; nvm ls 20 >/dev/null 2>&1 && say "  node 20: present" || do_ nvm install 20
+  fi
+  [ -d "$HOME/.tmux/plugins/tpm" ] && say "  tpm: present" || do_ git clone -q https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+}
+
+step_session() {
+  local f=/usr/share/wayland-sessions/sway-login.desktop
+  local want=$'[Desktop Entry]\nName=Sway (login shell)\nExec=bash -lc sway\nType=Application'
+  if [ "$(cat "$f" 2>/dev/null)" = "$want" ]; then say "  $f: in place"; return 0; fi
+  if [ $DRY = 1 ]; then say "    would write $f (sudo)"; return 0; fi
+  printf '%s\n' "$want" | sudo tee "$f" >/dev/null && say "  wrote $f: pick 'Sway (login shell)' from the gear on the login screen"
+}
+
+step_services() {
+  systemctl --user is-enabled syncthing.service >/dev/null 2>&1 && say "  syncthing: enabled" || do_ systemctl --user enable --now syncthing.service
+  command -v install-timers >/dev/null && do_ install-timers || { say "  ! install-timers not found (the repos step clones it)"; return 1; }
+}
+
+step_secrets() {
+  local d=${SECRETS_DIR:-$HOME/.config/secrets}
+  [ -d "$d" ] || do_ install -d -m 700 "$d"
+  local f missing=()
+  for f in secrets_msmtp secrets_acq secrets_backup_spotify; do [ -s "$d/$f" ] || missing+=("$f"); done
+  if [ ${#missing[@]} -eq 0 ]; then say "  every secret file is there"; return 0; fi
+  say "  restore these from KeePassXC (docs/secrets/secrets_where.md says what each is): ${missing[*]}"
+  say "    each: install -m 600 /dev/null $d/<name>, then paste the value in with nvim"
+}
+
+say ""; say "=== install.sh $(date '+%F %T') on $(hostname)$( [ $DRY = 1 ] && echo ' (dry run)')"
+run=("${ONLY[@]:-${STEPS[@]}}")
+for s in "${run[@]}"; do
+  say "--- $s: ${WHAT[$s]}"
+  "step_$s" || FAILED+=("$s")
+done
+say "=== done$( [ ${#FAILED[@]} -gt 0 ] && echo "; steps with problems: ${FAILED[*]} (fix, then run install.sh ${FAILED[*]})")"
+[ ${#FAILED[@]} -eq 0 ]

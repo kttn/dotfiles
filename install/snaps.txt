@@ -1,0 +1,14 @@
+# snaps: the apps install.sh installs (runtimes come with them). One per line; '#' starts a comment.
+firefox
+thunderbird
+spotify
+obsidian
+signal-desktop
+discord
+todoist
+yazi
+glow
+diff-so-fancy
+freemind
+remarkable
+transitionsdj
