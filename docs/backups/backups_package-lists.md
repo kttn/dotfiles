@@ -34,7 +34,7 @@ Every step runs even if one fails; if any step failed, `SCRIPT:backup_package-li
 
 **Back up now:** `backup_package-lists`.
 
-**Reinstall apt packages on a new machine:** `xargs sudo apt install -y < apt-manual.txt` (from the newest folder). The full rebuild: `DOC:install` (to come).
+**Reinstall apt packages on a new machine:** `xargs sudo apt install -y < apt-manual.txt` (from the newest folder). The full rebuild: `DOC:install_overview`([../install/install_overview.md](../install/install_overview.md)).
 
 ## Where things are
 

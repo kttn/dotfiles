@@ -26,7 +26,7 @@ Applies to: `MACHINE:main`.
 
 **Pick the session again** (e.g. after a reinstall): on the login screen, click your name, then the gear at the bottom right, pick "Sway (login shell)", then type the password.
 
-**Make the session entry on a new machine:** create `FILE:/usr/share/wayland-sessions/sway-login.desktop` with `Name=Sway (login shell)` and `Exec=bash -lc sway` (`DOC:install`, to come).
+**Make the session entry on a new machine:** `SCRIPT:install.sh(sh)` writes it (step `session`: `DOC:install_install-sh`([../install/install_install-sh.md](../install/install_install-sh.md))).
 
 ## Where things are
 

@@ -34,7 +34,7 @@ One page per backup; this table is built from the pages by `SCRIPT:docs_index(py
 - Every nightly backup is started by a `TIMER:` through `SCRIPT:run-job(sh)` (`PRINCIPLE:jobs-run-from-timers`([docs_principles.md](../docs_principles.md#jobs-run-from-timers))).
 - `SCRIPT:run-job(sh)` writes each run to `FILE:$JOB_LOGS/<name>.log`, and emails you only when the run fails (`PRINCIPLE:email-only-on-failure`([docs_principles.md](../docs_principles.md#email-only-on-failure))).
 - `SCRIPT:report_health(py)`, emailed Sundays at 10:00, lists the age of each backup and every job that failed that week.
-- How the emails are sent, and what to do if none arrive: `DOC:jobs-and-email` (to come).
+- How the emails are sent, and what to do if none arrive: `DOC:jobs-and-email_email`([../jobs-and-email/jobs-and-email_email.md](../jobs-and-email/jobs-and-email_email.md)).
 
 ## How to
 

@@ -19,6 +19,7 @@ The table is built by `SCRIPT:docs_index(py)`.
 | `DOC:backups_overview`([backups/backups_overview.md](backups/backups_overview.md)) | What's backed up, where to, how often, how you hear of a failure, how to get things back. (11 pages) |
 | `DOC:configs_overview`([configs/configs_overview.md](configs/configs_overview.md)) | How the config files on `MACHINE:main` are kept: `APP:chezmoi`, with every config in `REPO:dotfiles`. (1 page) |
 | `DOC:git_overview`([git/git_overview.md](git/git_overview.md)) | How git and GitHub are set up on `MACHINE:main`: where the repos are, how git logs in to GitHub, what git ignores, and how repos are backed up. (3 pages) |
+| `DOC:install_overview`([install/install_overview.md](install/install_overview.md)) | Setting up a machine from a blank Ubuntu: the two profiles, the steps from first boot, what `SCRIPT:install.sh(sh)` does, and restoring `MACHINE:main` after a disk dies. (4 pages) |
 | `DOC:jobs-and-email_overview`([jobs-and-email/jobs-and-email_overview.md](jobs-and-email/jobs-and-email_overview.md)) | How scheduled jobs run on `MACHINE:main`, how each run is logged, and how failures and the weekly report reach you by email. (4 pages) |
 | `DOC:login_overview`([login/login_overview.md](login/login_overview.md)) | What happens from the login screen to a working desktop on `MACHINE:main`: the session, the env vars, and every program started at login. (2 pages) |
 | `DOC:nvim_overview`([nvim/nvim_overview.md](nvim/nvim_overview.md)) | The editor on `MACHINE:main`, `APP:nvim`: how `APP:nvim` is installed and set up, the plugins and keys, and how `APP:nvim` saves. (2 pages) |
@@ -29,4 +30,4 @@ The table is built by `SCRIPT:docs_index(py)`.
 | `DOC:updates_overview`([updates/updates_overview.md](updates/updates_overview.md)) | How `MACHINE:main` stays up to date: the kinds of update, which update themselves, and how to do the rest. (3 pages) |
 <!-- pages:end -->
 
-To come: `DOC:install`.
+To come: `DOC:scripts` (writing and adding scripts; with the workflows map, (f)).

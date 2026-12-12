@@ -45,7 +45,7 @@ chezmoi git -- push
 
 **See what differs between home and the source:** `chezmoi status`, `chezmoi diff`; `chezmoi verify` says nothing if all match.
 
-**On a new machine:** install `APP:chezmoi` (`SCRIPT:install_chezmoi(sh)`), then `chezmoi init --apply https://github.com/kttn/dotfiles.git` (`DOC:install`, to come).
+**On a new machine:** `DOC:install_new-machine`([../install/install_new-machine.md](../install/install_new-machine.md)).
 
 ## Where things are
 
