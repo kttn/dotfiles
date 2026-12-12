@@ -75,6 +75,7 @@ step_apt() {
 step_snaps() {
   command -v snap >/dev/null || { say "  snap isn't installed"; return 1; }
   local s r=0
+  say "  $(items "$LISTS/snaps.txt" | wc -l) listed"
   while read -r s; do
     snap list "$s" >/dev/null 2>&1 && continue
     do_ sudo snap install "$s" || do_ sudo snap install --classic "$s" || { say "  ! $s failed"; r=1; }
@@ -84,9 +85,11 @@ step_snaps() {
 
 step_flatpaks() {
   command -v flatpak >/dev/null || { say "  flatpak isn't installed (the apt step installs it)"; return 1; }
-  do_ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || return 1
-  local ids; ids=$(items "$LISTS/flatpaks.txt" | tr '\n' ' ')
-  [ -n "$ids" ] && do_ flatpak install -y --noninteractive flathub $ids
+  flatpak remotes --columns=name | grep -qx flathub || do_ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || return 1
+  local id ids=()
+  while read -r id; do flatpak info "$id" >/dev/null 2>&1 || ids+=("$id"); done < <(items "$LISTS/flatpaks.txt")
+  say "  $(items "$LISTS/flatpaks.txt" | wc -l) listed, ${#ids[@]} not installed yet"
+  [ ${#ids[@]} -eq 0 ] || do_ flatpak install -y --noninteractive flathub "${ids[@]}"
 }
 
 step_github() {
