@@ -20,6 +20,7 @@ The table is built by `SCRIPT:docs_index(py)`.
 | `DOC:git_overview`([git/git_overview.md](git/git_overview.md)) | How git and GitHub are set up on `MACHINE:main`: where the repos are, how git logs in to GitHub, what git ignores, and how repos are backed up. (3 pages) |
 | `DOC:jobs-and-email_overview`([jobs-and-email/jobs-and-email_overview.md](jobs-and-email/jobs-and-email_overview.md)) | How scheduled jobs run on `MACHINE:main`, how each run is logged, and how failures and the weekly report reach you by email. (4 pages) |
 | `DOC:sway_overview`([sway/sway_overview.md](sway/sway_overview.md)) | The desktop (sway) on `MACHINE:main`, and what's different from GNOME. (1 page) |
+| `DOC:updates_overview`([updates/updates_overview.md](updates/updates_overview.md)) | How `MACHINE:main` stays up to date: the kinds of update, which update themselves, and how to do the rest. (3 pages) |
 <!-- pages:end -->
 
-To come: `DOC:updates`, `DOC:login`, `DOC:install`, and the rest of `DOC:sway_overview`.
+To come: `DOC:login`, `DOC:install`, and the rest of `DOC:sway_overview`.
