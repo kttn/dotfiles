@@ -1,4 +1,5 @@
 -- secrets.lua: a file with a secret in it leaves no copies behind.
+-- All about secrets (where they live, what protects them): docs/secrets/secrets_overview.md in the dotfiles repo
 -- For files in ~/.config/secrets/ and any file named secrets_*, nvim keeps no swap
 -- file, no undo file and no backup, and this nvim session won't save its history
 -- file (shada: registers, marks, search and command history) when it closes, so a

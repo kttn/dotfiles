@@ -17,7 +17,7 @@ Applies to: `MACHINE:main`.
 
 **Where the mail goes:** `ENV:$REPORT_EMAIL`, set in `FILE:~/.config/shell-config/env`.
 
-**The password is in no config file:** `FILE:~/.msmtprc` (mode 600, kept by `APP:chezmoi` as a copy) has a `passwordeval` line, which reads the app password from `FILE:$SECRETS_DIR/secrets_msmtp` at the moment of sending. `FILE:$SECRETS_DIR/secrets_msmtp` is never in git and never shown; the secrets doc (`DOC:secrets`, to come) says how secrets are kept.
+**The password is in no config file:** `FILE:~/.msmtprc` (mode 600, kept by `APP:chezmoi` as a copy) has a `passwordeval` line, which reads the app password from `FILE:$SECRETS_DIR/secrets_msmtp` at the moment of sending. `FILE:$SECRETS_DIR/secrets_msmtp` is never in git and never shown; `DOC:secrets_where`([../secrets/secrets_where.md](../secrets/secrets_where.md)) says how secrets are kept.
 
 ## How to
 

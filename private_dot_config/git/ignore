@@ -6,6 +6,7 @@
 # --- General ---------------------------------------------------------------------------
 
 # Secrets and credentials
+# secrets: see docs/secrets/secrets_overview.md in the dotfiles repo
 .secrets
 *.secret
 *.secrets
