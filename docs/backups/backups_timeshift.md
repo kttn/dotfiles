@@ -15,7 +15,7 @@ Applies to: `MACHINE:main`.
 
 ## How it works
 
-`APP:timeshift` takes snapshots of the system files of `MACHINE:main`. The snapshots are for undoing a bad update or a broken setting. They don't contain or affect user data in any way: `FOLDER:/home/nick` and `FOLDER:/home/rob` are left out. The snapshots are on `MACHINE:main`'s own disk, so they don't help if that disk dies (`DOC:clonezilla`([clonezilla.md](clonezilla.md)) does).
+`APP:timeshift` takes snapshots of the system files of `MACHINE:main`. The snapshots are for undoing a bad update or a broken setting. They don't contain or affect user data in any way: `FOLDER:/home/nick` and `FOLDER:/home/rob` are left out. The snapshots are on `MACHINE:main`'s own disk, so they don't help if that disk dies (`DOC:backups_clonezilla`([backups_clonezilla.md](backups_clonezilla.md)) does).
 
 | Snapshot | When | How many `APP:timeshift` keeps |
 |---|---|---|
@@ -33,7 +33,7 @@ When a kind has more snapshots than its count, `APP:timeshift` deletes the oldes
 
 ## How to
 
-**Open `APP:timeshift`:** `KEY:Super+Shift+t`, then type your password in the small window. Why `APP:timeshift` needs its own launcher on sway: `DOC:apps-that-need-root`([../sway/apps-that-need-root.md](../sway/apps-that-need-root.md)).
+**Open `APP:timeshift`:** `KEY:Super+Shift+t`, then type your password in the small window. Why `APP:timeshift` needs its own launcher on sway: `DOC:sway_apps-that-need-root`([../sway/sway_apps-that-need-root.md](../sway/sway_apps-that-need-root.md)).
 
 **Undo a bad update:** open `APP:timeshift` → pick a snapshot from before the update → Restore → restart.
 
@@ -55,4 +55,4 @@ When a kind has more snapshots than its count, `APP:timeshift` deletes the oldes
 ## Why it's set up this way
 
 - **The schedule and counts** were set before 2026-12; the reason isn't recorded.
-- **Home left out:** home is backed up by `DOC:deja-dup`([deja-dup.md](deja-dup.md)); restoring the system must never change your files.
+- **Home left out:** home is backed up by `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)); restoring the system must never change your files.

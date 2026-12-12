@@ -14,20 +14,20 @@ One page per backup; this table is built from the pages by `SCRIPT:docs_index(py
 <!-- pages:start -->
 | What | Kept by | Where to | When | If it fails | Page |
 |---|---|---|---|---|---|
-| All of home (`~`) | `APP:deja-dup`, started by `SCRIPT:backup_deja-dup(sh)` | `MACHINE:backup-server`, over sftp | nightly 03:30 (`TIMER:backup_deja-dup`) | email; `SCRIPT:report_health(py)` | `DOC:deja-dup`([deja-dup.md](deja-dup.md)) |
-| The system (everything but home) | `APP:timeshift` | `MACHINE:main`'s own disk, `FOLDER:/timeshift` | at boot, daily, weekly, monthly | `SCRIPT:report_health(py)` (newest snapshot's age) | `DOC:timeshift`([timeshift.md](timeshift.md)) |
-| Every git repo in `ENV:$GIT_CONTROLLED` | `SCRIPT:backup_git(py)` | GitHub, `BRANCH:backup/nightly` in each repo | nightly 02:00 (`TIMER:backup_git`) | email; `SCRIPT:report_health(py)` | `DOC:backup-git`([backup-git.md](backup-git.md)) |
-| The whole disk, bootable | `APP:clonezilla`, by hand | two external SSDs, one per night | Monday and Thursday overnight | the log (`ALIAS:back`) | `DOC:clonezilla`([clonezilla.md](clonezilla.md)) |
-| `APP:firefox` bookmarks and settings | `SCRIPT:backup_firefox(py)` | `FOLDER:$BACKUPS/firefox` | nightly 00:30 (`TIMER:backup_firefox`) | email | `DOC:firefox`([firefox.md](firefox.md)) |
-| Spotify playlists | `SCRIPT:backup_spotify(py)` | `FOLDER:$BACKUPS/spotify` | nightly 00:00 (`TIMER:backup_spotify`) | email | `DOC:spotify`([spotify.md](spotify.md)) |
-| What's installed | `SCRIPT:backup_package-lists(sh)` | `FOLDER:$BACKUPS/package-lists` | nightly 01:00 (`TIMER:backup_package-lists`) | email | `DOC:package-lists`([package-lists.md](package-lists.md)) |
-| `FOLDER:/etc`, encrypted | `SCRIPT:backup_etc(sh)`, by hand | `FOLDER:$BACKUPS/etc` | when you run it | shown in the terminal | `DOC:etc`([etc.md](etc.md)) |
-| The notes and the `APP:keepassxc` file | `SCRIPT:backup_notes-usb(sh)`, by hand | a USB stick you pick | when you run it | shown in the terminal | `DOC:notes-usb`([notes-usb.md](notes-usb.md)) |
-| not checked yet | `APP:idrive` | IDrive's cloud | continuous | not checked yet | `DOC:idrive`([idrive.md](idrive.md)) |
-| Things no longer used | you, by hand | `FOLDER:~/archive` | when something is retired | — | `DOC:archive`([archive.md](archive.md)) |
+| All of home (`~`) | `APP:deja-dup`, started by `SCRIPT:backup_deja-dup(sh)` | `MACHINE:backup-server`, over sftp | nightly 03:30 (`TIMER:backup_deja-dup`) | email; `SCRIPT:report_health(py)` | `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)) |
+| The system (everything but home) | `APP:timeshift` | `MACHINE:main`'s own disk, `FOLDER:/timeshift` | at boot, daily, weekly, monthly | `SCRIPT:report_health(py)` (newest snapshot's age) | `DOC:backups_timeshift`([backups_timeshift.md](backups_timeshift.md)) |
+| Every git repo in `ENV:$GIT_CONTROLLED` | `SCRIPT:backup_git(py)` | GitHub, `BRANCH:backup/nightly` in each repo | nightly 02:00 (`TIMER:backup_git`) | email; `SCRIPT:report_health(py)` | `DOC:backups_git`([backups_git.md](backups_git.md)) |
+| The whole disk, bootable | `APP:clonezilla`, by hand | two external SSDs, one per night | Monday and Thursday overnight | the log (`ALIAS:back`) | `DOC:backups_clonezilla`([backups_clonezilla.md](backups_clonezilla.md)) |
+| `APP:firefox` bookmarks and settings | `SCRIPT:backup_firefox(py)` | `FOLDER:$BACKUPS/firefox` | nightly 00:30 (`TIMER:backup_firefox`) | email | `DOC:backups_firefox`([backups_firefox.md](backups_firefox.md)) |
+| Spotify playlists | `SCRIPT:backup_spotify(py)` | `FOLDER:$BACKUPS/spotify` | nightly 00:00 (`TIMER:backup_spotify`) | email | `DOC:backups_spotify`([backups_spotify.md](backups_spotify.md)) |
+| What's installed | `SCRIPT:backup_package-lists(sh)` | `FOLDER:$BACKUPS/package-lists` | nightly 01:00 (`TIMER:backup_package-lists`) | email | `DOC:backups_package-lists`([backups_package-lists.md](backups_package-lists.md)) |
+| `FOLDER:/etc`, encrypted | `SCRIPT:backup_etc(sh)`, by hand | `FOLDER:$BACKUPS/etc` | when you run it | shown in the terminal | `DOC:backups_etc`([backups_etc.md](backups_etc.md)) |
+| The notes and the `APP:keepassxc` file | `SCRIPT:backup_notes-usb(sh)`, by hand | a USB stick you pick | when you run it | shown in the terminal | `DOC:backups_notes-usb`([backups_notes-usb.md](backups_notes-usb.md)) |
+| not checked yet | `APP:idrive` | IDrive's cloud | continuous | not checked yet | `DOC:backups_idrive`([backups_idrive.md](backups_idrive.md)) |
+| Things no longer used | you, by hand | `FOLDER:~/archive` | when something is retired | — | `DOC:backups_archive`([backups_archive.md](backups_archive.md)) |
 <!-- pages:end -->
 
-`FOLDER:$BACKUPS` and `FOLDER:~/archive` are inside home, so `DOC:deja-dup`([deja-dup.md](deja-dup.md)) carries both to `MACHINE:backup-server` too.
+`FOLDER:$BACKUPS` and `FOLDER:~/archive` are inside home, so `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)) carries both to `MACHINE:backup-server` too.
 
 ## How you hear about a failure
 

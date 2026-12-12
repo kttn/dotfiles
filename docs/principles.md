@@ -22,3 +22,7 @@ A job emails only when the job fails; everything else is in the weekly `SCRIPT:r
 ## jobs-run-from-timers
 
 Every scheduled job runs from a `TIMER:`, through `SCRIPT:run-job(sh)`, which logs each run. A run missed while the computer was off runs when the computer is back on.
+
+## underscore-narrows-hyphen-is-a-space
+
+In file, folder and command names, `_` narrows: the category first, then the item (`backup_firefox` is the Firefox one of the backups; `backups_deja-dup.md` is the Déjà Dup page of the backups docs). `-` stands for a space within a name (`deja-dup`, `apps-that-need-root`). No spaces or capitals. Env var names are the exception: capitals, digits and `_` only (`ENV:$BACKUPS`).

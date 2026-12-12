@@ -20,7 +20,7 @@ Applies to: `MACHINE:main`.
 - before the original is deleted, the archive is checked against the original: the number of files in the `.tar.gz` against the original's, or `git bundle verify` for a `.bundle`;
 - nothing uses anything in `FOLDER:~/archive`.
 
-Being inside home, `FOLDER:~/archive` goes to `MACHINE:backup-server` with `DOC:deja-dup`([deja-dup.md](deja-dup.md)).
+Being inside home, `FOLDER:~/archive` goes to `MACHINE:backup-server` with `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)).
 
 ## How to
 

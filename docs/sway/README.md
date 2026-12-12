@@ -12,5 +12,5 @@ The rest (keys, start-up, the bar and tray, idle and lock, `SCRIPT:sway-test(sh)
 <!-- pages:start -->
 | Page | About |
 |---|---|
-| `DOC:apps-that-need-root`([apps-that-need-root.md](apps-that-need-root.md)) | How apps that need root ask for your password on sway: the polkit agent, and `SCRIPT:timeshift-open(sh)` for `APP:timeshift`. |
+| `DOC:sway_apps-that-need-root`([sway_apps-that-need-root.md](sway_apps-that-need-root.md)) | How apps that need root ask for your password on sway: the polkit agent, and `SCRIPT:timeshift-open(sh)` for `APP:timeshift`. |
 <!-- pages:end -->

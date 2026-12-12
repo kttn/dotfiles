@@ -16,7 +16,7 @@ Applies to: `MACHINE:main`.
 ## How it works
 
 Two things keep `FOLDER:/etc`:
-- **`SCRIPT:backup_etc(sh)`**, run by hand: packs `FOLDER:/etc` into a `.tar.gz`, checks the `.tar.gz`, and encrypts the `.tar.gz` with gpg and a passphrase, into `FOLDER:$BACKUPS/etc`. `SCRIPT:backup_etc(sh)` asks for your sudo password and for the passphrase. Being inside home, the encrypted copy goes to `MACHINE:backup-server` with `DOC:deja-dup`([deja-dup.md](deja-dup.md)).
+- **`SCRIPT:backup_etc(sh)`**, run by hand: packs `FOLDER:/etc` into a `.tar.gz`, checks the `.tar.gz`, and encrypts the `.tar.gz` with gpg and a passphrase, into `FOLDER:$BACKUPS/etc`. `SCRIPT:backup_etc(sh)` asks for your sudo password and for the passphrase. Being inside home, the encrypted copy goes to `MACHINE:backup-server` with `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)).
 - **`PACKAGE:etckeeper`** keeps `FOLDER:/etc` in git on `MACHINE:main` (`FOLDER:/etc/.git`): `PACKAGE:etckeeper` commits after every apt run and once a day. `FOLDER:/etc` is never pushed anywhere unencrypted.
 
 ## How to

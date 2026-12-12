@@ -36,7 +36,7 @@ Every named thing is written as its kind, a colon, then its name, in code style:
 | `MACHINE:` | a computer, by its role (below) | `MACHINE:main` |
 | `TERM:` | a word with a set meaning in these docs (below) | `TERM:GIT:working-branch` |
 | `PRINCIPLE:` | a rule the setup follows; defined in `DOC:principles` | `PRINCIPLE:every-repo-gets-snapshots` |
-| `DOC:` | one of these docs | `DOC:deja-dup` |
+| `DOC:` | one of these docs | `DOC:backups_deja-dup` |
 
 ### Suffixes
 
@@ -51,7 +51,7 @@ The name, then straight after it, with no space, the link in brackets:
 
 `PRINCIPLE:every-repo-gets-snapshots`([principles.md](principles.md#every-repo-gets-snapshots))
 
-`DOC:deja-dup`([backups/deja-dup.md](backups/deja-dup.md))
+`DOC:backups_deja-dup`([backups/backups_deja-dup.md](backups/backups_deja-dup.md))
 
 Links are plain Markdown, so the docs read the same on GitHub, in `APP:nvim` and in `APP:obsidian`.
 
@@ -96,6 +96,8 @@ All are set in `FILE:~/.config/shell-config/env`. Locations written out in full 
 4. **Where things are.**
 5. **When something goes wrong.**
 6. **Why it's set up this way.**
+
+**File names** follow `PRINCIPLE:underscore-narrows-hyphen-is-a-space`([principles.md](principles.md#underscore-narrows-hyphen-is-a-space)): a page is `AREA_name.md`, e.g. `backups_deja-dup.md` (`DOC:backups_deja-dup`).
 
 Each area (`FOLDER:backups`, `FOLDER:sway`, …) has a README: the overview, with a table of its pages that `SCRIPT:docs_index(py)` rebuilds. A fact is written on one page only; other pages link to that page, and may sum the fact up in a line.
 
