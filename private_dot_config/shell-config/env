@@ -26,8 +26,6 @@ export SHELL_ENV="$SHELL_CONFIG_DIR/env"               # this file
 export FUNCTIONS="$SHELL_CONFIG_DIR/functions"
 # Old name for this file, still used by old scripts that source it ("$BACKUP_ENV_VARS").
 # It now points at this file. TODO: switch those scripts to $SHELL_ENV, then remove.
-export BACKUP_ENV_VARS="$SHELL_ENV"
-export BEV="$BACKUP_ENV_VARS"
 
 
 # --- Email -------------------------------------------------------------------------------

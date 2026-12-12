@@ -1,6 +1,6 @@
 # Neovim setup
 
-Nick's nvim config (`~/.config/nvim/`), rewritten 2026-12-05 from `init.vim` to Lua with lazy.nvim. Nvim 0.12 (snap).
+Nick's nvim config (`~/.config/nvim/`), rewritten 2026-12-05 from `init.vim` to Lua with lazy.nvim. Nvim 0.13 (from Neovim's release, installed by install_nvim; not the snap).
 
 | File | What |
 |---|---|
