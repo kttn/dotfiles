@@ -47,7 +47,7 @@ That writes last night's version of the file over the one on disk; the `TERM:GIT
 
 **Back up now:** `backup_git` (every repo), `backup_git my_notes` (one repo), `backup_git --dry-run` (says what it would do, changes nothing), `backup_git --no-push` (snapshots without pushing).
 
-**Add a repo:** keep the repo in `ENV:$GIT_CONTROLLED`, or link it there: `ln -s /path/to/repo $GIT_CONTROLLED/<name>`. The repo needs a GitHub remote; making a new repo on GitHub: `DOC:git` (to come).
+**Add a repo:** keep the repo in `ENV:$GIT_CONTROLLED`, or link it there: `ln -s /path/to/repo $GIT_CONTROLLED/<name>`. The repo needs a GitHub remote: `DOC:git_repos`([../git/git_repos.md](../git/git_repos.md)).
 
 **Leave a repo out:** add a section for it to `FILE:repos.conf`, with `mode = skip` and `reason = …`.
 

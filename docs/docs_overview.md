@@ -17,8 +17,9 @@ The table is built by `SCRIPT:docs_index(py)`.
 | `DOC:docs_conventions`([docs_conventions.md](docs_conventions.md)) | How the docs are written: the kinds of names, suffixes, machines, env vars, terms, and the shape of every page. |
 | `DOC:docs_principles`([docs_principles.md](docs_principles.md)) | The rules the setup follows, each with a name that other docs cite. |
 | `DOC:backups_overview`([backups/backups_overview.md](backups/backups_overview.md)) | What's backed up, where to, how often, how you hear of a failure, how to get things back. (11 pages) |
+| `DOC:git_overview`([git/git_overview.md](git/git_overview.md)) | How git and GitHub are set up on `MACHINE:main`: where the repos are, how git logs in to GitHub, what git ignores, and how repos are backed up. (3 pages) |
 | `DOC:jobs-and-email_overview`([jobs-and-email/jobs-and-email_overview.md](jobs-and-email/jobs-and-email_overview.md)) | How scheduled jobs run on `MACHINE:main`, how each run is logged, and how failures and the weekly report reach you by email. (4 pages) |
 | `DOC:sway_overview`([sway/sway_overview.md](sway/sway_overview.md)) | The desktop (sway) on `MACHINE:main`, and what's different from GNOME. (1 page) |
 <!-- pages:end -->
 
-To come: `DOC:jobs-and-email`, `DOC:git`, `DOC:updates`, `DOC:login`, `DOC:install`, and the rest of `DOC:sway_overview`.
+To come: `DOC:updates`, `DOC:login`, `DOC:install`, and the rest of `DOC:sway_overview`.
