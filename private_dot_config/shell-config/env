@@ -88,7 +88,6 @@ export APPIMAGES="$HOME/AppImages"   # AppImage apps
 export CHEATSHEETS="$HOME/.cheatsheets"   # cheat sheets (Super+/)
 # Old names, kept as copies until 2026-12-20, then removed:
 export ETC_BACKUPS="$BACKUPS/etc"
-export HOME_LOGS="$GIT_CONTROLLED/logs"
 
 
 # --- Script paths ----------------------------------------------------------------------------
@@ -96,7 +95,6 @@ export HOME_LOGS="$GIT_CONTROLLED/logs"
 # (principles.md, "Env vars vs PATH"). Cron is empty since D4 (2026-12-05): the jobs are
 # systemd user timers run through run-job, so the old wrappers below are leftovers.
 
-# the old cron jobs' email wrappers (ESSW: shell scripts, PESSW: Python scripts); unused since D4
 
 # others
 
