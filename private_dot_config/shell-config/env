@@ -97,7 +97,6 @@ export HOME_LOGS="$GIT_CONTROLLED/logs"
 # systemd user timers run through run-job, so the old wrappers below are leftovers.
 
 # the old cron jobs' email wrappers (ESSW: shell scripts, PESSW: Python scripts); unused since D4
-export ESSW_LOG="$HOME_SCRIPTS/email_script_status_wrapper/LOG-email_script_status_wrapper.sh.log"
 
 # others
 
