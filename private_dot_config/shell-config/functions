@@ -49,23 +49,7 @@ launch-deepseek() {
 # --- Text to speech ----------------------------------------------------------------------------------
 # TODO: these become commands in scripts/bin (tts is an alias, in `aliases`).
 
-tts2() {
-    read -rp "Input file name (of text to be converted to speech): " INPUT_FILENAME
-    read -rp "Output file name (<output.mp3>): " OUTPUT_FILENAME
-    "$HOME_SCRIPTS/text_to_speech_reader_py/text_to_speech_reader_2.py" \
-        "$INPUT_FILENAME" \
-        -speed 0.65 \
-        -file "$OUTPUT_FILENAME"
-}
 
-tts3() {
-    read -rp "Input file name (of text to be converted to speech): " INPUT_FILENAME
-    read -rp "Output file name (<output.mp3>): " OUTPUT_FILENAME
-    "$HOME_SCRIPTS/text_to_speech_reader_py/text_to_speech_reader_v1_w_markdown_removal.py" \
-        "$INPUT_FILENAME" \
-        -speed 0.65 \
-        -file "$OUTPUT_FILENAME"
-}
 
 
 # --- Other ---------------------------------------------------------------------------------------------

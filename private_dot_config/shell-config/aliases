@@ -113,7 +113,6 @@ alias nvimconfig='nvim "$HOME/.config/nvim/init.lua"'   # was init.vim (gone sin
 # --- Scripts -----------------------------------------------------------------------------------
 # TODO: each becomes a command in scripts/bin.
 
-alias tts='$HOME_SCRIPTS/text_to_speech_reader_py/text_to_speech_reader_2.py'   # was text_to_speech_reader.py, which is gone (Nick, 2026-12-05: use 2)
 # hier is now the command logseq_hierarchy-view; hier2, hier3 dropped (2026-12-05).
 # etcbackup is now the command backup_etc (2026-12-05).
 
