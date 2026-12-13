@@ -56,7 +56,6 @@ export ARCH_DIR="$ARCHITECTURE_DOCKER_CONTAINER_DIR/Working/"    # Working, on t
 #   some-command >| "$AI_OUT" 2>&1
 # Its partner is the ai_run command (Super+Shift+r), which runs host/next.sh.
 export AI_OUT="$ARCH_DIR/LinuxSetupRejig/host/out.txt"
-export CLAUDE_OUT="$AI_OUT"   # the old name (until 2026-12-06); remove after 2026-12-13
 
 
 # --- Scripts and programs (locations) --------------------------------------------------------
@@ -68,7 +67,6 @@ export JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64"
 # --- Tasks and passwords ---------------------------------------------------------------------
 
 export TASKS_ORG="$HOME/ical_task_files"
-export DECSYNC="$TASKS_ORG/tasks/d02ece4d-1f33-4d00-8498-b45c1b071b4c/v2/SM-N981U1-DecSyncCC-54306"
 export TODO_DIR="$HOME/todotxt"
 export TODO_FILE="$TODO_DIR/todo.txt"
 export DONE_FILE="$TODO_DIR/done.txt"
@@ -111,9 +109,7 @@ path_front "$HOME/go/bin"
 path_front "$HOME/.cargo/bin"          # what ~/.cargo/env does
 path_front "$HOME/.local/bin"          # things pip, pipx and other installers put there
 path_front "$HOME_SCRIPTS/bin"         # my own commands (links), first so they win
-path_back  "$HOME/zk"
 # TODO: remove once the scripts used from here are linked in scripts/bin
-path_back  "$HOME_SCRIPTS"
 
 # Drop repeats, keeping the first of each: some come from the system, not from here
 # (/snap/bin is added twice by /etc). An empty entry (::, which means "this folder") goes too.
