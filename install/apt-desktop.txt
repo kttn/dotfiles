@@ -10,7 +10,6 @@ fonts-cascadia-code
 fonts-firacode
 fonts-hack
 fonts-jetbrains-mono
-foot
 fuzzel
 gammastep
 gparted
