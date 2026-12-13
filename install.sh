@@ -29,7 +29,7 @@ declare -A WHAT=(
   [flatpaks]="flatpak apps from flathub: install/flatpaks.txt"
   [github]="gh is logged in to GitHub (if not: says how, and stops)"
   [repos]="clone your repos (install/repos.txt) into \$GIT_CONTROLLED, and the links there (dotfiles, Working)"
-  [tools]="nvim (install_nvim), uv (pipx), nvm and Node 20, tmux's plugin manager"
+  [tools]="nvim, uv, nvm and Node 20, tmux's plugin manager, yt-dlp, tree-sitter, Rust, zk, foot, the AppImages"
   [session]="the login-screen entry 'Sway (login shell)' (sudo)"
   [services]="Syncthing at boot; the job timers and linger (install-timers)"
   [secrets]="the secrets folder; lists which secret files to restore from KeePassXC (no values)"
@@ -128,6 +128,17 @@ step_tools() {
     . "$HOME/.nvm/nvm.sh"; nvm ls 20 >/dev/null 2>&1 && say "  node 20: present" || do_ nvm install 20
   fi
   [ -d "$HOME/.tmux/plugins/tpm" ] && say "  tpm: present" || do_ git clone -q https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+  # uv tools (one line each; `uv tool upgrade --all` updates them)
+  for t in yt-dlp; do uv tool list 2>/dev/null | grep -q "^$t " && say "  $t: present" || do_ uv tool install "$t"; done
+  # npm tools, in nvm's Node
+  if [ $DRY = 0 ] && [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"
+    command -v tree-sitter >/dev/null && say "  tree-sitter: present" || do_ npm install -g tree-sitter-cli; fi
+  # Rust (rustup puts cargo in ~/.cargo/bin; shell-config/env adds it to PATH)
+  [ -x "$HOME/.cargo/bin/cargo" ] && say "  rust: present" || do_ sh -c "curl -fsSL https://sh.rustup.rs | sh -s -- -y --no-modify-path"
+  # built or downloaded by their own install scripts (REPO:scripts, install/)
+  command -v zk >/dev/null && say "  zk: present" || { command -v install_zk >/dev/null && do_ install_zk; }
+  [ -x "$HOME/.local/bin/foot" ] && say "  foot: $("$HOME/.local/bin/foot" --version | head -1)" || { command -v install_foot >/dev/null && do_ install_foot; }
+  command -v install_appimages >/dev/null && do_ install_appimages || say "  ! install_appimages not found (the repos step clones it)"
 }
 
 step_session() {

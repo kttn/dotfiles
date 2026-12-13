@@ -29,3 +29,4 @@ scdoc
 tcl
 wayland-protocols
 zlib1g-dev
+libharfbuzz-dev

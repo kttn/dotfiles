@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Logseq
 Comment=Logseq Knowledge Base
-Exec=/home/nick/AppImages/Logseq --no-sandbox %u
+Exec=/home/nick/.local/opt/appimages/logseq.AppImage --no-sandbox %u
 Icon=text-editor
 Terminal=false
 Type=Application
