@@ -46,8 +46,6 @@ launch-deepseek() {
 }
 
 
-# --- Text to speech ----------------------------------------------------------------------------------
-# TODO: these become commands in scripts/bin (tts is an alias, in `aliases`).
 
 
 
