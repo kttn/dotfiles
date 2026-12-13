@@ -84,7 +84,7 @@ A location that has an env var is written as the env var: `ENV:$BACKUPS/firefox`
 | `ENV:$JOB_LOGS` | `~/.local/state/logs` (every job's log and last result) |
 | `ENV:$ARCHIVE` | `~/archive` (retired things) |
 | `ENV:$SECRETS_DIR` | `~/.config/secrets` (secret files; never in git) |
-| `ENV:$APPIMAGES` | `~/AppImages` |
+| `ENV:$APPIMAGES` | `~/.local/opt/appimages` |
 | `ENV:$CHEATSHEETS` | `~/.cheatsheets` |
 
 All are set in `FILE:~/.config/shell-config/env` (agreed 2026-12-12: one env var per shared location). A location written out in full has no env var.

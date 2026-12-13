@@ -20,7 +20,7 @@ Applies to: every `MACHINE:` with the `full` profile.
 | `flatpaks` | adds flathub if needed; installs the missing apps in `FILE:install/flatpaks.txt` |
 | `github` | checks `APP:gh` is logged in; if not, says how to log in and stops (run `SCRIPT:install.sh(sh)` again afterwards) |
 | `repos` | clones each repo in `FILE:install/repos.txt` whose folder doesn't exist yet, and makes the links in `ENV:$GIT_CONTROLLED` (`REPO:dotfiles`, Working) |
-| `tools` | `APP:nvim` (`SCRIPT:install_nvim(sh)`), `APP:uv` (through `APP:pipx`), `APP:nvm` with Node 20, `APP:tpm` for `APP:tmux` |
+| `tools` | `APP:nvim` (`SCRIPT:install_nvim(sh)`), `APP:uv` (through `APP:pipx`), `APP:nvm` with Node 20, `APP:tpm` for `APP:tmux`; `APP:yt-dlp` (a uv tool); `APP:tree-sitter-cli` (npm); Rust (`APP:rustup`); `APP:zk` (`SCRIPT:install_zk(sh)`); `APP:foot` built from source (`SCRIPT:install_foot(sh)`); the AppImages in `FILE:install/appimages/appimages.txt` (`SCRIPT:install_appimages(sh)`) |
 | `session` | writes the login entry "Sway (login shell)" (`DOC:login_session`([../login/login_session.md](../login/login_session.md))) |
 | `services` | `APP:syncthing` at boot; the job timers and linger (`SCRIPT:install-timers(sh)`) |
 | `secrets` | makes `FOLDER:$SECRETS_DIR`; names the secret files still to restore from `APP:keepassxc` (`DOC:secrets_where`([../secrets/secrets_where.md](../secrets/secrets_where.md))) |

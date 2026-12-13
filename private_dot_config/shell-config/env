@@ -82,7 +82,7 @@ export BACKUPS="$HOME/backups"   # every backup, one folder per source (Q86)
 export JOB_LOGS="$HOME/.local/state/logs"   # every job's log and last result (run-job)
 export ARCHIVE="$HOME/archive"   # retired things, one STAMP_name.tar.gz each
 export SECRETS_DIR="$HOME/.config/secrets"   # secret files; never in git
-export APPIMAGES="$HOME/AppImages"   # AppImage apps
+export APPIMAGES="$HOME/.local/opt/appimages"
 export CHEATSHEETS="$HOME/.cheatsheets"   # cheat sheets (Super+/)
 # Old names, kept as copies until 2026-12-20, then removed:
 export ETC_BACKUPS="$BACKUPS/etc"

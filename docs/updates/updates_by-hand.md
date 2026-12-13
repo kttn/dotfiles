@@ -27,6 +27,13 @@ Then, if `FILE:/var/run/reboot-required` exists, restart when convenient.
 
 **`APP:nvim`:** `install_nvim` installs the latest release (older ones stay in `FOLDER:~/.local/opt`); then, in `APP:nvim`, `:Lazy` to update plugins and `:checkhealth`.
 
+**The tools outside apt** (each install script names the version it installs; change it there for a newer one):
+- `APP:foot`: set `FOOT_VERSION` in `SCRIPT:install_foot(sh)`, then `install_foot` (rebuilds from source; `install_foot --check` lists missing build packages).
+- `APP:zk`: `install_zk <version>`.
+- An AppImage (`APP:logseq`): change its line in `FILE:$HOME_SCRIPTS/install/appimages/appimages.txt` to the newer release, then `install_appimages --update logseq`.
+- uv tools (`APP:yt-dlp`): `uv tool upgrade --all`.
+- Rust: `rustup update`. `APP:tree-sitter-cli`: `npm update -g tree-sitter-cli`.
+
 **A new Ubuntu release:**
 1. Check one is offered: `do-release-upgrade -c`.
 2. Back up first: a `APP:clonezilla` image (`DOC:backups_clonezilla`([../backups/backups_clonezilla.md](../backups/backups_clonezilla.md))) and a `APP:timeshift` snapshot.
