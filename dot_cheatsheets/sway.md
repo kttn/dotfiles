@@ -37,6 +37,7 @@ Bindings marked *(added)* are ours, not Sway's defaults. Ones marked *(if added)
 | `mod+i` | GNOME Settings *(added)* |
 | `mod+p` | KDE Connect, the phone link *(added)* |
 | `mod+Shift+r` | Run what the AI prepared (`ai_run`) *(added)* |
+| `mod+Ctrl+r` | Small things to remember (`~/remember.md`) *(added)* |
 | `mod+n` | Test sway (`sway-test`) *(added)* |
 | `mod+Escape` | Keys back from passthrough *(added)* |
 | `mod+Shift+w` / `mod+Shift+b` | GNOME Wi-Fi / Bluetooth panels *(if added)* |

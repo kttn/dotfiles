@@ -23,6 +23,7 @@ Applies to: `MACHINE:main`.
 | `KEY:Super+i` | GNOME Settings |
 | `KEY:Super+p` | `APP:kde-connect`'s window |
 | `KEY:Super+Shift+r` | `SCRIPT:ai_run(sh)`: run the step the AI prepared |
+| `KEY:Super+Ctrl+r` | `FILE:~/remember.md`, small things to remember, in `APP:nvim` in a floating terminal (`:wq` closes it) |
 | `KEY:Super+n` | `SCRIPT:sway-test(sh)`: a test sway in a window (`DOC:sway_sway-test`([sway_sway-test.md](sway_sway-test.md))) |
 | `KEY:Super+Escape` | keys back to this sway, from passthrough (used while `SCRIPT:sway-test(sh)` runs) |
 | `KEY:Super+Tab` | the previous workspace |
