@@ -21,10 +21,11 @@ ENVF=$HOME/.config/shell-config/env
 [ -f "$ENVF" ] && . "$ENVF"                   # PATH (scripts/bin) and the locations, as chezmoi put them
 : "${GIT_CONTROLLED:=$HOME/git_controlled}"
 
-STEPS=(check apt snaps flatpaks github repos tools session services secrets)
+STEPS=(check apt docker snaps flatpaks github repos tools session services secrets)
 declare -A WHAT=(
   [check]="Ubuntu, not root, profile is full"
   [apt]="apt packages: install/apt-base.txt, apt-desktop.txt, apt-dev.txt, apt-extras.txt"
+  [docker]="Docker from Docker's own apt repository (the agent sandbox needs it); you join the docker group"
   [snaps]="snap apps: install/snaps.txt"
   [flatpaks]="flatpak apps from flathub: install/flatpaks.txt"
   [github]="gh is logged in to GitHub (if not: says how, and stops)"
@@ -70,6 +71,24 @@ step_apt() {
   for p in "${missing[@]}"; do apt-cache show "$p" >/dev/null 2>&1 && ok+=("$p") || gone+=("$p"); done
   [ ${#gone[@]} -eq 0 ] || say "  ! not in Ubuntu's lists (skipped): ${gone[*]}"
   [ ${#ok[@]} -eq 0 ] || do_ sudo apt-get install -y -q "${ok[@]}"
+}
+
+step_docker() {
+  local pk=(docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin) p missing=()
+  for p in "${pk[@]}"; do dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'install ok installed' || missing+=("$p"); done
+  if [ ${#missing[@]} -eq 0 ]; then say "  docker: $(docker --version 2>/dev/null)"
+  else
+    if [ ! -f /etc/apt/sources.list.d/docker.list ]; then
+      local arch code; arch=$(dpkg --print-architecture); code=$(. /etc/os-release && echo "$VERSION_CODENAME")
+      do_ sudo install -m 0755 -d /etc/apt/keyrings || return 1
+      do_ sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc || return 1
+      do_ sudo chmod a+r /etc/apt/keyrings/docker.asc
+      if [ $DRY = 1 ]; then say "    would write /etc/apt/sources.list.d/docker.list"
+      else echo "deb [arch=$arch signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $code stable" | sudo tee /etc/apt/sources.list.d/docker.list >/dev/null; fi
+    fi
+    do_ sudo apt-get update -q && do_ sudo apt-get install -y -q "${missing[@]}" || return 1
+  fi
+  id -nG | tr ' ' '\n' | grep -qx docker && say "  docker group: yes" || { do_ sudo usermod -aG docker "$USER"; say "  joined the docker group: takes effect at your next login"; }
 }
 
 step_snaps() {

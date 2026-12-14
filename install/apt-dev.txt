@@ -2,7 +2,6 @@
 # One package per line; '#' starts a comment. Edit, then commit the dotfiles repo.
 cargo
 clisp
-docker-compose
 golang-go
 graphviz
 libasound2-dev

@@ -16,6 +16,7 @@ Applies to: every `MACHINE:` with the `full` profile.
 |---|---|
 | `check` | not root; Ubuntu; the profile is `full` (`configs` stops here) |
 | `apt` | installs the missing packages in `FILE:install/apt-base.txt`, `apt-desktop.txt`, `apt-dev.txt`, `apt-extras.txt`; a package Ubuntu no longer has is skipped and named |
+| `docker` | adds Docker's own apt repository and installs Docker from it (`docker-ce`, the `docker compose` plugin, …); adds you to the `docker` group (from your next login). The agent sandbox needs it |
 | `snaps` | installs the missing snaps in `FILE:install/snaps.txt` |
 | `flatpaks` | adds flathub if needed; installs the missing apps in `FILE:install/flatpaks.txt` |
 | `github` | checks `APP:gh` is logged in; if not, says how to log in and stops (run `SCRIPT:install.sh(sh)` again afterwards) |
