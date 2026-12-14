@@ -227,3 +227,6 @@ bindsym $mod+Shift+r exec $term -e bash -c "ai_run; exec bash"
 
 ### Small things to remember: Super+Ctrl+r (~/remember.md, kept by chezmoi)
 bindsym $mod+Ctrl+r exec $term --app-id=remember -e nvim ~/remember.md
+
+### Deja Dup: its own workspace, "backups"; you stay where you are (Nick, 2026-12-14)
+assign [app_id="org.gnome.DejaDup"] workspace backups
