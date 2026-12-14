@@ -21,7 +21,7 @@ Applies to: every `MACHINE:`.
 9. **Open a new terminal** (so the new `FILE:~/.bashrc` and env vars are read), then run `~/.local/share/chezmoi/install.sh`. It asks for your sudo password; it takes a while (`DOC:install_install-sh`([install_install-sh.md](install_install-sh.md))).
 10. **The secrets:** restore each secret file `SCRIPT:install.sh(sh)` named, from `APP:keepassxc` (`DOC:secrets_where`([../secrets/secrets_where.md](../secrets/secrets_where.md))).
 11. **The session:** log out; on the login screen pick "Sway (login shell)" from the gear, log in.
-12. **The rest by hand:** `APP:firefox` (sign in to Firefox Sync), the third-party packages wanted (`FILE:install/third-party.md`), `APP:deja-dup` (point it at `MACHINE:backup-server`; its schedule stays off: `DOC:backups_deja-dup`([../backups/backups_deja-dup.md](../backups/backups_deja-dup.md))).
+12. **The rest by hand:** the agent sandbox (`DOC:install_agent-sandbox`([install_agent-sandbox.md](install_agent-sandbox.md))), `APP:firefox` (sign in to Firefox Sync), the third-party packages wanted (`FILE:install/third-party.md`), `APP:deja-dup` (point it at `MACHINE:backup-server`; its schedule stays off: `DOC:backups_deja-dup`([../backups/backups_deja-dup.md](../backups/backups_deja-dup.md))).
 13. **Check:** `report_health` lists anything still missing.
 
 ## Why it's set up this way

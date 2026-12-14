@@ -88,7 +88,9 @@ step_docker() {
     fi
     do_ sudo apt-get update -q && do_ sudo apt-get install -y -q "${missing[@]}" || return 1
   fi
-  id -nG | tr ' ' '\n' | grep -qx docker && say "  docker group: yes" || { do_ sudo usermod -aG docker "$USER"; say "  joined the docker group: takes effect at your next login"; }
+  # the user database, not this login's groups (id -nG can fail, and a new member shows only after a new login)
+  if [[ " $(id -nG "$USER" 2>/dev/null) " == *" docker "* ]]; then say "  docker group: yes"
+  else do_ sudo usermod -aG docker "$USER" && [ $DRY = 0 ] && say "  joined the docker group: takes effect at your next login"; fi
 }
 
 step_snaps() {

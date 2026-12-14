@@ -19,4 +19,5 @@ Applies to: every `MACHINE:`. Names: `DOC:docs_conventions`([../docs_conventions
 | `DOC:install_profiles`([install_profiles.md](install_profiles.md)) | The two kinds of machine setup: `configs` (dotfiles only) and `full` (dotfiles plus `SCRIPT:install.sh(sh)`), chosen once at `chezmoi init`. |
 | `DOC:install_install-sh`([install_install-sh.md](install_install-sh.md)) | What `SCRIPT:install.sh(sh)` does, step by step, how to run single steps or a dry run, and how to change what it installs. |
 | `DOC:install_restore-main`([install_restore-main.md](install_restore-main.md)) | Putting `MACHINE:main` back after its disk dies or is replaced: the fast way (a Clonezilla image) and the clean way (a new install plus your data from the backups). |
+| `DOC:install_agent-sandbox`([install_agent-sandbox.md](install_agent-sandbox.md)) | Getting the agent sandbox (the AI container) working on a new machine, from backup: Docker, the sandbox folder, its keys, and claude-state. |
 <!-- pages:end -->
