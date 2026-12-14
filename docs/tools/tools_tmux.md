@@ -22,7 +22,7 @@ Applies to: `MACHINE:main`.
 
 `APP:nvim` windows come back through `APP:vim-obsession` sessions (`Space s s` in `APP:nvim`).
 
-**`SCRIPT:work(sh)`** opens the session `main`, or returns to the session `main` if that session is already running.
+**`SCRIPT:work(sh)`** opens the session `work`, or returns to the session `work` if that session is already running (it was `main` until 2026-12-14).
 
 ## How to
 
