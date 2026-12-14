@@ -227,4 +227,3 @@ bindsym $mod+Shift+r exec $term -e bash -c "ai_run; exec bash"
 
 ### Small things to remember: Super+Ctrl+r (~/remember.md, kept by chezmoi)
 bindsym $mod+Ctrl+r exec $term --app-id=remember -e nvim ~/remember.md
-for_window [app_id="remember"] floating enable, resize set 900 600, move position center
