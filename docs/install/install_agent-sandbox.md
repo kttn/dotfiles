@@ -42,6 +42,7 @@ The agent sandbox is the Docker container the AI works in. `launch-claude`, `lau
 - **`permission denied` on the Docker socket:** you aren't in the `docker` group yet in this login; log out and in.
 - **Claude asks to log in:** `FOLDER:claude-state` is missing or empty, or `FILE:.env.secrets` lacks `CLAUDE_CODE_OAUTH_TOKEN`.
 - **The build fails:** usually the network; run `launch-agent-sandbox` again.
+- **Ctrl+Z pressed by accident inside `launch-claude`:** Claude pauses inside the container and the container's shell moves on, so `fg` finds nothing. In that shell run `claude --continue`: it reopens the latest conversation (2026-12-14; Ctrl+Z left as it is, Nick's choice).
 
 ## Why it's set up this way
 
