@@ -167,6 +167,7 @@ for_window [app_id="cheat"] floating enable, resize set 900 600, move position c
 ### Status bar: swaybar with a battery/volume/clock script.
 # To switch to waybar later: delete this block and add   exec waybar
 bar {
+    icon_theme Yaru   # tray icons: your desktop theme (USB icon was missing from the default, the sad face; 2026-12-15)
     position top
     status_command ~/.config/sway/status.sh
 
