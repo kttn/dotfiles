@@ -34,6 +34,7 @@ Every named thing is written as its kind, a colon, then its name, in code style:
 | `REPO:` | a git repo | `REPO:my_notes` |
 | `BRANCH:` | a git branch | `BRANCH:backup/nightly` |
 | `MACHINE:` | a computer, by its role (below) | `MACHINE:main` |
+| `DRIVE:` | a hard drive or SSD, by its role; narrowed by `INTERNAL:` or `EXTERNAL:`, and an internal one by its machine (below) | `DRIVE:EXTERNAL:main-backup-drive` |
 | `TERM:` | a word with a set meaning in these docs (below) | `TERM:GIT:working-branch` |
 | `PRINCIPLE:` | a rule the setup follows; defined in `DOC:docs_principles` | `PRINCIPLE:every-repo-gets-snapshots` |
 | `DOC:` | one of these docs | `DOC:backups_deja-dup` |
@@ -69,6 +70,20 @@ Machines are named by their role, so a new computer only changes the table below
 | `MACHINE:backup-server` | holds the backups and the media | the t430 (`nserv@10.0.0.3` on the home network) |
 
 Every page says which machines it applies to ("Applies to: `MACHINE:main`"). Where the setup differs between machines, the page lists each machine's version under its name.
+
+## Drives
+
+Hard drives and SSDs, named by their role like machines, so a replaced drive only changes this table (Nick, 2026-12-14). `INTERNAL:` or `EXTERNAL:` says whether it's inside a machine; an internal drive also names its machine (`MACHINE:main`, `MACHINE:backup-server`). Other storage (USB sticks, the t430's DVD drive) isn't named here.
+
+| Drive | What it is | Holds | Usually on |
+|---|---|---|---|
+| `DRIVE:INTERNAL:MACHINE:main:system-drive` | TEAM 512 GB NVMe SSD | `MACHINE:main`'s system and home, and its `APP:timeshift` snapshots | inside the t490 |
+| `DRIVE:INTERNAL:MACHINE:backup-server:system-drive` | Kingston 240 GB SATA SSD | `MACHINE:backup-server`'s system and home | inside the t430 |
+| `DRIVE:EXTERNAL:main-backup-drive` | WD Red Plus 4 TB hard drive (WD40EFPX), USB | every Déjà Dup backup, the t430's `APP:timeshift` snapshots (`DOC:backups_backup-server`([backups/backups_backup-server.md](backups/backups_backup-server.md))) | `MACHINE:backup-server`, at `FOLDER:/media/nserv` |
+| `DRIVE:EXTERNAL:clonezilla-bootable-drive-1` | SanDisk Extreme 1 TB SSD ("sandisk-extreme-1tb-external-drive") | `APP:clonezilla` images of `MACHINE:main` (`DOC:backups_clonezilla`([backups/backups_clonezilla.md](backups/backups_clonezilla.md))) | plugged into `MACHINE:main` for an image |
+| `DRIVE:EXTERNAL:clonezilla-bootable-drive-2` | silver 1 TB ("silver-1tb-external-drive") | `APP:clonezilla` images of `MACHINE:main` | as drive 1 |
+
+**When a drive is replaced:** change its row here. For `DRIVE:EXTERNAL:main-backup-drive`, also point `APP:timeshift` on the t430 at the new drive (it remembers the drive by its ID) and copy the backup folders across.
 
 ## Env vars for locations
 

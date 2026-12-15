@@ -4,7 +4,7 @@ order: 12
 applies-to: `MACHINE:backup-server`
 what: `MACHINE:backup-server` itself: its system (Plex's library included) and its home
 kept-by: `APP:timeshift` (system) and `APP:deja-dup` (home), on the t430
-where-to: the t430's own 4 TB drive (`FOLDER:/media/nserv`)
+where-to: `DRIVE:EXTERNAL:main-backup-drive` (`FOLDER:/media/nserv`)
 when: system weekly (keep 2); home daily
 if-fails: `SCRIPT:report_health(py)` (checks both over SSH)
 ---
@@ -15,7 +15,7 @@ Applies to: `MACHINE:backup-server`. Names: `DOC:docs_conventions`([../docs_conv
 
 ## How it works
 
-**What the t430 holds for other machines**, on its 4 TB drive (`FOLDER:/media/nserv`, ext4):
+**What the t430 holds for other machines**, on `DRIVE:EXTERNAL:main-backup-drive` (4 TB, USB, `FOLDER:/media/nserv`, ext4):
 
 | Folder | What | Kept by |
 |---|---|---|

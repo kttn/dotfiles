@@ -4,7 +4,7 @@ order: 4
 applies-to: `MACHINE:main`
 what: The whole disk, bootable
 kept-by: `APP:clonezilla`, by hand
-where-to: two external SSDs, one per night
+where-to: `DRIVE:EXTERNAL:clonezilla-bootable-drive-1` and `-2`, one per night
 when: Monday and Thursday overnight
 if-fails: the log (`ALIAS:back`)
 ---
@@ -16,7 +16,7 @@ Applies to: `MACHINE:main`.
 ## How it works
 
 `APP:clonezilla` makes an image of the whole disk of `MACHINE:main`, from which the disk can be put back exactly as it was, or `MACHINE:main` booted, if the disk dies. The images are made by hand from the `APP:clonezilla` USB stick:
-- **Monday overnight** on one external SSD, **Thursday overnight** on the other, so there are always two images, on two drives, at most a few days apart;
+- **Monday overnight** on one external drive, **Thursday overnight** on the other (`DRIVE:EXTERNAL:clonezilla-bootable-drive-1` and `DRIVE:EXTERNAL:clonezilla-bootable-drive-2`: `DOC:docs_conventions`([../docs_conventions.md](../docs_conventions.md#drives))), so there are always two images, on two drives, at most a few days apart;
 - each image is checked the next day by booting from the image;
 - each image and its check get a line in `FILE:$BACKUPS/user-maintained-clonezilla-backups-log.txt`.
 

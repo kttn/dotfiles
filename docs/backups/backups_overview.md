@@ -17,7 +17,7 @@ One page per backup; this table is built from the pages by `SCRIPT:docs_index(py
 | All of home (`~`) | `APP:deja-dup`, started by `SCRIPT:backup_deja-dup(sh)` | `MACHINE:backup-server`, over sftp | nightly 03:30 (`TIMER:backup_deja-dup`) | email; `SCRIPT:report_health(py)` | `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)) |
 | The system (everything but home) | `APP:timeshift` | `MACHINE:main`'s own disk, `FOLDER:/timeshift` | at boot, daily, weekly, monthly | `SCRIPT:report_health(py)` (newest snapshot's age) | `DOC:backups_timeshift`([backups_timeshift.md](backups_timeshift.md)) |
 | Every git repo in `ENV:$GIT_CONTROLLED` | `SCRIPT:backup_git(py)` | GitHub, `BRANCH:backup/nightly` in each repo | nightly 02:00 (`TIMER:backup_git`) | email; `SCRIPT:report_health(py)` | `DOC:backups_git`([backups_git.md](backups_git.md)) |
-| The whole disk, bootable | `APP:clonezilla`, by hand | two external SSDs, one per night | Monday and Thursday overnight | the log (`ALIAS:back`) | `DOC:backups_clonezilla`([backups_clonezilla.md](backups_clonezilla.md)) |
+| The whole disk, bootable | `APP:clonezilla`, by hand | `DRIVE:EXTERNAL:clonezilla-bootable-drive-1` and `-2`, one per night | Monday and Thursday overnight | the log (`ALIAS:back`) | `DOC:backups_clonezilla`([backups_clonezilla.md](backups_clonezilla.md)) |
 | `APP:firefox` bookmarks and settings | `SCRIPT:backup_firefox(py)` | `FOLDER:$BACKUPS/firefox` | nightly 00:30 (`TIMER:backup_firefox`) | email | `DOC:backups_firefox`([backups_firefox.md](backups_firefox.md)) |
 | Spotify playlists | `SCRIPT:backup_spotify(py)` | `FOLDER:$BACKUPS/spotify` | nightly 00:00 (`TIMER:backup_spotify`) | email | `DOC:backups_spotify`([backups_spotify.md](backups_spotify.md)) |
 | What's installed | `SCRIPT:backup_package-lists(sh)` | `FOLDER:$BACKUPS/package-lists` | nightly 01:00 (`TIMER:backup_package-lists`) | email | `DOC:backups_package-lists`([backups_package-lists.md](backups_package-lists.md)) |
@@ -25,7 +25,7 @@ One page per backup; this table is built from the pages by `SCRIPT:docs_index(py
 | The notes and the `APP:keepassxc` file | `SCRIPT:backup_notes-usb(sh)`, by hand | a USB stick you pick | when you run it | shown in the terminal | `DOC:backups_notes-usb`([backups_notes-usb.md](backups_notes-usb.md)) |
 | not checked yet | `APP:idrive` | IDrive's cloud | continuous | not checked yet | `DOC:backups_idrive`([backups_idrive.md](backups_idrive.md)) |
 | Things no longer used | you, by hand | `FOLDER:$ARCHIVE` | when something is retired | — | `DOC:backups_archive`([backups_archive.md](backups_archive.md)) |
-| `MACHINE:backup-server` itself: its system (Plex's library included) and its home | `APP:timeshift` (system) and `APP:deja-dup` (home), on the t430 | the t430's own 4 TB drive (`FOLDER:/media/nserv`) | system weekly (keep 2); home daily | `SCRIPT:report_health(py)` (checks both over SSH) | `DOC:backups_backup-server`([backups_backup-server.md](backups_backup-server.md)) |
+| `MACHINE:backup-server` itself: its system (Plex's library included) and its home | `APP:timeshift` (system) and `APP:deja-dup` (home), on the t430 | `DRIVE:EXTERNAL:main-backup-drive` (`FOLDER:/media/nserv`) | system weekly (keep 2); home daily | `SCRIPT:report_health(py)` (checks both over SSH) | `DOC:backups_backup-server`([backups_backup-server.md](backups_backup-server.md)) |
 <!-- pages:end -->
 
 `FOLDER:$BACKUPS` and `FOLDER:$ARCHIVE` are inside home, so `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)) carries both to `MACHINE:backup-server` too.
