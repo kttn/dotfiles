@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh: set up this machine after `chezmoi init --apply` (the `full` profile): packages, apps, your repos, tools,
+# install.sh: set up this machine after `chezmoi init --apply`. Profile `full`: packages, apps, your repos, tools,
 # the sway session, services. Every step is safe to run again: it skips what's already there.
 #
 # Usage: ~/.local/share/chezmoi/install.sh [--list] [--dry-run] [STEP ...]
@@ -8,8 +8,9 @@
 #   --list      list the steps and what each does
 #   --dry-run   say what each step would do; change nothing
 #
-# The profile (asked once at `chezmoi init`, kept in ~/.config/chezmoi/chezmoi.toml): `full` runs this script;
-# `configs` (dotfiles only) stops here. The package lists are in install/ beside this file.
+# The profile (asked once at `chezmoi init`, kept in ~/.config/chezmoi/chezmoi.toml): `full` runs every step;
+# `server` runs only the terminal toolkit (check, apt with install/apt-base.txt only, tools: nvim, uv, tmux's plugins),
+# so a server has the same command line as the main machine (Q141, 2026-12-15); `configs` (dotfiles only) stops here. The package lists are in install/ beside this file.
 # Docs: docs/install/ in the dotfiles repo. Log: ~/.local/state/logs/install.log.
 set -uo pipefail
 
@@ -23,7 +24,7 @@ ENVF=$HOME/.config/shell-config/env
 
 STEPS=(check apt docker snaps flatpaks github repos tools session services secrets)
 declare -A WHAT=(
-  [check]="Ubuntu, not root, profile is full"
+  [check]="Ubuntu, not root, the profile (full, server; configs stops)"
   [apt]="apt packages: install/apt-base.txt, apt-desktop.txt, apt-dev.txt, apt-extras.txt"
   [docker]="Docker from Docker's own apt repository (the agent sandbox needs it); you join the docker group"
   [snaps]="snap apps: install/snaps.txt"
@@ -36,6 +37,8 @@ declare -A WHAT=(
   [secrets]="the secrets folder; lists which secret files to restore from KeePassXC (no values)"
 )
 
+PROFILE=$(chezmoi execute-template '{{ .profile }}' 2>/dev/null)
+SERVER_STEPS=(check apt tools)      # what the server profile runs
 DRY=0; ONLY=()
 for a in "$@"; do
   case "$a" in
@@ -57,12 +60,14 @@ step_check() {
   local p; p=$(chezmoi execute-template '{{ .profile }}' 2>/dev/null)
   say "  profile: ${p:-unknown}"
   if [ "$p" = configs ]; then say "  the 'configs' profile installs nothing: done"; exit 0; fi
+  [ "$p" = server ] && { say "  the 'server' profile: only ${SERVER_STEPS[*]} (the terminal toolkit)"; return 0; }
   [ "$p" = full ] || say "  ! no profile set (chezmoi init asks for it); going on as 'full'"
 }
 
 step_apt() {
   local want=() missing=() p
-  for g in base desktop dev extras; do while read -r p; do want+=("$p"); done < <(items "$LISTS/apt-$g.txt"); done
+  local groups=(base desktop dev extras); [ "$PROFILE" = server ] && groups=(base)
+  for g in "${groups[@]}"; do while read -r p; do want+=("$p"); done < <(items "$LISTS/apt-$g.txt"); done
   do_ sudo apt-get update -q || return 1
   for p in "${want[@]}"; do dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'install ok installed' || missing+=("$p"); done
   say "  ${#want[@]} listed, ${#missing[@]} not installed yet"
@@ -142,6 +147,10 @@ step_tools() {
     command -v install_nvim >/dev/null && do_ install_nvim || { say "  ! install_nvim not found (the repos step clones it)"; }
   else say "  nvim: $(nvim --version | head -1)"; fi
   if command -v uv >/dev/null; then say "  uv: $(uv --version)"; else do_ pipx install uv; fi
+  if [ "$PROFILE" = server ]; then
+    [ -d "$HOME/.tmux/plugins/tpm" ] && say "  tpm: present" || do_ git clone -q https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+    return 0     # the server profile stops here: no Node, Rust, AppImages or desktop tools
+  fi
   if [ -d "$HOME/.nvm" ]; then say "  nvm: present"
   else do_ git clone -q https://github.com/nvm-sh/nvm.git "$HOME/.nvm" && do_ git -C "$HOME/.nvm" checkout -q v0.40.1; fi
   if [ $DRY = 0 ] && [ -s "$HOME/.nvm/nvm.sh" ]; then
@@ -186,7 +195,7 @@ step_secrets() {
 }
 
 say ""; say "=== install.sh $(date '+%F %T') on $(hostname)$( [ $DRY = 1 ] && echo ' (dry run)')"
-run=("${ONLY[@]:-${STEPS[@]}}")
+if [ ${#ONLY[@]} -gt 0 ]; then run=("${ONLY[@]}"); elif [ "$PROFILE" = server ]; then run=("${SERVER_STEPS[@]}"); else run=("${STEPS[@]}"); fi
 for s in "${run[@]}"; do
   say "--- $s: ${WHAT[$s]}"
   "step_$s" || FAILED+=("$s")
