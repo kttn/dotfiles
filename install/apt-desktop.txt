@@ -33,3 +33,5 @@ wl-clipboard
 wtype
 xcursor-themes
 zathura
+network-manager-gnome
+blueman

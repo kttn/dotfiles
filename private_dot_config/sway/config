@@ -57,6 +57,7 @@ exec login-only /usr/libexec/gsd-datetime                  # automatic time zone
 exec login-only udiskie --tray                             # USB drives mount when plugged in
 exec login-only run-job backup_deja-dup --if-missed   # Déjà Dup: back up at login if the 03:30 run was missed (Q109)
 exec login-only nm-applet --indicator
+exec login-only blueman-applet   # Bluetooth: tray icon, right-click for devices (Q144, 2026-12-15)
 exec login-only env QT_QPA_PLATFORM=xcb copyq
 # Night mode (yellow tint)
 exec login-only gammastep -O 3000
