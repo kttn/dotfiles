@@ -6,7 +6,7 @@ what: `MACHINE:backup-server` itself: its system (Plex's library included) and i
 kept-by: `APP:timeshift` (system) and `APP:deja-dup` (home), on the t430
 where-to: the t430's own 4 TB drive (`FOLDER:/media/nserv`)
 when: system weekly (keep 2); home daily
-if-fails: not watched yet: a notice on the t430's own screen only
+if-fails: `SCRIPT:report_health(py)` (checks both over SSH)
 ---
 
 # The backup server (the t430)
@@ -29,7 +29,7 @@ Applies to: `MACHINE:backup-server`. Names: `DOC:docs_conventions`([../docs_conv
 | What | How | Where |
 |---|---|---|
 | The system, everything but home, **Plex's library included** (`FOLDER:/var/lib/plexmediaserver`, which `nserv` can't read, so `APP:deja-dup` can't copy it) | `APP:timeshift`, weekly, keep 2; checked hourly by `FILE:/etc/cron.d/timeshift-hourly` | `FOLDER:/media/nserv/timeshift` |
-| `nserv`'s home (about 79 GB) | `APP:deja-dup`, daily (its own schedule, in the GNOME session), keep at least 6 months; not encrypted | `FOLDER:/media/nserv/n-t430/deja-dup-home` |
+| `nserv`'s home (about 79 GB) | `APP:deja-dup`, daily, keep at least 6 months; not encrypted. **Runs only while `nserv` is logged in at the t430's screen** (its schedule lives in the desktop session): after every restart, log in (Nick, 2026-12-14: "I will log in every time") | `FOLDER:/media/nserv/n-t430/deja-dup-home` |
 
 There are no `APP:clonezilla` images of the t430 (Nick, 2026-12-14).
 
@@ -43,7 +43,8 @@ There are no `APP:clonezilla` images of the t430 (Nick, 2026-12-14).
 
 ## When something goes wrong
 
-- **Nobody is told when the t430's own backups fail:** `APP:deja-dup` shows a notice on the t430's screen, which is rarely looked at; `APP:timeshift` says nothing. (TODO: have `SCRIPT:report_health(py)` check both over SSH.)
+- **The t430 was restarted and nobody logged in:** its home backup doesn't run until someone logs in at its screen (Timeshift, Plex, Samba and Syncthing all run without a login).
+- **A failed or missing backup:** `SCRIPT:report_health(py)` (the Sunday email) checks both over SSH: Déjà Dup flagged after 2 days, Timeshift after 8; also flagged if the t430 can't be reached.
 - **Both are on the same machine as what they protect:** they cover a failed system disk or a bad update, not losing the whole t430.
 
 ## Why it's set up this way
