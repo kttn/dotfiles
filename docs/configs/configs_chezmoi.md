@@ -1,12 +1,12 @@
 ---
 description: How `APP:chezmoi` keeps the config files on `MACHINE:main`: links into `REPO:dotfiles`, which files are copies instead, and how to add, edit and commit.
 order: 1
-applies-to: `MACHINE:main`
+applies-to: `MACHINE:main` and `MACHINE:backup-server`
 ---
 
 # chezmoi
 
-Applies to: `MACHINE:main`.
+Applies to: `MACHINE:main` and `MACHINE:backup-server`.
 
 ## How it works
 
@@ -26,6 +26,13 @@ After editing a copy in home, `chezmoi re-add <file>` copies the change into the
 **These docs** are in the source too, `FOLDER:docs`; `FILE:.chezmoiignore` keeps `FOLDER:docs` out of home.
 
 **No automatic commits:** `APP:chezmoi` commits nothing by itself; you commit. Anything uncommitted is still saved nightly in `REPO:dotfiles`' `BRANCH:backup/nightly` (`DOC:backups_git`([../backups/backups_git.md](../backups/backups_git.md))), and `SCRIPT:report_health(py)` lists uncommitted changes.
+
+**On `MACHINE:backup-server` (the t430)** (since 2026-12-15, Q139-Q140):
+- **What it gets:** the shell files, git, nano, `APP:tmux` and `APP:nvim`; `FILE:.chezmoiignore` skips the desktop configs (sway, foot, KeePassXC, CopyQ, …) when the hostname is `nick-ThinkPad-T430`. Profile `configs` (dotfiles only), symlink mode, like here.
+- **Its own settings:** `FILE:~/.config/shell-config/host-nick-ThinkPad-T430` (the night noise, `vol`, `deja`, `ct` for its crontab, IDrive), loaded last by `FILE:~/.bashrc`, so it wins over the shared aliases where they differ. `FILE:~/.bashrc` loads `host-<hostname>` on any machine that has one.
+- **How it reads the private repo:** a **read-only deploy key** (`FILE:~/.ssh/dotfiles_deploy` on the t430, through the `github-dotfiles` entry in its `FILE:~/.ssh/config`), added on GitHub under `REPO:dotfiles`' Settings → Deploy keys. It can fetch, never push.
+- **Getting changes:** nightly at 04:30 its crontab runs `chezmoi update --force`, writing `FILE:~/.local/state/chezmoi-update.status`; `SCRIPT:report_health(py)` flags a failed or missing run. **Edit on `MACHINE:main` only**: an edit made on the t430 can't be pushed and is overwritten at the next update.
+- **Before chezmoi:** its old `.bashrc`, `.profile` and `~/aliases+envvars` are in `FILE:~/archive/20261215002706_shell-files-before-chezmoi.tar.gz` on the t430.
 
 ## How to
 
