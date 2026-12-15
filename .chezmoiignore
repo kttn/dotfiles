@@ -4,3 +4,37 @@ docs/**
 install.sh
 install
 install/**
+
+{{- if eq .chezmoi.hostname "nick-ThinkPad-T430" }}
+# MACHINE:backup-server (the t430) gets only the shell files, git, nano, tmux and nvim (Q139, 2026-12-14);
+# the desktop configs (sway and its helpers, KeePassXC, CopyQ, ...) are the t490's.
+.cheatsheets
+.cheatsheets/**
+.config/copyq
+.config/copyq/**
+.config/foot
+.config/foot/**
+.config/fuzzel
+.config/fuzzel/**
+.config/gammastep
+.config/gammastep/**
+.config/gh
+.config/gh/**
+.config/keepassxc
+.config/keepassxc/**
+.config/mako
+.config/mako/**
+.config/mimeapps.list
+.config/user-dirs.dirs
+.config/sway
+.config/sway/**
+.config/swaylock
+.config/swaylock/**
+.config/zathura
+.config/zathura/**
+.local
+.local/**
+.msmtprc
+.taskrc
+remember.md
+{{- end }}

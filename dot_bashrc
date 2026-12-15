@@ -120,3 +120,6 @@ export NVM_DIR="$HOME/.nvm"
 . "$HOME/.config/shell-config/env"
 . "$SHELL_CONFIG_DIR/aliases"
 . "$SHELL_CONFIG_DIR/functions"
+
+# This machine's own settings, if it has a file in shell-config (the t430: host-nick-ThinkPad-T430; Q139, 2026-12-14)
+[ -f "$SHELL_CONFIG_DIR/host-$(hostname)" ] && . "$SHELL_CONFIG_DIR/host-$(hostname)"

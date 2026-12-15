@@ -1,0 +1,18 @@
+# host-nick-ThinkPad-T430: the t430's own shell settings (MACHINE:backup-server), loaded by ~/.bashrc after the shared
+# env, aliases and functions, only on the machine whose hostname is nick-ThinkPad-T430. Kept by chezmoi (dotfiles repo).
+# Made 2026-12-14 from the t430's old ~/aliases+envvars/.aliases+envvars (Q139; the review: LinuxSetupRejig/host/t430-review.md).
+
+# The night script's settings ($ESSW, $NS, ...), used by noise and by the 03:30 cron line
+[ -f "$HOME/Desktop/bash_scripts/night_script/.backup_env_vars" ] && . "$HOME/Desktop/bash_scripts/night_script/.backup_env_vars"
+
+export SCRIPTS="$HOME/Desktop/bash_scripts"
+export BASH_SCRIPTS="$HOME/Desktop/bash_scripts"
+export NIGHT_NOISE="$HOME/Music/Sounds/night_noise.mp3"
+
+alias deja='cd /media/nserv/n-t490/'                       # the t490's Deja Dup backups (DRIVE:EXTERNAL:main-backup-drive)
+alias vol='bash ~/Desktop/bash_scripts/t430volume.sh'      # volume: vol <0-100>
+alias noise='$ESSW $NS'                                    # start the night noise
+alias pkf='pkill mpg123'                                   # stop it
+alias ct='VISUAL="nano -c +999999" crontab -e'             # the t430's jobs are in cron (the shared ct opens the t490's timers)
+alias idrive='cd /opt/IDriveForLinux/bin ; ./idrive'       # IDrive client
+alias idrivebs='sudo nvim /opt/IDriveForLinux/idriveIt/user_profile/nick/n.koziolek@live.ca/Backup/DefaultBackupSet/BackupSet.trans'
