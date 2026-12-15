@@ -25,6 +25,7 @@ One page per backup; this table is built from the pages by `SCRIPT:docs_index(py
 | The notes and the `APP:keepassxc` file | `SCRIPT:backup_notes-usb(sh)`, by hand | a USB stick you pick | when you run it | shown in the terminal | `DOC:backups_notes-usb`([backups_notes-usb.md](backups_notes-usb.md)) |
 | not checked yet | `APP:idrive` | IDrive's cloud | continuous | not checked yet | `DOC:backups_idrive`([backups_idrive.md](backups_idrive.md)) |
 | Things no longer used | you, by hand | `FOLDER:$ARCHIVE` | when something is retired | — | `DOC:backups_archive`([backups_archive.md](backups_archive.md)) |
+| `MACHINE:backup-server` itself: its system (Plex's library included) and its home | `APP:timeshift` (system) and `APP:deja-dup` (home), on the t430 | the t430's own 4 TB drive (`FOLDER:/media/nserv`) | system weekly (keep 2); home daily | not watched yet: a notice on the t430's own screen only | `DOC:backups_backup-server`([backups_backup-server.md](backups_backup-server.md)) |
 <!-- pages:end -->
 
 `FOLDER:$BACKUPS` and `FOLDER:$ARCHIVE` are inside home, so `DOC:backups_deja-dup`([backups_deja-dup.md](backups_deja-dup.md)) carries both to `MACHINE:backup-server` too.
