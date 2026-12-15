@@ -19,7 +19,8 @@ Applies to: `MACHINE:main`.
 | `APP:keepassxc` | shows or hides the `APP:keepassxc` window | menu |
 | `APP:copyq` | shows the `APP:copyq` window | menu |
 | `APP:kde-connect` | nothing | menu (the full `APP:kde-connect` window: `KEY:Super+p`) |
-| `APP:nm-applet` (network) | — | menu |
+| `APP:blueman` (Bluetooth) | opens its window (slow to start) | — |
+| `APP:nm-applet` (network) | nothing | nothing (its menu needs the bar to draw it, which `APP:swaybar` 1.9 cannot; found 2026-12-15) |
 | `PACKAGE:update-notifier` | nothing | nothing (no menu under `APP:swaybar`) |
 | `PACKAGE:udiskie` | — | menu |
 
