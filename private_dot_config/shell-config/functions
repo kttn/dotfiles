@@ -26,21 +26,21 @@ lft() {
 # Start a fresh, disposable container in the agent sandbox. launch-claude uses the Claude
 # subscription; launch-deepseek points the same Claude Code at DeepSeek's models. Both drop
 # into the container's own shell when the program exits, so you can relaunch without a new
-# container. Their keys come from agent-sandbox/.env.secrets, which docker compose reads.
+# container. Their keys come from agent-sandbox/.env.secrets, which docker compose reads. Docker needs sudo (you are not in the docker group, 2026-12-16); the setup is root-owned in /etc/agent-sandbox/orchestrator/.
 # All start in /workspace (Working), where CLAUDE.md asks which project the session is for.
 
 launch-agent-sandbox() {
-    (cd "$ARCHITECTURE_DOCKER_CONTAINER_DIR" && docker compose run --rm agent)
+    (cd "$ARCHITECTURE_DOCKER_CONTAINER_DIR" && sudo -p "[sudo: start the agent container] password for %u: " docker compose -f /etc/agent-sandbox/orchestrator/docker-compose.yml run --rm agent)
 }
 
 launch-claude() {
     (cd "$ARCHITECTURE_DOCKER_CONTAINER_DIR" && \
-     docker compose run --rm agent bash -ic "cd /workspace; claude; exec bash")
+     sudo -p "[sudo: start the agent container] password for %u: " docker compose -f /etc/agent-sandbox/orchestrator/docker-compose.yml run --rm agent bash -ic "cd /workspace; claude; exec bash")
 }
 
 launch-deepseek() {
     (cd "$ARCHITECTURE_DOCKER_CONTAINER_DIR" && \
-     docker compose run --rm \
+     sudo -p "[sudo: start the agent container] password for %u: " docker compose -f /etc/agent-sandbox/orchestrator/docker-compose.yml run --rm \
        -e DEEPSEEK_MODEL=deepseek-flash \
        agent bash -ic "cd /workspace; /workspace/node_modules/.bin/deepseek-cli; exec bash")
 }
