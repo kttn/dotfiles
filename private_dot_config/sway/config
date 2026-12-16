@@ -226,7 +226,7 @@ mode passthrough {
 bindsym $mod+n exec sway-test
 
 # ai_run: run what the AI prepared (asks first)
-bindsym $mod+Shift+r exec $term -e bash -c "ai_run; exec bash"
+bindsym $mod+Shift+r exec $term -e bash -c "/usr/local/bin/ai_run; exec bash"
 
 ### Small things to remember: Super+Ctrl+r (~/remember.md, kept by chezmoi)
 bindsym $mod+Ctrl+r exec $term --app-id=remember -e nvim ~/remember.md
