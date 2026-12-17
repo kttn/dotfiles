@@ -17,4 +17,5 @@ Applies to: `MACHINE:main`. Names: `DOC:docs_conventions`([../docs_conventions.m
 |---|---|
 | `DOC:login_session`([login_session.md](login_session.md)) | The login screen, the sway session entry, how env vars reach sway and everything sway starts, and logging out. |
 | `DOC:login_startup`([login_startup.md](login_startup.md)) | Every program sway starts at login on `MACHINE:main`, what each is for, and how to add or remove one. |
+| `DOC:login_sudo-fingerprint`([login_sudo-fingerprint.md](login_sudo-fingerprint.md)) | sudo on `MACHINE:main` takes a fingerprint in terminal windows and the password only on a text console; how to use the backup, and how to change it back. |
 <!-- pages:end -->
