@@ -21,7 +21,7 @@ The agent sandbox (`CONTAINER:orchestrator`) is the Docker container the AI work
 
 ## How to
 
-1. **Docker:** `install.sh docker` (Docker's own repository and packages). **Don't stay in the `docker` group:** being in it is root without a password. If `id` lists `docker`, take yourself out: `sudo gpasswd -d $USER docker`, then log out and in.
+1. **Docker:** `install.sh docker` (Docker's own repository and packages). It doesn't add you to the `docker` group: being in it is root without a password. If `id` lists `docker` anyway, take yourself out: `sudo gpasswd -d $USER docker`, then log out and in.
 2. **The setup files:** put `FILE:Dockerfile` and `FILE:docker-compose.yml` in `FOLDER:/etc/agent-sandbox/orchestrator`, owned by root (`sudo install -d /etc/agent-sandbox/orchestrator`, then `sudo cp` them there from the image or snapshot). The sandbox folder itself comes with `REPO:my_notes`.
 3. **`FOLDER:Working`:** `install.sh repos` clones it and makes the link; it must sit at `agent-sandbox/Working`.
 4. **The keys:** make `FILE:.env.secrets` in the sandbox folder (`install -m 600 /dev/null .env.secrets`), then put the two lines in with `APP:nvim`, the values from `APP:keepassxc`.

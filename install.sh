@@ -26,7 +26,7 @@ STEPS=(check apt docker snaps flatpaks github repos tools session services secre
 declare -A WHAT=(
   [check]="Ubuntu, not root, the profile (full, server; configs stops)"
   [apt]="apt packages: install/apt-base.txt, apt-desktop.txt, apt-dev.txt, apt-extras.txt"
-  [docker]="Docker from Docker's own apt repository (the agent sandbox needs it); you join the docker group"
+  [docker]="Docker from Docker's own apt repository (the agent sandbox needs it); never the docker group"
   [snaps]="snap apps: install/snaps.txt"
   [flatpaks]="flatpak apps from flathub: install/flatpaks.txt"
   [github]="gh is logged in to GitHub (if not: says how, and stops)"
@@ -94,8 +94,10 @@ step_docker() {
     do_ sudo apt-get update -q && do_ sudo apt-get install -y -q "${missing[@]}" || return 1
   fi
   # the user database, not this login's groups (id -nG can fail, and a new member shows only after a new login)
-  if [[ " $(id -nG "$USER" 2>/dev/null) " == *" docker "* ]]; then say "  docker group: yes"
-  else do_ sudo usermod -aG docker "$USER" && [ $DRY = 0 ] && say "  joined the docker group: takes effect at your next login"; fi
+  # never join the docker group: it is root without a password (2026-12-16, reply 1784); containers start with sudo
+  if [[ " $(id -nG "$USER" 2>/dev/null) " == *" docker "* ]]; then
+    say "  WARNING: you are in the docker group (root without a password): sudo gpasswd -d $USER docker, then log in again"
+  else say "  docker group: not a member (as it should be)"; fi
 }
 
 step_snaps() {
