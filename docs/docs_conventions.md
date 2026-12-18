@@ -38,6 +38,8 @@ Every named thing is written as its kind, a colon, then its name, in code style:
 | `TERM:` | a word with a set meaning in these docs (below) | `TERM:GIT:working-branch` |
 | `PRINCIPLE:` | a rule the setup follows; defined in `DOC:docs_principles` | `PRINCIPLE:every-repo-gets-snapshots` |
 | `DOC:` | one of these docs | `DOC:backups_deja-dup` |
+| `AI:` | an AI, by its role (`DOC:ai_overview`([ai/ai_overview.md](ai/ai_overview.md))) | `AI:orchestrator` |
+| `CONTAINER:` | a container, by its role | `CONTAINER:orchestrator` |
 
 ### Placeholders
 

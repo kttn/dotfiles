@@ -23,7 +23,12 @@ sudo apt upgrade
 ```
 Then, if `FILE:/var/run/reboot-required` exists, restart when convenient.
 
-**Firmware:** `fwupdmgr get-updates` lists firmware updates; `fwupdmgr update` installs the updates; then restart. Back up first (`DOC:backups_overview`([../backups/backups_overview.md](../backups/backups_overview.md))).
+**Firmware** (`MACHINE:main` only: `MACHINE:backup-server`'s BIOS runs in legacy mode, so `APP:fwupd` can't update it):
+1. `fwupdmgr get-updates` lists them, each with its device ID.
+2. Take a `APP:timeshift` snapshot first (`sudo timeshift --create --comments "before firmware"`), and plug in the charger.
+3. One device at a time, BIOS first: `sudo fwupdmgr update <device-id> -y --no-reboot-check` (without `--no-reboot-check`, `-y` also answers yes to restarting at once).
+4. Restart, charger still in: a BIOS update installs during the restart, with a Lenovo progress bar for a few minutes. Don't power off.
+5. `fwupdmgr get-updates` again, then the next device (the Secure Boot keys: KEK, then db, then dbx), each followed by a restart.
 
 **`APP:nvim`:** `install_nvim` installs the latest release (older ones stay in `FOLDER:~/.local/opt`); then, in `APP:nvim`, `:Lazy` to update plugins and `:checkhealth`.
 

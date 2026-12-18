@@ -27,7 +27,7 @@ Applies to: `MACHINE:main`, `MACHINE:backup-server`. Names: `DOC:docs_convention
 |---|---|---|
 | `APP:kdeconnect` | 1716; 1739 and nearby during a transfer | the phone |
 | `APP:syncthing` | 22000 (sync), 21027 (finding devices); 8384 (its web page, this machine only) | notes and the KeePass file to the phone and the t430 |
-| Samba | 139, 445 | sharing folders on the home network |
+| Samba | 139, 445 | sharing folders on the home network (which folders: to document, TODO) |
 | `APP:idrive` | one port, changes (this machine only) | its client |
 | CUPS | 631 (this machine only) | printing |
 | unknown | 31752 | to be identified (TODO) |
@@ -54,4 +54,5 @@ Applies to: `MACHINE:main`, `MACHINE:backup-server`. Names: `DOC:docs_convention
 
 ## Why it's set up this way
 
+- **Fewer services listening** (2026-12-15): iperf3's server, OpenVPN and GNOME Remote Desktop are stopped and disabled on `MACHINE:main`; Samba is kept.
 - **Refuse by default, allow the home network** (2026-12-15): on any other network the laptop joins, nothing on it is reachable except KDE Connect.

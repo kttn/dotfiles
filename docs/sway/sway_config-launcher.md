@@ -19,6 +19,7 @@ The list is built each time from:
 | `config` | every file `APP:chezmoi` manages, plus a few extras | opens the file |
 | `script` | every command in `FOLDER:$HOME_SCRIPTS/bin` (the real file) | opens the file |
 | `job` | the timer and service files in `FOLDER:$HOME_SCRIPTS/jobs/timers` | opens the file |
+| `setting` | the settings files (`.conf`, `.txt`) beside each command in `FOLDER:$HOME_SCRIPTS` | opens the file |
 | `doc` | each command's README, `COMMANDS.md`, and every page of these docs | opens the file |
 | `secret` | every file in `FOLDER:$SECRETS_DIR` | opens the file; the preview never shows a secret |
 | `desk` | every `desk_*` command | starts the desk |

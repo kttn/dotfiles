@@ -28,7 +28,7 @@ The agent sandbox (`CONTAINER:orchestrator`) is the Docker container the AI work
 5. **`FOLDER:claude-state`, from backup:** restore the folder `agent-sandbox/claude-state` from `APP:deja-dup` (Restore, pick the folder), or copy it out of a `APP:clonezilla` image or `APP:idrive`. Don't start a fresh one: the transcripts and memory notes would be lost.
 6. **Build and start:** `launch-agent-sandbox` (touch the reader; the first run builds the image, a few minutes), `exit`; then `launch-claude`.
 
-**Change the container's setup** (what it may see, what the image holds): `sudoedit /etc/agent-sandbox/orchestrator/docker-compose.yml` (or `Dockerfile`), then rebuild: `sudo docker compose -f /etc/agent-sandbox/orchestrator/docker-compose.yml build`. **See or stop containers:** `sudo docker ps`, `sudo docker stop <name>`.
+**Change the container's setup** (what it may see, what the image holds): `sudoedit /etc/agent-sandbox/orchestrator/docker-compose.yml` (or `Dockerfile`), then rebuild: `sudo docker compose -f /etc/agent-sandbox/orchestrator/docker-compose.yml build`. **See or stop containers:** `sudo docker ps`, `sudo docker stop <name>`. Each container is removed when its session ends (`--rm`); one still listed belongs to a session that's still open somewhere (a terminal, a tmux window). Stopped leftovers: `sudo docker ps -a` lists them, `sudo docker container prune` clears them; the health report flags more than 3.
 
 ## Where things are
 

@@ -12,13 +12,15 @@ Applies to: `MACHINE:main`.
 
 | What | Updated by | When | If it fails |
 |---|---|---|---|
-| apt security fixes | `PACKAGE:unattended-upgrades` | daily | `SCRIPT:report_health(py)` ("automatic security updates") |
+| apt security fixes | `PACKAGE:unattended-upgrades` | daily, about 06:00–07:00, from the last fetched list | `SCRIPT:report_health(py)` ("automatic security updates") |
 | snaps | `PACKAGE:snapd` | 4 times a day | `SCRIPT:report_health(py)` (snaps waiting) |
 | flatpaks | `SCRIPT:update_flatpaks(sh)`, from `TIMER:update_flatpaks` | daily 12:30 | email; `SCRIPT:report_health(py)` |
 | the list of firmware updates | `TIMER:fwupd-refresh` (installed with `PACKAGE:fwupd`) | daily | — (installing firmware is by hand) |
-| the list of apt packages (apt update) | `TIMER:apt-daily` (Ubuntu's) | twice a day | — |
+| the list of apt packages (apt update) | `TIMER:apt-daily` (Ubuntu's) | about once a day, at a random time | — |
 
 **`SCRIPT:update_flatpaks(sh)`:** installs every flatpak update (apps and runtimes), then removes runtimes nothing uses any more, then checks that no update is still waiting; if one is, `SCRIPT:update_flatpaks(sh)` exits with an error and `SCRIPT:run-job(sh)` emails you.
+
+**A new security fix can wait up to about a day and a half:** the list of packages arrives once a day at a random time, and the security fixes in it are installed the next morning. That's how Ubuntu's timers work, not a fault (checked 2026-12-18); `SCRIPT:report_health(py)` flags fixes that wait longer.
 
 **What doesn't update itself:** the other apt updates (not security fixes), firmware, and a new Ubuntu release. For those, `PACKAGE:update-notifier` opens `APP:software-updater` when apt updates wait, and `SCRIPT:report_health(py)` lists everything waiting each Sunday (`DOC:updates_by-hand`([updates_by-hand.md](updates_by-hand.md))).
 
