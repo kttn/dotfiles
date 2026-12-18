@@ -20,7 +20,7 @@ Applies to: `MACHINE:main`.
 | `KEY:Super+t` | `SCRIPT:timers(sh)`: every scheduled job, with each job's runs and logs (`DOC:jobs-and-email_timers`([../jobs-and-email/jobs-and-email_timers.md](../jobs-and-email/jobs-and-email_timers.md))) |
 | `KEY:Super+Shift+t` | `APP:timeshift`, through `SCRIPT:timeshift-open(sh)` (`DOC:sway_apps-that-need-root`([sway_apps-that-need-root.md](sway_apps-that-need-root.md))) |
 | `KEY:Super+/` | pick a cheat sheet from `FOLDER:$CHEATSHEETS`; shown with `APP:glow` in a floating terminal |
-| `KEY:Super+i` | GNOME Settings |
+| `KEY:Super+i` | GNOME Settings (it refuses to run outside GNOME, so its launcher `FILE:~/.local/share/applications/org.gnome.Settings.desktop`, kept by `APP:chezmoi`, starts it with `XDG_CURRENT_DESKTOP=GNOME`) |
 | `KEY:Super+p` | `APP:kde-connect`'s window |
 | `KEY:Super+Shift+r` | `SCRIPT:ai_run(sh)`: run the step the AI prepared |
 | `KEY:Super+Ctrl+r` | `FILE:~/remember.md`, small things to remember, in `APP:nvim`, tiled like any window (`:wq` closes it) |

@@ -13,7 +13,7 @@ Applies to: `MACHINE:main`.
 `APP:tmux` 3.4, configured in `FILE:~/.tmux.conf` (kept by `APP:chezmoi`):
 - the prefix is **Alt+a**;
 - mouse on; windows and panes numbered from 1, renumbered when one closes; scrollback 50 000 lines;
-- vi keys in copy mode, copying to the system clipboard;
+- vi keys in copy mode, copying to the system clipboard (`if-shell` picks `wl-copy` under sway, `xclip -selection clipboard` under X11);
 - prefix r reloads `FILE:~/.tmux.conf`.
 
 **Sessions come back:** `APP:tpm` (tmux's plugin manager) installs two plugins:

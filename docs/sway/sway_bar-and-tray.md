@@ -24,6 +24,8 @@ Applies to: `MACHINE:main`.
 | `PACKAGE:update-notifier` | nothing | nothing (no menu under `APP:swaybar`) |
 | `PACKAGE:udiskie` | — | menu |
 
+The bar uses the Yaru icon theme (`icon_theme Yaru` in the bar's block of `FILE:~/.config/sway/config`): `PACKAGE:udiskie`'s icon isn't in the default theme, and showed as a sad face. In sway's config a comment must be on a line of its own; after a setting, it breaks the setting.
+
 `PACKAGE:update-notifier`'s Livepatch icon is hidden (`gsettings set com.ubuntu.update-notifier show-livepatch-status-icon false`).
 
 ## Where things are

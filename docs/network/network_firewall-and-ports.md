@@ -21,16 +21,16 @@ Applies to: `MACHINE:main`, `MACHINE:backup-server`. Names: `DOC:docs_convention
 
 **SSH:** `MACHINE:main` logs in to `MACHINE:backup-server` (`nserv@10.0.0.3`) with its SSH key, `FILE:~/.ssh/id_rsa`. The nightly `APP:deja-dup` backup and the weekly health report use that key unattended. `MACHINE:main` runs no SSH server.
 
-**What listens, and why** (checked 2026-12-15; a port is reachable from outside the machine only if the firewall allows it):
+**What listens, and why** (checked 2026-12-18; a port is reachable from outside the machine only if the firewall allows it):
 
 | `MACHINE:main` | Port | Why |
 |---|---|---|
-| `APP:kdeconnect` | 1716 | the phone |
+| `APP:kdeconnect` | 1716; 1739 and nearby during a transfer | the phone |
 | `APP:syncthing` | 22000 (sync), 21027 (finding devices); 8384 (its web page, this machine only) | notes and the KeePass file to the phone and the t430 |
 | Samba | 139, 445 | sharing folders on the home network |
-| `APP:idrive` | 26263 (this machine only) | its client |
+| `APP:idrive` | one port, changes (this machine only) | its client |
 | CUPS | 631 (this machine only) | printing |
-| unknown | 3456, 31752 | to be identified (TODO) |
+| unknown | 31752 | to be identified (TODO) |
 
 | `MACHINE:backup-server` | Port | Why |
 |---|---|---|

@@ -33,6 +33,8 @@ Applies to: `MACHINE:backup-server`. Names: `DOC:docs_conventions`([../docs_conv
 
 There are no `APP:clonezilla` images of the t430 (Nick, 2026-12-14).
 
+**Its own tools:** `SCRIPT:install.sh(sh)`'s `server` profile, so its command line matches `MACHINE:main`'s (`DOC:install_profiles`([../install/install_profiles.md](../install/install_profiles.md))); `APP:etckeeper` keeps its `FOLDER:/etc` in git, so every change to a system setting is recorded; `APP:plocate` finds files by name (`locate`).
+
 **The alert for home's backup:** `SCRIPT:check_deja-dup(sh)` (`FILE:~/.local/bin/check_deja-dup` on the t430) runs daily at 12:00 (`TIMER:check_deja-dup`, `nserv`'s own timer; it runs while `nserv` is logged out too, and catches up after the t430 was off), through a copy of `SCRIPT:run-job(sh)` (`FILE:~/.local/bin/run-job`), which emails you if it fails. It fails if `APP:deja-dup`'s last successful backup is over 36 hours old, if no file in `FOLDER:/media/nserv/n-t430/deja-dup-home` is that recent, or if that folder isn't there (the drive not mounted). A backup stuck waiting for its password counts as missing. `check_deja-dup --max-hours 0` makes it fail on purpose, to test the email. `APP:deja-dup` itself is unchanged.
 
 **Its updates** are in the weekly health report, section "Backup server's updates" (`DOC:jobs-and-email_health-report`([../jobs-and-email/jobs-and-email_health-report.md](../jobs-and-email/jobs-and-email_health-report.md))). `nserv` isn't in the `docker` group, and the t430 runs no containers.

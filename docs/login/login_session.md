@@ -12,7 +12,7 @@ Applies to: `MACHINE:main`.
 
 **The login screen:** `APP:gdm` (GNOME's login manager). No automatic login: a password is needed at boot and after logging out (`FILE:/etc/gdm3/custom.conf` sets nothing).
 
-**The session entry:** "Sway (login shell)", the file `FILE:/usr/share/wayland-sessions/sway-login.desktop`, with `Exec=bash -lc sway`. The entry was picked once from the gear menu on the login screen; `APP:gdm` remembers it. Because `bash -lc` is a login shell, bash reads `FILE:~/.profile` before starting sway, and `FILE:~/.profile` loads `FILE:~/.config/shell-config/env`. So sway, its keys and every program sway starts have the full PATH and all env vars.
+**The session entry:** "Sway (login shell)", the file `FILE:/usr/share/wayland-sessions/sway-login.desktop`, with `Exec=bash -lc sway`. The entry was picked once from the gear menu on the login screen; `APP:gdm` remembers it. Because `bash -lc` is a login shell, bash reads `FILE:~/.profile` before starting sway, and `FILE:~/.profile` loads `FILE:~/.config/shell-config/env`. So sway, its keys and every program sway starts have the full PATH and all env vars. The entry also says `DesktopNames=sway`, so `ENV:$XDG_CURRENT_DESKTOP` is `sway`, and the desktop portal (`PACKAGE:xdg-desktop-portal-wlr`) serves apps their file pickers and screen sharing (the original entry, without the line, is in `ENV:$ARCHIVE`).
 
 **No `FILE:~/.bash_profile` or `FILE:~/.bash_login`:** either would make bash skip `FILE:~/.profile`.
 
@@ -40,9 +40,11 @@ Applies to: `MACHINE:main`.
 ## When something goes wrong
 
 - **A key or startup program can't find a command or env var:** the session didn't start through the login shell; check the gear menu says "Sway (login shell)", and that no `FILE:~/.bash_profile` exists.
+- **Files, or another app's file picker, freezes after a change to the session or the portal:** user services survive logging out (linger), so the old portal is still running; restart it: `systemctl --user restart xdg-desktop-portal xdg-desktop-portal-gtk`.
 - **A timer's program can't open its window** (e.g. `APP:deja-dup` fails with "Failed to open display"): the display hand-over lines didn't run; log out and in.
 
 ## Why it's set up this way
 
 - **A login shell for sway** (2026-12-02): the plain sway session doesn't read `FILE:~/.profile`, so programs started from sway's keys lacked PATH and env vars.
+- **`DesktopNames=sway`** (2026-12-15): without it the portal didn't know which desktop was running, and Files froze.
 - **The hand-over lines behind `SCRIPT:login-only(sh)`** (2026-12-10): run inside `SCRIPT:sway-test(sh)`, the lines from Ubuntu's include pointed systemd at the test sway's display, and `APP:deja-dup`'s nightly runs failed for five nights.
