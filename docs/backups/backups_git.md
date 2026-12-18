@@ -24,7 +24,7 @@ Applies to: `MACHINE:main`.
 
 **What the snapshot leaves as it was:** `SCRIPT:backup_git(py)` builds the snapshot with a separate, temporary git index, so the repo's `TERM:GIT:working-branch`, its commits, the files on disk, and what you have staged (`git status`) are exactly as before. The `TERM:GIT:working-branch` gets new commits only when you commit yourself.
 
-**A changed file that is too big or looks like a secret:** a changed file over the size limit (10 MB), or one that looks like it holds a token or a private key, is left out of that night's `TERM:BACKUP-GIT:snapshot`: the snapshot keeps the file as it was in the last snapshot, or doesn't have the file at all if the file is new. The rest of the repo is saved. `SCRIPT:backup_git(py)` then names each left-out file, with the reason, in its log and the failure email, and exits with an error.
+**A changed file that is too big or looks like a secret:** a changed file over the size limit (10 MB; 50 MB for `.md`, `.txt` and `.jsonl` text files), or one that looks like it holds a token or a private key, is left out of that night's `TERM:BACKUP-GIT:snapshot`: the snapshot keeps the file as it was in the last snapshot, or doesn't have the file at all if the file is new. The rest of the repo is saved. `SCRIPT:backup_git(py)` then names each left-out file, with the reason, in its log and the failure email, and exits with an error.
 
 **When `SCRIPT:backup_git(py)` makes no snapshot of a repo that night** (and says why in its log and in the failure email; the other repos are still saved):
 - the repo is in the middle of a merge, rebase, cherry-pick, revert or bisect;
@@ -32,7 +32,7 @@ Applies to: `MACHINE:main`.
 - the entry in `ENV:$GIT_CONTROLLED` is a link to a folder that doesn't exist, or the folder isn't a git repo.
 
 **Settings: `FILE:repos.conf`** (beside `SCRIPT:backup_git(py)`) has one section per repo that differs from the default, under the repo's name in `ENV:$GIT_CONTROLLED`:
-- `[default]`: what every repo not listed gets: `mode = snapshot`, `size_limit_mb = 10`.
+- `[default]`: what every repo not listed gets: `mode = snapshot`, `size_limit_mb = 10`, `text_size_limit_mb = 50` (for `.md`, `.txt`, `.jsonl`; text files of any size are still scanned for tokens).
 - A repo's own section can set `mode = skip`, with `reason = …` saying why; a repo is never left out without a reason (`PRINCIPLE:every-repo-gets-snapshots`). It can also set its own `size_limit_mb`.
 
 `SCRIPT:backup_git(py)` exits with an error if any repo failed, so `SCRIPT:run-job(sh)` emails you. Only one `SCRIPT:backup_git(py)` runs at a time: a second one started while the first is running stops at once and says so.

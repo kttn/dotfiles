@@ -15,7 +15,7 @@ Applies to: `MACHINE:main`.
 
 ## How it works
 
-`APP:deja-dup` backs up all of home on `MACHINE:main`, minus caches, to a folder on `MACHINE:backup-server`. Each backup saves only what changed since the one before (incremental). The backups are not encrypted (TODO: encrypt).
+`APP:deja-dup` backs up all of home on `MACHINE:main` to a folder on `MACHINE:backup-server`: its exclude list is empty, so the Trash and Downloads are included too (`APP:deja-dup`'s default would leave those out); `APP:deja-dup` skips caches by itself. Each backup saves only what changed since the one before (incremental). The backups are not encrypted (TODO: encrypt).
 
 **When:** `TIMER:backup_deja-dup` starts `SCRIPT:backup_deja-dup(sh)` every night at 03:30, through `SCRIPT:run-job(sh)`. `APP:deja-dup`'s own "automatic backup" setting is off, so `TIMER:backup_deja-dup` is the only thing that starts the nightly backup.
 
