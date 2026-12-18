@@ -39,6 +39,7 @@ sudo then takes the password everywhere again, as before 2026-12-16. Nothing els
 | The original (password) version | `FILE:/etc/pam.d/sudo.orig-1850` |
 | sudo asks every time | `FILE:/etc/sudoers.d/ai-run-every-time` |
 | The fingerprint service | `fprintd` (packages `fprintd`, `libpam-fprintd`); reader: Synaptics 06cb:00bd |
+| The reader kept ready (fprintd never stops on its own; no USB power saving for the reader) | `FILE:/etc/systemd/system/fprintd.service.d/no-timeout.conf`, `FILE:/etc/udev/rules.d/50-fingerprint-no-autosuspend.rules` |
 
 The fingerprint lines in `FILE:/etc/pam.d/sudo` (a console skips the next two lines, straight to the password; anywhere else, the reader or nothing):
 

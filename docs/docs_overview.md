@@ -59,6 +59,7 @@ The table is built by `SCRIPT:docs_index(py)`.
 |---|---|
 | `DOC:docs_conventions`([docs_conventions.md](docs_conventions.md)) | How the docs are written: the kinds of names, suffixes, machines, env vars, terms, and the shape of every page. |
 | `DOC:docs_principles`([docs_principles.md](docs_principles.md)) | The rules the setup follows, each with a name that other docs cite. |
+| `DOC:ai_overview`([ai/ai_overview.md](ai/ai_overview.md)) | How an AI works on `MACHINE:main` and `MACHINE:backup-server` without being able to touch them: every change goes through `SCRIPT:ai_run(sh)`, which shows it, checks it, asks you, records it and runs it. (2 pages) |
 | `DOC:backups_overview`([backups/backups_overview.md](backups/backups_overview.md)) | What's backed up, where to, how often, how you hear of a failure, how to get things back. (12 pages) |
 | `DOC:configs_overview`([configs/configs_overview.md](configs/configs_overview.md)) | How the config files on `MACHINE:main` are kept: `APP:chezmoi`, with every config in `REPO:dotfiles`. (1 page) |
 | `DOC:git_overview`([git/git_overview.md](git/git_overview.md)) | How git and GitHub are set up on `MACHINE:main`: where the repos are, how git logs in to GitHub, what git ignores, and how repos are backed up. (3 pages) |
