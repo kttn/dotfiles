@@ -25,6 +25,20 @@ Applies to: `MACHINE:main`.
 
 **Phased updates:** Ubuntu releases some updates to a share of machines at a time, so `apt list --upgradable` often shows a few packages (about 15) that `apt upgrade` holds back for a few days. That's normal; they install once their phase reaches `MACHINE:main`.
 
+**Where apt gets packages** (`FOLDER:/etc/apt/sources.list.d`, checked 2026-12-18):
+
+| Source | For | On |
+|---|---|---|
+| Ubuntu (`ubuntu.sources`) | everything from Ubuntu, and its security fixes | yes |
+| Docker (`docker.list`) | `APP:docker`, for the agent sandbox | yes |
+| VS Code (`vscode.sources`) | `APP:code` | yes |
+| CopyQ PPA (`hluk-ubuntu-copyq-noble`) | a newer `APP:copyq` than Ubuntu's | yes |
+| Brightness Controller PPA | the brightness app | yes |
+| Google Chrome, Microsoft Edge | the browsers | off (`Enabled: no`) |
+| the 22.04 install disc (`third-party.sources`) | left from the install | off |
+
+The sources for Ubuntu 22.04 were removed when the t490 moved to 24.04 (archived in `FOLDER:~/archive`).
+
 ## Why it's set up this way
 
 - **One table, one meaning per word** (2026-12-11): "update" and "upgrade" overlap in everyday use; in Ubuntu each command does one thing.

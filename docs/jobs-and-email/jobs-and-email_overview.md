@@ -21,4 +21,5 @@ Every scheduled job runs the same way (`PRINCIPLE:jobs-run-from-timers`([../docs
 | `DOC:jobs-and-email_run-job`([jobs-and-email_run-job.md](jobs-and-email_run-job.md)) | The wrapper that runs every scheduled job, logs each run, and emails you only when a job fails. |
 | `DOC:jobs-and-email_email`([jobs-and-email_email.md](jobs-and-email_email.md)) | How `MACHINE:main` sends email (failure emails, the weekly report): `PACKAGE:msmtp` through your Gmail account, with the password kept out of every file. |
 | `DOC:jobs-and-email_health-report`([jobs-and-email_health-report.md](jobs-and-email_health-report.md)) | The weekly health report, run on `MACHINE:main` and also covering `MACHINE:backup-server`: what it checks, how to read it, and how to run it now. |
+| `DOC:jobs-and-email_system-jobs`([jobs-and-email_system-jobs.md](jobs-and-email_system-jobs.md)) | The scheduled jobs that come with Ubuntu and installed packages (not yours), on both machines: what each does, and crash reports. |
 <!-- pages:end -->
