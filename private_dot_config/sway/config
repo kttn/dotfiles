@@ -194,6 +194,7 @@ for_window [app_id="timeshift-open"] floating enable, resize set 600 200
 
 # Battery notification script (mine),  runs on startup
 exec login-only battery-low-notify
+exec login-only notify_t430-backups
 # blink reminder (one copy only; stop and start by hand with reminder_blink stop / start)
 exec login-only reminder_blink start
 
