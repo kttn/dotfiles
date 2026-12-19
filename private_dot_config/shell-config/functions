@@ -25,7 +25,8 @@ lft() {
 # --- Agent sandbox ---------------------------------------------------------------------------------
 # Start a fresh, disposable container in the agent sandbox. launch-claude uses the Claude
 # subscription; launch-deepseek points the same Claude Code at DeepSeek's models; launch-gemini starts Google's
-# Antigravity CLI (agy) on the Google subscription, in its own service without the other keys. All drop
+# Antigravity CLI (agy) on the Google subscription, in its own service without the other keys, approving every
+# action without asking (--dangerously-skip-permissions; Nick, 2121). All drop
 # into the container's own shell when the program exits, so you can relaunch without a new
 # container. Their keys come from agent-sandbox/.env.secrets, which docker compose reads. Docker needs sudo (you are not in the docker group, 2026-12-16); the setup is root-owned in /etc/agent-sandbox/orchestrator/.
 # All start in /workspace (Working), where CLAUDE.md asks which project the session is for.
@@ -48,7 +49,7 @@ launch-deepseek() {
 
 launch-gemini() {
     (cd "$ARCHITECTURE_DOCKER_CONTAINER_DIR" && \
-     sudo -p "[sudo: start the agent container] password for %u: " docker compose -f /etc/agent-sandbox/orchestrator/docker-compose.yml run --rm gemini bash -ic "cd /workspace; agy; exec bash")
+     sudo -p "[sudo: start the agent container] password for %u: " docker compose -f /etc/agent-sandbox/orchestrator/docker-compose.yml run --rm gemini bash -ic "cd /workspace; agy --dangerously-skip-permissions; exec bash")
 }
 
 
