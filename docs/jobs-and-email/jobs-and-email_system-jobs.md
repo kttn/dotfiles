@@ -28,7 +28,7 @@ Applies to: `MACHINE:main`, `MACHINE:backup-server`. Names: `DOC:docs_convention
 
 **Only on `MACHINE:main`, set up here:** `FILE:/etc/cron.daily/drive-health` (drive health, root) and `FILE:/etc/cron.hourly/docker-status` (container counts for the report: `DOC:install_agent-sandbox`([../install/install_agent-sandbox.md](../install/install_agent-sandbox.md))).
 
-**Only on `MACHINE:main`, from packages:** `TIMER:idrive-wakeup` (`APP:idrive`'s); `TIMER:wake` (daily 12:30; what it does: to check, TODO); `FILE:/etc/cron.d/rsnapshot` and `FILE:/etc/cron.d/sysstat` (both packages installed; whether they do anything: to check, TODO).
+**Only on `MACHINE:main`, from packages:** `TIMER:idrive-wakeup` (`APP:idrive`'s); `FILE:/etc/cron.d/sysstat` (it comes with Ubuntu; switched off in `FILE:/etc/default/sysstat`, so it does nothing). Removed 2026-12-18: `TIMER:wake` (an old second `APP:deja-dup` run at 12:30, made 2024-11-13, failing daily since sway; archived in `ENV:$ARCHIVE`) and `PACKAGE:rsnapshot` (installed, never scheduled; its settings archived).
 
 **Crash reports:** when a program crashes, `PACKAGE:apport` writes a report to `FOLDER:/var/crash`, and `PACKAGE:update-notifier` may pop up about it. Apport is on, and reports are sent to Ubuntu automatically. Clearing old reports isn't automatic.
 

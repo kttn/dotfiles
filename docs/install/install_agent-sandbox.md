@@ -10,13 +10,14 @@ Applies to: `MACHINE:main`.
 
 ## How it works
 
-The agent sandbox (`CONTAINER:orchestrator`) is the Docker container the AI works in. `launch-claude`, `launch-deepseek` and `launch-agent-sandbox` (in `FILE:~/.config/shell-config/functions`) start it with `sudo docker compose -f /etc/agent-sandbox/orchestrator/docker-compose.yml run --rm agent`: one fingerprint touch each time. The container sees only `FOLDER:Working` and `FOLDER:claude-state`; it runs with no capabilities and no new privileges, limited to 2 CPUs and 4 GB, and is removed when you leave it (`--rm`). It needs four things:
+The agent sandbox (`CONTAINER:orchestrator`) is the Docker container the AI works in. `launch-claude`, `launch-deepseek`, `launch-gemini` and `launch-agent-sandbox` (in `FILE:~/.config/shell-config/functions`) start it with `sudo docker compose -f /etc/agent-sandbox/orchestrator/docker-compose.yml run --rm agent`: one fingerprint touch each time. The container sees only `FOLDER:Working` and `FOLDER:claude-state`; it runs with no capabilities and no new privileges, limited to 2 CPUs and 4 GB, and is removed when you leave it (`--rm`). It needs four things:
 
 | Part | What it is | Where it comes from on a new machine |
 |---|---|---|
 | `FILE:Dockerfile`, `FILE:docker-compose.yml` | how the container is built and what it may see; root-owned in `FOLDER:/etc/agent-sandbox/orchestrator` | a `APP:clonezilla` image or `APP:timeshift` snapshot of `MACHINE:main`; older copies (`*.moved-to-etc-1784`) are in `REPO:my_notes`, in the sandbox folder |
 | `FOLDER:Working` | the projects, mounted at `/workspace` | its own repo (`kttn/agent-sandbox`), cloned by `SCRIPT:install.sh(sh)`'s repos step |
 | `FILE:.env.secrets` | two keys: `CLAUDE_CODE_OAUTH_TOKEN`, `DEEPSEEK_API_KEY` | `APP:keepassxc` (`DOC:secrets_where`([../secrets/secrets_where.md](../secrets/secrets_where.md))) |
+| the `gemini` service | the same image for Google's Antigravity CLI (`APP:agy`), started by `launch-gemini` with `--dangerously-skip-permissions` (it approves every action itself). It gets `FOLDER:Working` and its own sign-in folder `FOLDER:~/.local/share/agent-sandbox/gemini-state` (outside every repo), but not `FILE:.env.secrets`, so it never sees the Claude or DeepSeek keys | sign in once inside it: `agy login --no-browser`, open the link, paste the code back |
 | `FOLDER:claude-state` | the AI's side: the Claude login, every session's transcript (`conversation.md` and the run log are built from them), and the AI's memory notes | **a backup**: `APP:deja-dup`, a `APP:clonezilla` image, or `APP:idrive` |
 
 ## How to
@@ -40,6 +41,7 @@ The agent sandbox (`CONTAINER:orchestrator`) is the Docker container the AI work
 | the launch functions | `FILE:~/.config/shell-config/functions` (`REPO:dotfiles`) |
 | the keys | `FILE:.env.secrets` in the sandbox folder (never in git: `REPO:my_notes` ignores it) |
 | the AI's state | `FOLDER:claude-state` in the sandbox folder (ignored by `REPO:my_notes`; in every `APP:deja-dup` backup) |
+| `APP:agy`'s sign-in | `FOLDER:~/.local/share/agent-sandbox/gemini-state` (mounted as the container's `~/.gemini`) |
 
 ## When something goes wrong
 

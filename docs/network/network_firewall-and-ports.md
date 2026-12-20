@@ -19,7 +19,7 @@ Applies to: `MACHINE:main`, `MACHINE:backup-server`. Names: `DOC:docs_convention
 | KDE Connect (ports 1714–1764, tcp and udp), from anywhere | allowed | — |
 | Anything else coming in | refused | refused |
 
-**SSH:** `MACHINE:main` logs in to `MACHINE:backup-server` (`nserv@10.0.0.3`) with its SSH key, `FILE:~/.ssh/id_rsa`. The nightly `APP:deja-dup` backup and the weekly health report use that key unattended. `MACHINE:main` runs no SSH server.
+**SSH:** `MACHINE:main` logs in to `MACHINE:backup-server` (`nserv@10.0.0.3`) with its SSH key, `FILE:~/.ssh/id_rsa`. The nightly `APP:deja-dup` backup and the weekly health report use that key unattended. `MACHINE:main` runs no SSH server: it had one, on port 31752, with no keys set up and no logins in 60 days; turned off 2026-12-18 (`sudo systemctl enable --now ssh.socket` turns it back on).
 
 **What listens, and why** (checked 2026-12-18; a port is reachable from outside the machine only if the firewall allows it):
 
@@ -30,7 +30,6 @@ Applies to: `MACHINE:main`, `MACHINE:backup-server`. Names: `DOC:docs_convention
 | Samba | 139, 445 | sharing folders on the home network (which folders: to document, TODO) |
 | `APP:idrive` | one port, changes (this machine only) | its client |
 | CUPS | 631 (this machine only) | printing |
-| unknown | 31752 | to be identified (TODO) |
 
 | `MACHINE:backup-server` | Port | Why |
 |---|---|---|
@@ -39,7 +38,6 @@ Applies to: `MACHINE:main`, `MACHINE:backup-server`. Names: `DOC:docs_convention
 | Samba | 139, 445 | sharing folders |
 | `APP:syncthing` | 22000, 21027; 8384 (this machine only) | as on `MACHINE:main` |
 | Spotify | 57621 and others | Spotify Connect on the home network |
-| rygel | (several) | sharing media to devices on the home network (UPnP); to decide whether it's wanted (TODO) |
 
 ## How to
 

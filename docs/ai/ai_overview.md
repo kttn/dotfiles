@@ -7,7 +7,7 @@ applies-to: `MACHINE:main` (and `MACHINE:backup-server` through it)
 
 Applies to: `MACHINE:main`, and `MACHINE:backup-server` through it. Names: `DOC:docs_conventions`([../docs_conventions.md](../docs_conventions.md)).
 
-An AI (now Claude, in a container) helps with this setup. The AI can't see or touch the machines. Its only way onto them is to write one step, a bash script, into a file; you run `SCRIPT:ai_run(sh)`, which shows the step, checks it, asks you, records it and runs it. Together these are the gate: aimed at keeping an AI from adding security risks or catastrophic mistakes, with a full record of every change it makes.
+An AI (now Claude, in a container) helps with this setup. Google's `APP:agy` can run in the same container (`launch-gemini`, `DOC:install_agent-sandbox`([../install/install_agent-sandbox.md](../install/install_agent-sandbox.md))) and is bound the same way. The AI can't see or touch the machines. Its only way onto them is to write one step, a bash script, into a file; you run `SCRIPT:ai_run(sh)`, which shows the step, checks it, asks you, records it and runs it. Together these are the gate: aimed at keeping an AI from adding security risks or catastrophic mistakes, with a full record of every change it makes.
 
 - **The parts:**
   - `SCRIPT:ai_run(sh)` (`KEY:Super+Shift+r`): freezes the step, refuses hidden characters, shows it, checks it by fixed rules, asks, logs, runs (`DOC:ai_run`([ai_run.md](ai_run.md))).

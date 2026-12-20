@@ -26,6 +26,7 @@ sway starts each program from an `exec login-only <command>` line in `FILE:~/.co
 | `APP:copyq` | clipboard history |
 | `APP:gammastep` | warm screen tint (3000 K) |
 | `SCRIPT:battery-low-notify(sh)` | warns when the battery is low |
+| `SCRIPT:notify_t430-backups(sh)` | popups when a backup on the t430 starts, finishes or fails (`DOC:backups_backup-server`([../backups/backups_backup-server.md](../backups/backups_backup-server.md))) |
 | `SCRIPT:reminder_blink(sh)` | the blink reminder |
 | `APP:keepassxc` | the password manager, in the tray |
 | `APP:kdeconnect-indicator` | `APP:kde-connect`'s tray icon (phone link) |
