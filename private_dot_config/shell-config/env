@@ -87,6 +87,13 @@ export CHEATSHEETS="$HOME/.cheatsheets"   # cheat sheets (Super+/)
 # Old names, kept as copies until 2026-12-20, then removed:
 export ETC_BACKUPS="$BACKUPS/etc"
 
+# The 4 TB backup drive on the t430 (MACHINE:backup-server) and the Déjà Dup backups on it. The same paths on both
+# machines: on the t490 they say where its backups go over SSH. Déjà Dup keeps its own copy of each path in its
+# settings; a daily check is to compare them (2148).
+export T430_BACKUP_DRIVE="/media/nserv"
+export T430_DEJA_DUP_BACKUPS="$T430_BACKUP_DRIVE/n-t430/deja-dup-home"          # the t430's own home
+export T490_DEJA_DUP_BACKUPS="$T430_BACKUP_DRIVE/n-t490/deja-dup-home-new-3"    # the t490's home, kept on the t430
+
 
 # --- Script paths ----------------------------------------------------------------------------
 # Env vars that hold a script's path. TODO: each becomes a command in scripts/bin
