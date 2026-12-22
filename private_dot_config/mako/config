@@ -1,2 +1,6 @@
 # mako config: the notification pop-ups.
 # Empty means defaults. Settings and their names: man 5 mako
+
+# Déjà Dup on the t490: hide only its own vague start popup; notify_t430-backups shows "t490: Déjà Dup backup started" (2264)
+[summary="Starting scheduled backup"]
+invisible=1
