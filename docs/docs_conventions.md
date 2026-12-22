@@ -103,6 +103,9 @@ A location that has an env var is written as the env var: `ENV:$BACKUPS/firefox`
 | `ENV:$SECRETS_DIR` | `~/.config/secrets` (secret files; never in git) |
 | `ENV:$APPIMAGES` | `~/.local/opt/appimages` |
 | `ENV:$CHEATSHEETS` | `~/.cheatsheets` |
+| `ENV:$T430_BACKUP_DRIVE` | `/media/nserv` on `MACHINE:backup-server` (`DRIVE:EXTERNAL:main-backup-drive`) |
+| `ENV:$T430_DEJA_DUP_BACKUPS` | `ENV:$T430_BACKUP_DRIVE/n-t430/deja-dup-home` (the t430's own home backups) |
+| `ENV:$T490_DEJA_DUP_BACKUPS` | `ENV:$T430_BACKUP_DRIVE/n-t490/deja-dup-home-new-3` (`MACHINE:main`'s home backups, kept on the t430) |
 
 All are set in `FILE:~/.config/shell-config/env` (agreed 2026-12-12: one env var per shared location). A location written out in full has no env var.
 
