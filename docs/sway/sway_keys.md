@@ -31,7 +31,7 @@ Applies to: `MACHINE:main`.
 | `KEY:Super+Shift+e` | log out (then y; n or Esc cancels) |
 | `KEY:Ctrl+Alt+s` | `SCRIPT:copy-stamp(sh)`: types a stamp (`YYYYMMDDHHMMSS`) into the focused window |
 | volume, mic, brightness keys | `APP:pactl`, `APP:brightnessctl` (5% a press) |
-| `KEY:Print` / `KEY:Shift+Print` | a screenshot of an area / the whole screen, to the clipboard |
+| `KEY:Print` / `KEY:Shift+Print` | a screenshot of an area / the whole screen, to the clipboard and saved as `FILE:~/Pictures/SwayScreenshots/screenshot-DATE-TIME.png` (the folder is made at the first screenshot) |
 
 **Modes** (keys that work only while the mode is on): `resize` (`KEY:Super+r`), `log out? y/n` (`KEY:Super+Shift+e`), `passthrough` (every key goes to the focused window; only `KEY:Super+Escape` is sway's).
 

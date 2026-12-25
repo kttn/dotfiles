@@ -120,8 +120,8 @@ Good for a notes window or a drop-down terminal. Your `tmux new-session -A -s dr
 | Volume up / down / mute | `pactl` on the default sink *(added)* |
 | Mic mute | `pactl` on the default source *(added)* |
 | Brightness up / down | `brightnessctl` in 5% steps *(added)* |
-| `Print` | Select an area, copy it to the clipboard *(added)* |
-| `Shift+Print` | Whole screen to the clipboard *(added)* |
+| `Print` | Select an area, copy it to the clipboard and save it in `~/Pictures/SwayScreenshots` *(added)* |
+| `Shift+Print` | Whole screen to the clipboard and saved in `~/Pictures/SwayScreenshots` *(added)* |
 | `Ctrl+Alt+s` | Type a stamp (YYYYMMDDHHMMSS) into the focused window (`copy-stamp`) *(added)* |
 | `mod+Shift+t` | Toggle the trackpad *(if added)* |
 
@@ -298,8 +298,8 @@ bindsym --locked XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 
-bindsym Print exec sh -c 'grim -g "$(slurp)" - | wl-copy'
-bindsym Shift+Print exec sh -c 'grim - | wl-copy'
+bindsym Print exec sh -c 'mkdir -p ~/Pictures/SwayScreenshots && grim -g "$(slurp)" - | tee ~/Pictures/SwayScreenshots/screenshot-$(date +%F-%T).png | wl-copy'
+bindsym Shift+Print exec sh -c 'mkdir -p ~/Pictures/SwayScreenshots && grim - | tee ~/Pictures/SwayScreenshots/screenshot-$(date +%F-%T).png | wl-copy'
 bindsym $mod+c exec $term -e config-launcher
 bindsym $mod+t exec $term -e timers
 bindsym $mod+Shift+t exec timeshift-open
