@@ -151,9 +151,9 @@ bindsym --locked XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ to
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 
-### Screenshots (grim + slurp): Print = pick an area, copy to clipboard
-bindsym Print exec sh -c 'grim -g "$(slurp)" - | wl-copy'
-bindsym Shift+Print exec sh -c 'grim - | wl-copy'
+### Screenshots (grim + slurp): Print = pick an area, copy to clipboard and save in ~/Pictures/SwayScreenshots
+bindsym Print exec sh -c 'mkdir -p ~/Pictures/SwayScreenshots && grim -g "$(slurp)" - | tee ~/Pictures/SwayScreenshots/screenshot-$(date +%F-%T).png | wl-copy'
+bindsym Shift+Print exec sh -c 'mkdir -p ~/Pictures/SwayScreenshots && grim - | tee ~/Pictures/SwayScreenshots/screenshot-$(date +%F-%T).png | wl-copy'
 
 ### Cheat sheet picker: Super+/  (sheets live in ~/.cheatsheets)
 bindsym $mod+slash exec foot --app-id=cheat -e sh -c 'f=$(ls ~/.cheatsheets | fuzzel --dmenu) && glow -p - < ~/.cheatsheets/$f'
