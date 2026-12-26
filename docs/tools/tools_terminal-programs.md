@@ -18,6 +18,7 @@ Applies to: `MACHINE:main`.
 | `APP:bat` (`batcat`) | shows a file with colours | Ubuntu names it `batcat` |
 | `APP:glow` | shows markdown in the terminal | the cheat sheets (`KEY:Super+/`) |
 | `APP:zathura` | the PDF viewer, **the default for PDFs** | opens a PDF where you left off; any program that opens a PDF (`xdg-open`, the file manager, Firefox's downloads) uses it |
+| `APP:eog` (Eye of GNOME, "Image Viewer") | the image viewer, **the default for images** | a window app, not a terminal one; the viewer GNOME used; arrow keys for next and previous; prints with the normal print window (Ctrl+P) |
 | `APP:pdfgrep` | search inside PDFs | used by `SCRIPT:pdf_search(sh)` |
 | `PACKAGE:wl-clipboard` (`wl-copy`, `wl-paste`) | the clipboard from the terminal | `xclip` reaches only X11's clipboard, not sway's |
 | `APP:zoxide` | jump to a much-used folder | `z <name>` |
@@ -30,7 +31,7 @@ Applies to: `MACHINE:main`.
 
 **Print from zathura:** `:print`, then Enter: the print window opens (printer, pages, copies). It needs a printer set up; without one it offers only "Print to File".
 
-**What opens what:** PDFs open with `APP:zathura` (`org.pwmt.zathura.desktop`); images with `APP:Image Viewer` (`org.gnome.eog.desktop`, the viewer GNOME used; it prints with the normal print window). Before 2026-12-25, PDFs opened with calibre's e-book viewer and images with ImageMagick's `display`. See one: `xdg-mime query default application/pdf` (or `image/png`); change one: `xdg-mime default <name>.desktop <type>` (names in `FOLDER:/usr/share/applications`).
+**What opens what:** PDFs open with `APP:zathura` (`org.pwmt.zathura.desktop`); images (24 kinds: PNG, JPEG, GIF, WebP, ...) with `APP:eog` (`org.gnome.eog.desktop`; GNOME's own list names Loupe, which isn't installed, so GNOME used eog). Before 2026-12-25, PDFs opened with calibre's e-book viewer and images with ImageMagick's `display`. See one: `xdg-mime query default application/pdf` (or `image/png`); change one: `xdg-mime default <name>.desktop <type>` (names in `FOLDER:/usr/share/applications`).
 
 ## Where things are
 
