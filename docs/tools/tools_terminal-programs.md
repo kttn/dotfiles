@@ -30,7 +30,7 @@ Applies to: `MACHINE:main`.
 
 **Print from zathura:** `:print`, then Enter: the print window opens (printer, pages, copies). It needs a printer set up; without one it offers only "Print to File".
 
-**See or change what opens PDFs:** `xdg-mime query default application/pdf` shows it (`org.pwmt.zathura.desktop`); `xdg-mime default <name>.desktop application/pdf` changes it (names in `FOLDER:/usr/share/applications`). Before 2026-12-25 it was calibre's e-book viewer.
+**What opens what:** PDFs open with `APP:zathura` (`org.pwmt.zathura.desktop`); images with `APP:Image Viewer` (`org.gnome.eog.desktop`, the viewer GNOME used; it prints with the normal print window). Before 2026-12-25, PDFs opened with calibre's e-book viewer and images with ImageMagick's `display`. See one: `xdg-mime query default application/pdf` (or `image/png`); change one: `xdg-mime default <name>.desktop <type>` (names in `FOLDER:/usr/share/applications`).
 
 ## Where things are
 
