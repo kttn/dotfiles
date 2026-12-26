@@ -31,7 +31,7 @@ Applies to: `MACHINE:main`.
 
 ## When something goes wrong
 
-- **A failure email:** most often the Spotify login has expired. The login is kept in `FILE:~/.local/state/backup_spotify/secrets_token` (made on the first run, never in git); `SCRIPT:backup_spotify(py)`'s README says what to do.
+- **A failure email:** most often the Spotify login has expired. The login is kept in `FILE:$SECRETS_DIR/secrets_backup_spotify-token` (made on the first run, never in git); `SCRIPT:backup_spotify(py)`'s README says what to do.
 
 ## Why it's set up this way
 
