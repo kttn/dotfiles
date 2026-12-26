@@ -48,7 +48,7 @@ chezmoi git -- push
 
 **Add a new config:** `chezmoi add <file>` (the file in home becomes a link into the source), then commit.
 
-**Stop keeping a file:** `chezmoi forget <file>` (the file in home stays, as a plain file), then commit.
+**Stop keeping a file:** first check whether the file in home is a link into `REPO:dotfiles` (`ls -l <file>`). If it is, replace the link with a real copy first (`cp --remove-destination "$(readlink -f <file>)" <file>`): `chezmoi forget` deletes the file in `REPO:dotfiles`, so a link would be left pointing at nothing, and the settings would be gone (2026-12-25: `APP:keepassxc`'s settings, put back from git). Then `chezmoi forget <file>`, and commit.
 
 **See what differs between home and the source:** `chezmoi status`, `chezmoi diff`; `chezmoi verify` says nothing if all match.
 
