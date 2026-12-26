@@ -28,6 +28,10 @@ Every scheduled job is started by a systemd user timer, `TIMER:<name>`, defined 
 | `TIMER:backup_deja-dup` | 03:30 | `SCRIPT:backup_deja-dup(sh)` |
 | `TIMER:update_flatpaks` | 12:30 | `SCRIPT:update_flatpaks(sh)` |
 | `TIMER:report_health` | Sundays 10:00 | `SCRIPT:report_health(py) --email`, through its own `SERVICE:report_health` (the template can't pass an argument) |
+| `TIMER:check_secret-places` | Mondays 10:30 | `SCRIPT:check_secret-places(sh)`: secrets outside `ENV:$SECRETS_DIR`, both machines (`DOC:secrets_where`([../secrets/secrets_where.md](../secrets/secrets_where.md))) |
+| `TIMER:scan_secrets` | Mondays 11:00 | `SCRIPT:scan_secrets(sh)`: secrets in the git repos (`DOC:secrets_handling`([../secrets/secrets_handling.md](../secrets/secrets_handling.md))) |
+| `TIMER:snapshot_repos` | every 5 minutes | `SCRIPT:snapshot_repos(sh)`: a snapshot of each repo that changed, not pushed (`DOC:backups_git`([../backups/backups_git.md](../backups/backups_git.md))) |
+| `TIMER:snapshot_repos_push` | hourly at :30 | `SCRIPT:snapshot_repos(sh)` as `snapshot_repos_push`: the same, then pushed |
 
 **Linger** is on (`loginctl enable-linger`), so the timers run at boot and while you're logged out, not only while you're logged in.
 

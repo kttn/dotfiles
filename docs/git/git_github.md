@@ -11,7 +11,7 @@ Applies to: `MACHINE:main`.
 ## How it works
 
 Git logs in to GitHub through `APP:gh`, GitHub's command-line tool:
-- `APP:gh` was logged in once with `gh auth login`, using a **fine-grained personal access token** with no expiry date; `APP:gh` keeps the token itself.
+- `APP:gh` was logged in once with `gh auth login`, using a **fine-grained personal access token** with no expiry date; `APP:gh` keeps the token itself, in `FOLDER:$SECRETS_DIR/gh`.
 - `gh auth setup-git` made `APP:gh` git's credential helper for github.com (in `FILE:~/.gitconfig`), so `git push` and `git pull` ask `APP:gh` for the login.
 - No token is in any remote URL, env var, script or config file in a repo.
 
@@ -31,7 +31,7 @@ Git logs in to GitHub through `APP:gh`, GitHub's command-line tool:
 
 | What | Where |
 |---|---|
-| `APP:gh`'s login | kept by `APP:gh` (`FOLDER:~/.config/gh`); never in a repo |
+| `APP:gh`'s login | kept by `APP:gh` in `FOLDER:$SECRETS_DIR/gh` (`ENV:$GH_CONFIG_DIR` points `APP:gh` there; `FOLDER:~/.config/gh` is a link to the same folder, for programs started without the env var); never in a repo |
 | git's credential helper line | `FILE:~/.gitconfig` |
 | A copy of the token | `APP:keepassxc` |
 

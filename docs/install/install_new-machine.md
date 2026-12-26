@@ -14,7 +14,10 @@ Applies to: every `MACHINE:`.
 2. **The first tools:** `sudo apt update && sudo apt install -y git gh curl keepassxc syncthing`.
 3. **Syncthing:** `systemctl --user enable --now syncthing`, open `http://127.0.0.1:8384`, add `MACHINE:backup-server` and the phone as devices, and accept the shared folders (KeePass, notes, tasks).
 4. **The password manager:** open `FILE:$KEEPASS_FILE` (`~/keepass_syncthing/passwords.kdbx`, from `APP:syncthing`, or from the USB stick) in `APP:keepassxc`. Everything after this step takes its passwords and tokens from here.
-5. **The keys:** from the KeePassXC entry "Keys: SSH and GPG", save the attachment `id_rsa` as `FILE:~/.ssh/id_rsa` (`chmod 600`; `ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub` remakes the public half), and import the GPG key: save its attachment where only you can read it, `gpg --import <file>`, then `shred -u <file>`.
+5. **The secrets folder and the keys** (`PRINCIPLE:every-secret-in-secrets-dir`([../docs_principles.md](../docs_principles.md#every-secret-in-secrets-dir))): the env vars don't exist yet, so the paths are written out:
+   - make the folder and the links: `mkdir -m 700 ~/.config/secrets ~/.config/secrets/ssh ~/.config/secrets/gnupg ~/.config/secrets/gh`, then `ln -s ~/.config/secrets/ssh ~/.ssh`, `ln -s ~/.config/secrets/gnupg ~/.gnupg`, `ln -s ~/.config/secrets/gh ~/.config/gh` (so ssh, gpg and `APP:gh` write into `FOLDER:$SECRETS_DIR` from the start);
+   - the SSH key: from the KeePassXC entry "Keys: SSH and GPG", save the attachment `id_rsa` as `FILE:~/.ssh/id_rsa` (`chmod 600`; `ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub` remakes the public half);
+   - the GPG key: from the KeePassXC entry for the GPG key, save the attachment (the exported private key) where only you can read it, `gpg --import <file>` (asks for the key's passphrase, in the same entry), then `shred -u <file>`.
 6. **Log in to GitHub:** take the token from `APP:keepassxc` (or make a new fine-grained one on GitHub), then `gh auth login` (GitHub.com, HTTPS, paste the token) and `gh auth setup-git` (`DOC:git_github`([../git/git_github.md](../git/git_github.md))).
 7. **Install `APP:chezmoi`:** `sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin` (later, `SCRIPT:install_chezmoi(sh)` keeps it up to date).
 8. **Fetch the configs:** `~/.local/bin/chezmoi init --apply https://github.com/kttn/dotfiles.git`. `APP:chezmoi` asks which profile (`DOC:install_profiles`([install_profiles.md](install_profiles.md))); pick `full` for your own machine.
@@ -26,5 +29,6 @@ Applies to: every `MACHINE:`.
 
 ## Why it's set up this way
 
+- **The secrets folder before the first login** (2026-12-21): `APP:gh`, ssh and gpg then write into `FOLDER:$SECRETS_DIR` from the start, and nothing has to be moved later.
 - **The password manager first** (2026-12-13): the GitHub token and the keys come from `APP:keepassxc`, so `APP:syncthing` and `APP:keepassxc` go before the GitHub login.
 - **GitHub before chezmoi:** `REPO:dotfiles` is private, so `APP:chezmoi` can fetch it only once git can log in.

@@ -22,6 +22,16 @@ The shell is bash. Its files are in `FOLDER:$SHELL_CONFIG_DIR` (`~/.config/shell
 
 **One env var per shared location** (agreed 2026-12-12): every location used by more than one thing has one env var in `env`, and the rest build on it (e.g. `ENV:$SECOND_BRAIN` is `ENV:$GIT_CONTROLLED/my_notes`). The list and values: `DOC:docs_conventions`([../docs_conventions.md](../docs_conventions.md)).
 
+**Env vars that aren't locations:**
+
+| Env var | Value | What reads it |
+|---|---|---|
+| `ENV:$EDITOR`, `ENV:$VISUAL` | `nvim` | programs that open an editor (`git commit`, `crontab -e`, `sudoedit`) |
+| `ENV:$JAVA_HOME` | `/usr/lib/jvm/java-21-openjdk-amd64` | Java programs |
+| `ENV:$REPORT_EMAIL` | your email address | `SCRIPT:run-job(sh)` and `SCRIPT:report_health(py)`, where the emails go |
+
+**Every alias and function:** `DOC:shell_aliases-and-functions`([shell_aliases-and-functions.md](shell_aliases-and-functions.md)).
+
 **PATH** (all set in `env`): `FOLDER:$HOME_SCRIPTS/bin` first, then `FOLDER:~/.local/bin`, `FOLDER:~/.cargo/bin`, `FOLDER:~/go/bin`, the system folders. `env` adds a folder only if missing and drops repeats, so each folder appears once. Commands are found through PATH, never through env vars holding a script's path.
 
 ## How to

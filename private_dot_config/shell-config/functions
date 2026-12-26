@@ -28,7 +28,7 @@ lft() {
 # Antigravity CLI (agy) on the Google subscription, in its own service without the other keys, approving every
 # action without asking (--dangerously-skip-permissions; Nick, 2121). All drop
 # into the container's own shell when the program exits, so you can relaunch without a new
-# container. Their keys come from agent-sandbox/.env.secrets, which docker compose reads. Docker needs sudo (you are not in the docker group, 2026-12-16); the setup is root-owned in /etc/agent-sandbox/orchestrator/.
+# container. Their keys come from $SECRETS_DIR/secrets_agent-sandbox.env, which docker compose reads. Docker needs sudo (you are not in the docker group, 2026-12-16); the setup is root-owned in /etc/agent-sandbox/orchestrator/.
 # All start in /workspace (Working), where CLAUDE.md asks which project the session is for.
 
 launch-agent-sandbox() {

@@ -23,8 +23,10 @@ A repo is kept wherever suits the repo; a repo kept outside `ENV:$GIT_CONTROLLED
 | `REPO:agent-sandbox-working` | link to Working | `kttn/agent-sandbox` | Working: the projects done with the AI |
 | `REPO:dotfiles` | link to `FOLDER:~/.local/share/chezmoi` | `kttn/dotfiles` | the config files, kept by `APP:chezmoi`, and these docs |
 | `REPO:freemind` | here | `kttn/freemind` | `APP:freemind` maps |
+| `REPO:lft-app` | link to `FOLDER:$ARCH_DIR/20261129013226_the-endeavour/lft_app/tool` | `kttn/lft-app` | the log-first app's code (`FUNCTION:lft` runs the app) |
+| `REPO:lft-app-content` | link to `FOLDER:$ARCH_DIR/20261129013226_the-endeavour/lft_app` | `kttn/lft-app-content` | the log-first app's content (log, doing, thinking-knowledge, records, reference, archive); `FOLDER:tool` inside is a separate repo, `REPO:lft-app` |
 | `REPO:my_notes` | here | `kttn/my-notes` | the notes (`ENV:$SECOND_BRAIN`) |
-| `REPO:programs` | here | `kttn/programs` | programs with their own dependencies, moving out of `REPO:scripts` |
+| `REPO:programs` | here | `kttn/programs` | programs with their own dependencies, moving out of `REPO:scripts`: `FOLDER:tts` (`SCRIPT:tts`: reads a file aloud with Kokoro) and `FOLDER:chess` (`SCRIPT:chess_blindfold-drill`); `ALIAS:p` goes there |
 | `REPO:scripts` | here | `kttn/homescripts` | the scripts (`ENV:$HOME_SCRIPTS`) |
 
 All are private on GitHub; `kttn` is your main GitHub account. Each repo's `TERM:GIT:working-branch` is `BRANCH:main`.
