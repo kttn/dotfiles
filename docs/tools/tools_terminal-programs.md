@@ -17,7 +17,7 @@ Applies to: `MACHINE:main`.
 | `APP:ripgrep` (`rg`) | fast search in files | skips `.git` and ignored files; used in place of `fd` |
 | `APP:bat` (`batcat`) | shows a file with colours | Ubuntu names it `batcat` |
 | `APP:glow` | shows markdown in the terminal | the cheat sheets (`KEY:Super+/`) |
-| `APP:zathura` | the PDF viewer | opens a PDF where you left off |
+| `APP:zathura` | the PDF viewer, **the default for PDFs** | opens a PDF where you left off; any program that opens a PDF (`xdg-open`, the file manager, Firefox's downloads) uses it |
 | `APP:pdfgrep` | search inside PDFs | used by `SCRIPT:pdf_search(sh)` |
 | `PACKAGE:wl-clipboard` (`wl-copy`, `wl-paste`) | the clipboard from the terminal | `xclip` reaches only X11's clipboard, not sway's |
 | `APP:zoxide` | jump to a much-used folder | `z <name>` |
@@ -25,3 +25,13 @@ Applies to: `MACHINE:main`.
 ## How to
 
 **Copy a command's output to the clipboard:** `<command> | wl-copy`.
+
+**Zoom in zathura:** `+` and `-`; `=` back to normal size; `s` fits the width, `a` the whole page; Ctrl+scroll.
+
+**Print from zathura:** `:print`, then Enter: the print window opens (printer, pages, copies). It needs a printer set up; without one it offers only "Print to File".
+
+**See or change what opens PDFs:** `xdg-mime query default application/pdf` shows it (`org.pwmt.zathura.desktop`); `xdg-mime default <name>.desktop application/pdf` changes it (names in `FOLDER:/usr/share/applications`). Before 2026-12-25 it was calibre's e-book viewer.
+
+## Where things are
+
+- `FILE:~/.config/mimeapps.list`: which program opens which kind of file; `xdg-mime` writes it.

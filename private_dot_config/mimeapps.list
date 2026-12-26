@@ -1,5 +1,5 @@
 [Default Applications]
-text/html=anytype.desktop
+text/html=firefox_firefox.desktop
 x-scheme-handler/http=firefox_firefox.desktop
 x-scheme-handler/https=firefox_firefox.desktop
 x-scheme-handler/about=firefox_firefox.desktop
@@ -126,6 +126,7 @@ application/x-shellscript=nvim.desktop
 application/x-freeplane=freeplane.desktop
 x-scheme-handler/anytype=anytype.desktop
 text/markdown=nvim.desktop
+application/pdf=org.pwmt.zathura.desktop
 
 [Added Associations]
 video/ogg=vlc.desktop;
