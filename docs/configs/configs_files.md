@@ -30,7 +30,6 @@ Applies to: `MACHINE:main`. How `APP:chezmoi` keeps the files: `DOC:configs_chez
 | `FILE:~/.config/zathura/zathurarc` | `APP:zathura` | `open-first-page false`: a PDF reopens where you left off |
 | `FILE:~/.config/mako/config` | `APP:mako` (the popups) | hides `APP:deja-dup`'s own "Starting scheduled backup" popup (`DOC:backups_deja-dup`([../backups/backups_deja-dup.md](../backups/backups_deja-dup.md))); everything else default |
 | `FILE:~/.config/copyq/copyq.conf` (and `copyq-commands.ini`, `copyq-filter.ini`) | `APP:copyq` (clipboard history) | picking an item pastes it and closes the window; the window closes when it loses focus; items open in `APP:nvim` |
-| `FILE:~/.config/keepassxc/keepassxc.ini` | `APP:keepassxc` | backup before saving; minimised to the tray on start and close; the database locks after 262 seconds idle; the clipboard clears after 30 seconds; the password generator: 50 characters, or a passphrase of 16 words joined by `-`. `APP:keepassxc` rewrites the file when a setting changes in its window |
 | `FILE:~/.config/fuzzel/fuzzel.ini`, `FILE:~/.config/gammastep/config.ini`, `FILE:~/.config/swaylock/config` | `APP:fuzzel` (`KEY:Super+d`), `APP:gammastep` (warm screen), `APP:swaylock` (the lock screen) | nothing yet: each file is a comment saying where the setting names are (`man fuzzel.ini`, `man gammastep`, `man swaylock`); `APP:gammastep`'s 3000 K is given on its command line in `FILE:~/.config/sway/config` |
 | `FILE:~/.config/nvim/` | `APP:nvim` | the editor's whole setup (`DOC:nvim_setup`([../nvim/nvim_setup.md](../nvim/nvim_setup.md))) |
 | `FILE:~/.tmux.conf` | `APP:tmux` | `DOC:tools_tmux`([../tools/tools_tmux.md](../tools/tools_tmux.md)) |
@@ -39,6 +38,8 @@ Applies to: `MACHINE:main`. How `APP:chezmoi` keeps the files: `DOC:configs_chez
 | `FILE:~/.msmtprc` | `PACKAGE:msmtp` | how the job emails are sent; the password is read from `FILE:$SECRETS_DIR/secrets_msmtp` (`DOC:jobs-and-email_email`([../jobs-and-email/jobs-and-email_email.md](../jobs-and-email/jobs-and-email_email.md))) |
 | `FILE:~/.nanorc` | `APP:nano` | `set tempfile`: saves without asking |
 | `FILE:~/.taskrc` | `APP:taskwarrior` (`task`) | its data in `FOLDER:~/.task` |
+
+**Not kept, on purpose:** `FILE:~/.config/keepassxc/keepassxc.ini` (`APP:keepassxc`'s settings). `APP:keepassxc` writes its own KeeShare key (a private key for a sharing feature you don't use) into the file, so the file stays out of `REPO:dotfiles` (since 2026-12-25). The settings in the file: backup before saving; minimised to the tray on start and close; the database locks after 262 seconds idle; the clipboard clears after 30 seconds; the password generator makes 50 characters, or a passphrase of 16 words joined by `-`. On a new machine, set these in `APP:keepassxc`'s Settings window.
 
 **Not config, also kept:** `FOLDER:~/.cheatsheets` (the cheat sheets, `KEY:Super+/`), `FILE:~/remember.md` (small things to remember, `KEY:Super+Ctrl+r`). These docs are in `REPO:dotfiles` too, but `FILE:.chezmoiignore` keeps them out of home.
 

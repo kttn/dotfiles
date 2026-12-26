@@ -38,3 +38,5 @@ install/**
 .taskrc
 remember.md
 {{- end }}
+# KeePassXC writes its own KeeShare private key into its settings: never in git (2294)
+.config/keepassxc/keepassxc.ini
