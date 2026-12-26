@@ -18,6 +18,7 @@ Applies to: `MACHINE:main`, `MACHINE:backup-server`. Names: `DOC:docs_convention
 - `APP:idrive` backs up nearly all of home on each machine to IDrive's cloud, once a night: `MACHINE:main` at about 00:00, `MACHINE:backup-server` at about 02:00. Its scheduler is the system service `SERVICE:idrivecron`, started at boot by root's crontab (`@reboot`).
 - **No continuous backup:** IDrive's "continuous data protection" is off; the nightly run is the backup.
 - **The encryption key is IDrive's:** the backups are encrypted, but IDrive holds the key (its default), so IDrive could read them. The secrets are meant to be left out of IDrive (decided 2026-12-15, not done yet: TODO).
+- **Popups:** `SCRIPT:notify_t430-backups(sh)` pops up when either machine's `APP:idrive` backup starts and finishes ("t490: IDrive backup done, Success, 00:00–00:09 (Scheduled)"), urgent when the status isn't `Success…` (`DOC:backups_overview`([backups_overview.md](backups_overview.md))).
 - **Known failures:** a few files with very long names (4 notes and their copies) fail every night with "file name too long"; everything else succeeds.
 
 ## How to

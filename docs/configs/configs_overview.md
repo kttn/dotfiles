@@ -13,4 +13,5 @@ Every config file worth keeping is in `REPO:dotfiles`, kept by `APP:chezmoi`, so
 | Page | About |
 |---|---|
 | `DOC:configs_chezmoi`([configs_chezmoi.md](configs_chezmoi.md)) | How `APP:chezmoi` keeps the config files on `MACHINE:main`: links into `REPO:dotfiles`, which files are copies instead, and how to add, edit and commit. |
+| `DOC:configs_files`([configs_files.md](configs_files.md)) | Every config file `APP:chezmoi` keeps for `MACHINE:main`, the program that reads each one, what is set in it, and the page that explains it. |
 <!-- pages:end -->

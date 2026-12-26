@@ -25,6 +25,7 @@ Applies to: `MACHINE:main`, `MACHINE:backup-server`. Names: `DOC:docs_convention
 | `TIMER:update-notifier-download`, `TIMER:motd-news`, `TIMER:anacron` | Ubuntu's notices; runs daily cron jobs missed while the machine was off | daily |
 | `FILE:/etc/cron.d/timeshift-hourly` (and `timeshift-boot` on `MACHINE:main`) | `APP:timeshift`'s snapshots | hourly; at boot |
 | `FILE:/etc/cron.daily/google-chrome`, `microsoft-edge` | the browsers' own repo check (`MACHINE:main`) | daily |
+| `TIMER:launchpadlib-cache-clean` (a user timer, from `PACKAGE:python3-launchpadlib`) | clears the cache of the library Ubuntu's tools use to talk to Launchpad | on `PACKAGE:python3-launchpadlib`'s own schedule |
 
 **Only on `MACHINE:main`, set up here:** `FILE:/etc/cron.daily/drive-health` (drive health, root) and `FILE:/etc/cron.hourly/docker-status` (container counts for the report: `DOC:install_agent-sandbox`([../install/install_agent-sandbox.md](../install/install_agent-sandbox.md))).
 

@@ -96,18 +96,32 @@ A location that has an env var is written as the env var: `ENV:$BACKUPS/firefox`
 | `ENV:$GIT_CONTROLLED` | `~/git_controlled` |
 | `ENV:$HOME_SCRIPTS` | `ENV:$GIT_CONTROLLED/scripts` (`REPO:scripts`) |
 | `ENV:$SECOND_BRAIN` | `ENV:$GIT_CONTROLLED/my_notes` (`REPO:my_notes`) |
+| `ENV:$LOGSEQ_GRAPH_LOCATION` | `ENV:$SECOND_BRAIN/logseq` (the `APP:logseq` graph) |
+| `ENV:$ARCHITECTURE_DOCKER_CONTAINER_DIR` | `ENV:$SECOND_BRAIN/new_obsidian/agent-sandbox/` (the agent sandbox folder) |
+| `ENV:$ARCH_DIR` | `ENV:$ARCHITECTURE_DOCKER_CONTAINER_DIR/Working/` (`FOLDER:Working` on `MACHINE:main`) |
+| `ENV:$AI_OUT` | `ENV:$ARCH_DIR/LinuxSetupRejig/host/out.txt` (output handed to the AI) |
+| `ENV:$SHELL_CONFIG_DIR` | `~/.config/shell-config` (the shell's env, aliases, functions) |
+| `ENV:$SHELL_ENV` | `ENV:$SHELL_CONFIG_DIR/env` (the env file itself) |
+| `ENV:$FUNCTIONS` | `ENV:$SHELL_CONFIG_DIR/functions` |
+| `ENV:$FREEMIND` | `~/snap/freemind/4` (`APP:freemind`'s files) |
+| `ENV:$TASKS_ORG` | `~/ical_task_files` |
+| `ENV:$TODO_DIR` | `~/todotxt` (`APP:todo-txt`) |
+| `ENV:$TODO_FILE`, `ENV:$DONE_FILE`, `ENV:$REPORT_FILE` | `ENV:$TODO_DIR/todo.txt`, `done.txt`, `report.txt` |
 | `ENV:$BACKUPS` | `~/backups` |
+| `ENV:$ETC_BACKUPS` | `ENV:$BACKUPS/etc` (`SCRIPT:backup_etc(sh)`'s copies) |
 | `ENV:$KEEPASS_FILE` | the `APP:keepassxc` password file |
 | `ENV:$JOB_LOGS` | `~/.local/state/logs` (every job's log and last result) |
 | `ENV:$ARCHIVE` | `~/archive` (retired things) |
 | `ENV:$SECRETS_DIR` | `~/.config/secrets` (secret files; never in git) |
+| `ENV:$GH_CONFIG_DIR` | `ENV:$SECRETS_DIR/gh` (`APP:gh`'s login) |
+| `ENV:$GNUPGHOME` | `ENV:$SECRETS_DIR/gnupg` (the GPG keys) |
 | `ENV:$APPIMAGES` | `~/.local/opt/appimages` |
 | `ENV:$CHEATSHEETS` | `~/.cheatsheets` |
 | `ENV:$T430_BACKUP_DRIVE` | `/media/nserv` on `MACHINE:backup-server` (`DRIVE:EXTERNAL:main-backup-drive`) |
 | `ENV:$T430_DEJA_DUP_BACKUPS` | `ENV:$T430_BACKUP_DRIVE/n-t430/deja-dup-home` (the t430's own home backups) |
 | `ENV:$T490_DEJA_DUP_BACKUPS` | `ENV:$T430_BACKUP_DRIVE/n-t490/deja-dup-home-new-3` (`MACHINE:main`'s home backups, kept on the t430) |
 
-All are set in `FILE:~/.config/shell-config/env` (agreed 2026-12-12: one env var per shared location). A location written out in full has no env var.
+All are set in `FILE:~/.config/shell-config/env` (agreed 2026-12-12: one env var per shared location). A location written out in full has no env var. The env vars that aren't locations (`ENV:$EDITOR`, `ENV:$VISUAL`, `ENV:$JAVA_HOME`, `ENV:$REPORT_EMAIL`) are in `DOC:shell_files`([shell/shell_files.md](shell/shell_files.md)).
 
 ## Terms
 

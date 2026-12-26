@@ -29,6 +29,8 @@ When `SCRIPT:backup_deja-dup(sh)` exits with an error, `SCRIPT:run-job(sh)` emai
 
 **Missed nights:** if you aren't logged in at 03:30, the 03:30 run fails (and emails you). When you next log in, sway starts `SCRIPT:backup_deja-dup(sh) --if-missed` through `SCRIPT:run-job(sh)`. After 2 minutes, `SCRIPT:backup_deja-dup(sh) --if-missed` compares the time of `APP:deja-dup`'s last backup with the last 03:30: if there's been no backup since the last 03:30, `SCRIPT:backup_deja-dup(sh)` backs up at once, as above; otherwise `SCRIPT:backup_deja-dup(sh)` does nothing. Between 03:00 and 03:30 `SCRIPT:backup_deja-dup(sh) --if-missed` does nothing either, since the 03:30 run is about to start.
 
+**Popups:** `SCRIPT:notify_t430-backups(sh)` pops up "t490: Déjà Dup backup started", "done, finished HH:MM, took N min", or an urgent "didn't finish" (`DOC:backups_overview`([backups_overview.md](backups_overview.md))). `APP:deja-dup`'s own vague "Starting scheduled backup" popup is hidden by this rule in `FILE:~/.config/mako/config`: `[summary="Starting scheduled backup"]` then `invisible=1`. `APP:deja-dup`'s other popups ("Backup completed", a question, an error) still show.
+
 **Set in `APP:deja-dup`'s own window:** which folders are backed up and which are left out, the destination folder on `MACHINE:backup-server`, and restoring. The time of the nightly backup is set only in `TIMER:backup_deja-dup`.
 
 ## How to

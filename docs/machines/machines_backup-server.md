@@ -19,12 +19,24 @@ Applies to: `MACHINE:backup-server`. Names: `DOC:docs_conventions`([../docs_conv
 | SSH server | `MACHINE:main`'s backups and the weekly report log in; keys only, no passwords (`FILE:/etc/ssh/sshd_config.d/01-keys-only.conf`) |
 | Plex (`plexmediaserver`) | the media library, port 32400 |
 | Samba (`smbd`, `nmbd`) | shares `FOLDER:~/sambashare`, read and write, for `nserv` only |
-| `APP:syncthing` (user service) | `my_notes` (as `FOLDER:~/my_notes3`) and `keepass_syncthing` with `MACHINE:main` and the phone (its settings also hold a nameless entry with the path `~`: that's only `APP:syncthing`'s template for new folders, not a share) |
+| `APP:syncthing` (user service) | `my_notes` (as `FOLDER:~/my_notes3`) and `keepass_syncthing` with `MACHINE:main` and the phone (its settings also hold a nameless entry with the path `~`: that's only `APP:syncthing`'s template for new folders, not a share); `FILE:~/my_notes3/.stignore` skips `new_obsidian/agent-sandbox`, as `MACHINE:main`'s does, so the agent sandbox (`FOLDER:Working`, Claude's state) is never copied to the t430 |
 | `APP:idrive` (`idrivecron`) | its own online backup, 02:00 |
 | Mopidy | music server (web page on port 6680, this machine only) |
 | Spotify | the desktop app, open; it listens for Spotify Connect on the home network |
 | PulseAudio, `fluidsynth` (user services) | sound |
 | `PACKAGE:smartmontools`, `APP:ufw`, `PACKAGE:unattended-upgrades` | drive health, the firewall (`DOC:network_firewall-and-ports`([../network/network_firewall-and-ports.md](../network/network_firewall-and-ports.md))), security fixes |
+
+**Started at the t430's GNOME login** (`FOLDER:~/.config/autostart`):
+
+| Entry | Runs |
+|---|---|
+| `FILE:BluetoothSpeakerConnection.desktop` ("Bluetooth Startup") | `FILE:/home/nick/Documents/StartupScripts/BluetoothSpeakerConnection`: connects the Bluetooth speaker. The path is under `/home/nick`, not the t430's home `/home/nserv` |
+| `FILE:ignore-lid-switch-tweak.desktop` | `/usr/libexec/gnome-tweak-tool-lid-inhibitor`: closing the lid doesn't suspend the t430 (`APP:gnome-tweaks`' setting) |
+| `FILE:spotify.desktop` | `APP:spotify`, so Spotify Connect is there after a restart |
+
+**The t430's secrets** are in `FOLDER:~/.config/secrets`, as on `MACHINE:main`: `FOLDER:~/.ssh` and `FOLDER:~/.gnupg` are links into `FOLDER:~/.config/secrets` (`DOC:secrets_where`([../secrets/secrets_where.md](../secrets/secrets_where.md))).
+
+**The t430's own commands** in `FOLDER:~/.local/bin`: `SCRIPT:check_deja-dup(sh)`, `SCRIPT:run-job(sh)`, `APP:chezmoi`, links to `APP:nvim` (`FOLDER:~/.local/opt/nvim`) and to `APP:uv`, `uvx`.
 
 **Its scheduled jobs** (`nserv`'s crontab; `ct` opens it). The crontab's top sets `XDG_RUNTIME_DIR=/run/user/1000`, so its jobs can reach the sound server (PulseAudio), logged in or not:
 

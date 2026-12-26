@@ -23,10 +23,11 @@ sway starts each program from an `exec login-only <command>` line in `FILE:~/.co
 | `gsd-datetime` | sets the time zone automatically |
 | `PACKAGE:udiskie` | mounts USB drives when plugged in |
 | `APP:nm-applet` | the network icon in the tray |
+| `APP:blueman-applet` | the Bluetooth icon in the tray; right-click for devices |
 | `APP:copyq` | clipboard history |
 | `APP:gammastep` | warm screen tint (3000 K) |
 | `SCRIPT:battery-low-notify(sh)` | warns when the battery is low |
-| `SCRIPT:notify_t430-backups(sh)` | popups when a backup on the t430 starts, finishes or fails (`DOC:backups_backup-server`([../backups/backups_backup-server.md](../backups/backups_backup-server.md))) |
+| `SCRIPT:notify_t430-backups(sh)` | popups when a backup starts, finishes or fails: `APP:deja-dup` and `APP:idrive` on the t430 and on `MACHINE:main` itself (`DOC:backups_overview`([../backups/backups_overview.md](../backups/backups_overview.md))) |
 | `SCRIPT:reminder_blink(sh)` | the blink reminder |
 | `APP:keepassxc` | the password manager, in the tray |
 | `APP:kdeconnect-indicator` | `APP:kde-connect`'s tray icon (phone link) |
